@@ -16,7 +16,7 @@ Private cloud storage and sync hub for **Metrix Enterprises** (not a web app). O
 | `brand/references/` | Original brand board and the archived v1 kit |
 | `business-docs/` | Official papers (GST registration certificate) |
 | `references/dk-engineers/` | DK Engineer's catalogues, used as reference for the Metrix catalogue |
-| `catalog/` | Product catalogue work: source scripts and review images |
+| `catalog/` | Product catalogues: final PDFs in `catalog/pdf/`, sources in `catalog/source/`, review images |
 
 ## How we use it
 1. Owner sends an idea, file or update in chat.

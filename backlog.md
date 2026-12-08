@@ -13,13 +13,15 @@ Everything still to do. When work starts, note it in `progress.md`. When done, t
 - [ ] **P3 · Owner** Commission or send real photography (direction in guidelines, page "Photography direction").
 
 ## To do — Dev
-- [ ] **P1 · Dev** 8-page print catalogue (A4, print PDF with bleed).
-- [ ] **P1 · Dev** Detailed soft-copy catalogue (screen PDF).
+- [ ] **P2 · Dev** Add official brand logo files to the catalogue brand tiles (could not be downloaded from this environment; currently brand names).
+- [ ] **P2 · Dev** Add the website to catalogue back cover once the owner sends it; rebuild PDFs.
+- [ ] **P3 · Dev** Ask the chosen printer for their PDF spec (crop marks, ICC profile) before printing.
 - [ ] **P1 · Dev** Contacts arrived: update business card, letterhead, envelope, email signature, packaging label; rebuild PDFs.
 - [ ] **P2 · Dev** Write website and social copy once the services are confirmed.
 - [ ] **P3 · Dev** Print proof check of CMYK values once a printer is chosen.
 
 ## Done
+- [x] Catalogue v1: 8-page print (CMYK, bleed) and 24-page detailed PDFs (2026-12-08).
 - [x] Catalogue plan approved with owner answers (D-009, D-010) (2026-12-08).
 - [x] Saved GST certificate and DK Engineer's reference catalogues (2026-12-08).
 - [x] Brand kit 2.0: logos, stroke system, variations, colour, type, graphics, applications, guidelines (2026-12-08).

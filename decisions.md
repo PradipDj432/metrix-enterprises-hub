@@ -53,3 +53,7 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 - **Date:** 2026-12-08 · **Status:** Accepted
 - **Context:** Offered brand names as text (recommended, no trademark risk) or official logos. Owner chose official logos.
 - **Decision:** Show each brand's official logo, taken from the brand's own website or media kit, never redrawn, on the category it belongs to (brands as in DK Engineer's catalogue). Product images are Claude-drawn brand-style illustrations, not copied photos.
+
+## D-012 — Catalogue format and production
+- **Date:** 2026-12-08 · **Status:** Proposed
+- **Decision:** Print: A4, 8 pages (saddle stitch), 3 mm bleed, CMYK by the brand formula (full GCR; Navy = C91 M58 Y0 K58), no prices. Screen: same design at trim size, links live. Product images are Claude-drawn line illustrations in Navy and Bright Blue (`catalog/source/scripts/illus.py`). UK spelling "Catalogue".
