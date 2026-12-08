@@ -1,0 +1,42 @@
+# Decisions
+
+A log of choices and why. Add new decisions at the bottom with the next number. Never delete an old one: if it changes, add a new decision that replaces it and set the old one's status to `Replaced by D-xxx`.
+
+**Status values:** `Accepted` (owner agreed) · `Proposed` (suggested, not confirmed by the owner yet) · `Replaced by D-xxx`
+
+---
+
+## D-001 — One hub repo for Metrix Enterprises
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Decision:** Keep progress, decisions, business facts, backlog and the brand kit in `PradipDj432/metrix-enterprises-hub`, laid out like `aara-culture-hub`. It is storage only, not a site.
+
+## D-002 — Work goes straight to `main`
+- **Date:** 2026-12-08 · **Status:** Proposed
+- **Decision:** Commit directly to `main` (no live site). Owner can switch to branches and pull requests any time.
+
+## D-003 — No secrets in the repo
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Decision:** Never store passwords, OTPs, bank/card numbers, API keys or logins here.
+
+## D-004 — Logo proportion rule is stroke thickness: X · X/2 · X/4
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Context:** Owner asked for "logo X, METRIX X/2, ENTERPRISES X/4". First built as widths; owner clarified it means line thickness.
+- **Decision:** Symbol stroke X, METRIX stroke X/2, ENTERPRISES stroke X/4. At METRIX cap 100: X = 46.29, symbol height 327.3. E bars are X/2 thick. Spacing: symbol to METRIX 2X, METRIX to ENTERPRISES X, clear space 2X.
+- **Consequences:** Verified in export: 46.38 / 23.15 / 11.58.
+
+## D-005 — ENTERPRISES in Montserrat Bold at half size
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Context:** Keeping Montserrat Medium would force ENTERPRISES to 82% of the METRIX height (option V1).
+- **Decision:** Owner chose V2: Montserrat Bold at half the METRIX cap height, tracked to exactly the METRIX width. Medium stays for UI and captions.
+
+## D-006 — Primary logo is a single line
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Decision:** Primary = symbol · METRIX · ENTERPRISES on one line. Divider line and side rules from v1 removed. Mark geometry and METRIX letterforms kept exactly.
+
+## D-007 — Two-line horizontal logo added
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Decision:** Owner asked for symbol left, METRIX over ENTERPRISES right. Same strokes and spacing (2X, X), text block centred on the symbol. Files in `brand/01-logos/horizontal-two-line/`.
+
+## D-008 — Flat colour only; v1 gradients and metallic looks dropped
+- **Date:** 2026-12-08 · **Status:** Proposed
+- **Decision:** Brand kit 2.0 uses flat colour only, for precision and consistency. v1 kit kept in `brand/references/`.

@@ -1,0 +1,36 @@
+:root{
+  --mx-navy-blue: #0A2D6B;
+  --mx-bright-blue: #007BFF;
+  --mx-steel-grey: #6B7280;
+  --mx-white: #FFFFFF;
+  --mx-light-steel: #C9D3E6;
+  --mx-mist: #EAF2FF;
+  --mx-navy-900: #041430;
+  --mx-navy-700: #07204B;
+  --mx-navy-500: #0A2D6B;
+  --mx-navy-300: #6C81A6;
+  --mx-navy-200: #9DABC4;
+  --mx-navy-100: #CED5E1;
+  --mx-navy-50: #EBEEF3;
+  --mx-blue-900: #003773;
+  --mx-blue-700: #0056B2;
+  --mx-blue-500: #007BFF;
+  --mx-blue-300: #66B0FF;
+  --mx-blue-200: #99CAFF;
+  --mx-blue-100: #CCE5FF;
+  --mx-blue-50: #EBF4FF;
+  --mx-grey-900: #30333A;
+  --mx-grey-700: #4B505A;
+  --mx-grey-500: #6B7280;
+  --mx-grey-300: #A6AAB3;
+  --mx-grey-200: #C4C7CC;
+  --mx-grey-100: #E1E3E6;
+  --mx-grey-50: #F3F4F5;
+  --mx-success: #0A7A3D;
+  --mx-warning: #B26A00;
+  --mx-error: #C0221B;
+  --mx-font: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --mx-space-1: 4px; --mx-space-2: 8px; --mx-space-3: 16px; --mx-space-4: 24px; --mx-space-5: 32px;
+  --mx-space-6: 48px; --mx-space-7: 64px; --mx-space-8: 96px; --mx-space-9: 128px;
+  --mx-radius: 8px;
+}

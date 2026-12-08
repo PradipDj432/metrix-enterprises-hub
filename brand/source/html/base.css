@@ -1,0 +1,12 @@
+@font-face{font-family:Montserrat;src:url(../../04-typography/fonts/Montserrat-Regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Montserrat;src:url(../../04-typography/fonts/Montserrat-Medium.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Montserrat;src:url(../../04-typography/fonts/Montserrat-SemiBold.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Montserrat;src:url(../../04-typography/fonts/Montserrat-Bold.woff2) format('woff2');font-weight:700}
+@import url(../../03-colour/metrix-tokens.css);
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F3F4F5;font-family:Montserrat,Arial,sans-serif;color:#0A2D6B;-webkit-font-smoothing:antialiased}
+.board{width:1600px;padding:64px;background:#F3F4F5}
+.board>h1{font:700 32px/40px Montserrat;margin-bottom:8px}
+.board>p.lead{font:500 16px/24px Montserrat;color:#6B7280;margin-bottom:48px;max-width:960px}
+.ov{font:700 12px/16px Montserrat;letter-spacing:.09em;text-transform:uppercase;color:#6B7280}
+.card{background:#fff;border-radius:8px}
