@@ -40,3 +40,11 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 ## D-008 — Flat colour only; v1 gradients and metallic looks dropped
 - **Date:** 2026-12-08 · **Status:** Proposed
 - **Decision:** Brand kit 2.0 uses flat colour only, for precision and consistency. v1 kit kept in `brand/references/`.
+
+## D-009 — Two catalogues: 8-page print and detailed soft copy
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Decision:** One design system, two outputs: an 8-page A4 print catalogue (no prices) and a ~20-24 page detailed soft-copy PDF. Plan: claude.ai doc "Metrix Enterprises catalogue plan".
+
+## D-010 — Catalogue content rules
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Decision:** Two-line logo (symbol left). Descriptor "Industrial Supplies and Engineering Solutions". Print the Gandhi Road address, not the GST address. Range and brands as DK Engineer's. Wording says "supplier", never "manufacturer". No year on the cover. Website added later when owner sends it.

@@ -8,8 +8,8 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 | **Brand kit** | Version 2.0 done and stored in `brand/`. Guidelines: `brand/metrix-brand-guidelines.pdf` (27 pages) |
 | **Logos** | Single-line horizontal (primary), two-line horizontal, stacked, wordmark, symbol, app icons, favicons |
 | **Applications** | Stationery PDFs, website homepage, email signature, social templates, packaging, photography direction |
-| **Catalogue** | Planning. Two pieces: 8-page print catalogue and a detailed soft-copy catalogue. Stage 1 (A4 grid and cover draft) done |
-| **Waiting on owner** | Catalogue plan approval, address to print, brands Metrix may show, domain (see `backlog.md`) |
+| **Catalogue** | Plan approved (D-009, D-010). Building. Two pieces: 8-page print catalogue and a detailed soft-copy catalogue. Stage 1 (A4 grid and cover draft) done |
+| **Waiting on owner** | Website / domain (see `backlog.md`) |
 
 ## Next
 1. **Owner:** approve the catalogue plan and answer its open questions.
@@ -19,6 +19,7 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 ## Log
 
 ### 2026-12-08
+- Owner answered the catalogue plan: shop address, descriptor option 1, two-line logo, DK range and brands, supplier only, no year, Claude makes all images.
 - Catalogue: stage 1 draft (A4, 12-column grid, 4 mm baseline, cover) in `catalog/`. Owner then asked for two catalogues (8-page print, detailed soft copy) and a plan first.
 - Saved GST certificate to `business-docs/` and DK Engineer's catalogues to `references/dk-engineers/`. Added contacts, GSTIN and owner to `business.md`.
 - Audited the v1 brand kit: uneven METRIX letter gaps, E bars heavier than other strokes, construction diagram did not match the mark, guidelines fell back to Arial, no stationery/web/social/packaging.
