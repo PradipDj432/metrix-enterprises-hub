@@ -19,6 +19,7 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 ## Log
 
 ### 2026-12-08
+- Catalogue stage 2: cover and back cover with real details, two-line logo, contact QR (vCard, decode checked). Owner chose official brand logos (D-011).
 - Owner answered the catalogue plan: shop address, descriptor option 1, two-line logo, DK range and brands, supplier only, no year, Claude makes all images.
 - Catalogue: stage 1 draft (A4, 12-column grid, 4 mm baseline, cover) in `catalog/`. Owner then asked for two catalogues (8-page print, detailed soft copy) and a plan first.
 - Saved GST certificate to `business-docs/` and DK Engineer's catalogues to `references/dk-engineers/`. Added contacts, GSTIN and owner to `business.md`.

@@ -48,3 +48,8 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 ## D-010 — Catalogue content rules
 - **Date:** 2026-12-08 · **Status:** Accepted
 - **Decision:** Two-line logo (symbol left). Descriptor "Industrial Supplies and Engineering Solutions". Print the Gandhi Road address, not the GST address. Range and brands as DK Engineer's. Wording says "supplier", never "manufacturer". No year on the cover. Website added later when owner sends it.
+
+## D-011 — Official brand logos on catalogue product pages
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Context:** Offered brand names as text (recommended, no trademark risk) or official logos. Owner chose official logos.
+- **Decision:** Show each brand's official logo, taken from the brand's own website or media kit, never redrawn, on the category it belongs to (brands as in DK Engineer's catalogue). Product images are Claude-drawn brand-style illustrations, not copied photos.

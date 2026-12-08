@@ -87,6 +87,88 @@ def gridspec():
 </section>'''
 pages['00-grid']=gridspec()
 
+
+# ================= REAL CONTENT (business.md, D-010) =================
+CO={'name':'Metrix Enterprises','desc':'Industrial Supplies and Engineering Solutions',
+    'mob':'+91 63524 71043','mob_raw':'+916352471043','email':'themetrixenterprises@gmail.com',
+    'addr':['201, 2nd Floor, G.R. Complex, Khatri Pole,','Gandhi Road, Ahmedabad – 380001,','Gujarat, India'],
+    'prop':'Mahesh Jaliya','gstin':'24COGPJ9918E1ZU','web':None}
+H2_VB=(1309.488,512.431)
+def logo2(kind,x,y,ink_w):
+    iw=H2_VB[0]-2*H_PAD; ih=H2_VB[1]-2*H_PAD; k=ink_w/iw
+    return f'<img class="abs" src="{B}/01-logos/horizontal-two-line/svg/metrix-horizontal-two-line-{kind}.svg" style="left:{x-H_PAD*k}mm;top:{y-H_PAD*k}mm;width:{H2_VB[0]*k}mm">', ih*k
+ICO={'phone':'<path d="M7 2.5 H17 V21.5 H7 Z"/><path d="M11 18 H13"/>',
+     'contact':'<path d="M2.5 5 H21.5 V19 H2.5 Z"/><path d="M2.5 6 L12 13.5 L21.5 6"/>',
+     'location':'<path d="M12 21.5 C12 21.5 5 15 5 9.5 A7 7 0 0 1 19 9.5 C19 15 12 21.5 12 21.5 Z"/><path d="M12 7 H14.5 V12 H9.5 V7 Z" />',
+     'global':'<path d="M12 2.5 A9.5 9.5 0 1 0 12 21.5 A9.5 9.5 0 1 0 12 2.5 Z"/><path d="M2.5 12 H21.5"/><path d="M12 2.5 C8 7 8 17 12 21.5 C16 17 16 7 12 2.5"/>',
+     'doc':'<path d="M5 2.5 H15 L19 6.5 V21.5 H5 Z"/><path d="M8.5 11 H15.5 M8.5 15 H15.5"/>'}
+def ico(n,c=BLUE,s=6): return f'<svg viewBox="0 0 24 24" style="width:{s}mm;height:{s}mm;display:block" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">{ICO[n]}</svg>'
+def qr_svg(data,size,fg=NAVY):
+    import qrcode
+    q=qrcode.QRCode(border=0,error_correction=qrcode.constants.ERROR_CORRECT_L); q.add_data(data); q.make(fit=True)
+    m=q.get_matrix(); n=len(m)
+    d=''.join(f'M{x} {y}h1v1h-1z' for y,r in enumerate(m) for x,v in enumerate(r) if v)
+    return f'<svg viewBox="0 0 {n} {n}" style="width:{size}mm;height:{size}mm;display:block" shape-rendering="crispEdges"><path fill="{fg}" d="{d}"/></svg>'
+VCARD=f"BEGIN:VCARD\nVERSION:3.0\nN:Jaliya;Mahesh;;;\nFN:Mahesh Jaliya\nORG:Metrix Enterprises\nTEL;TYPE=CELL:{CO['mob_raw']}\nEMAIL:{CO['email']}\nADR;TYPE=WORK:;;201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road;Ahmedabad;Gujarat;380001;India\nEND:VCARD"
+
+def cover2(overlay=False):
+    lg,lh=logo2('reversed-colour',M_IN,M_TOP,span(5))
+    return f"""<section class="pg dark" style="background:{NAVY}">
+{mark(col_x(3),M_TOP+14*BASE,160,NAVY2,BLUE)}
+{lg}
+<div class="abs" style="left:{M_IN}mm;top:{M_TOP+52*BASE}mm;width:{span(10)}mm">
+ <div style="font:700 40pt/16mm Montserrat;color:#fff;letter-spacing:-.01em">Product<br>Catalogue</div>
+ <div style="font:500 11pt/6mm Montserrat;color:{LSTEEL};margin-top:4mm">{CO['desc']}</div>
+</div>
+<div class="abs" style="left:{M_IN}mm;right:{M_OUT}mm;top:{H-M_BOT-8}mm;display:flex;justify-content:space-between;font:500 8pt/4mm Montserrat;color:{LSTEEL}">
+ <span>{CO['mob']}</span><span>{CO['email']}</span><span>Ahmedabad, Gujarat</span></div>
+<div class="abs" style="left:{M_IN}mm;right:{M_OUT}mm;top:{H-M_BOT}mm;height:0;border-top:.35mm solid {BLUE}"></div>
+{grid_overlay(True) if overlay else ''}
+</section>"""
+
+def back2(overlay=False):
+    band=H-21*BASE-M_BOT     # navy band top, on baseline grid (198 mm)
+    lg,lh=logo2('reversed-colour',M_IN,band+3*BASE,span(4))
+    steps=[('01','Send your requirement','Item, size, material and quantity, by phone or email.'),
+           ('02','Get a quote','We check availability and send you a clear quote.'),
+           ('03','Receive your order','We confirm the order and supply it.')]
+    st=''.join(f"""<div style="width:{span(4)}mm"><div style="font:700 18pt/8mm Montserrat;color:{BLUE}">{n}</div>
+      <div style="height:0;border-top:.35mm solid {NAVY};margin:2mm 0 2mm;width:{span(4)}mm"></div>
+      <div style="font:600 10pt/5mm Montserrat;color:{NAVY}">{t}</div><div style="font:400 8.5pt/4mm Montserrat;color:{G700};margin-top:1mm">{d}</div></div>""" for n,t,d in steps)
+    web=CO['web'] or ph('Website, coming soon')
+    rows=[('phone','Mobile',f'<a href="tel:{CO["mob_raw"]}" style="color:inherit;text-decoration:none">{CO["mob"]}</a>'),
+          ('contact','Email',f'<a href="mailto:{CO["email"]}" style="color:inherit;text-decoration:none">{CO["email"]}</a>'),
+          ('location','Address','<br>'.join(CO['addr'])),('global','Web',web)]
+    ct=''.join(f"""<div style="display:flex;gap:4mm;margin-bottom:4mm">{ico(i,BLUE,6)}<div><div class="ov" style="color:{GREY}">{l}</div>
+      <div style="font:500 9.5pt/5mm Montserrat;color:{NAVY}">{v}</div></div></div>""" for i,l,v in rows)
+    return f"""<section class="pg">
+<div class="abs" style="left:{M_IN}mm;top:{M_TOP}mm;width:{span(12)}mm">
+ <div class="ov" style="color:{BLUE}">Can't find what you need?</div>
+ <div style="font:700 24pt/10mm Montserrat;color:{NAVY};margin-top:2mm">Ask us. We will source it.</div>
+ <div style="font:400 9pt/4mm Montserrat;color:{G900};margin-top:4mm;width:{span(8)}mm">Besides the range in this catalogue, we supply custom and hard-to-find industrial items. Send us your requirement and we will get back to you with a quote.</div>
+</div>
+<div class="abs" style="left:{M_IN}mm;top:{M_TOP+12*BASE}mm;width:{span(12)}mm">
+ <div class="ov" style="color:{GREY}">How to order</div>
+ <div style="display:flex;gap:{GUT}mm;margin-top:3mm">{st}</div>
+</div>
+<div class="abs" style="left:{M_IN}mm;top:{M_TOP+24*BASE}mm;width:{span(8)}mm">
+ <div class="ov" style="color:{GREY};margin-bottom:4mm">Contact</div>{ct}</div>
+<div class="abs" style="left:{col_x(8)+span(1)+GUT}mm;top:{M_TOP+24*BASE}mm;width:{span(3)}mm">
+ <div class="ov" style="color:{GREY};margin-bottom:4mm">Save our contact</div>
+ {qr_svg(VCARD,span(3))}
+ <div style="font:500 7pt/4mm Montserrat;color:{GREY};margin-top:2mm">Scan with your phone camera</div></div>
+<div class="abs dark" style="left:0;top:{band}mm;width:{W}mm;height:{H-band}mm;background:{NAVY}">
+ {mark(col_x(7),3*BASE,110,NAVY2,NAVY2)}
+</div>
+{lg.replace('class="abs"','class="abs" ')}
+<div class="abs" style="left:{M_IN}mm;top:{band+3*BASE+lh+5}mm;font:500 10pt/5mm Montserrat;color:{LSTEEL}">{CO['desc']}</div>
+<div class="abs" style="left:{M_IN}mm;right:{M_OUT}mm;top:{H-M_BOT-8}mm;display:flex;justify-content:space-between;font:500 7.5pt/4mm Montserrat;color:{LSTEEL}">
+ <span>Prop. {CO['prop']}</span><span>GSTIN {CO['gstin']}</span></div>
+<div class="abs" style="left:{M_IN}mm;right:{M_OUT}mm;top:{H-M_BOT}mm;height:0;border-top:.35mm solid {BLUE}"></div>
+{grid_overlay() if overlay else ''}
+</section>"""
+pages['p1-cover']=cover2(); pages['p1-cover-grid']=cover2(True)
+pages['p8-back']=back2(); pages['p8-back-grid']=back2(True)
 os.makedirs('../html',exist_ok=True)
 for n,b in pages.items():
     open(f'../html/{n}.html','w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Metrix Catalogue</title><style>{CSS}</style></head><body>{b}</body></html>')
