@@ -14,6 +14,9 @@ Private cloud storage and sync hub for **Metrix Enterprises** (not a web app). O
 | `brand/` | Brand kit 2.0: logos, icons, colours, fonts, graphics, applications, guidelines |
 | `brand/metrix-brand-guidelines.pdf` | The brand guidelines (start here for anything visual) |
 | `brand/references/` | Original brand board and the archived v1 kit |
+| `business-docs/` | Official papers (GST registration certificate) |
+| `references/dk-engineers/` | DK Engineer's catalogues, used as reference for the Metrix catalogue |
+| `catalog/` | Product catalogue work: source scripts and review images |
 
 ## How we use it
 1. Owner sends an idea, file or update in chat.
