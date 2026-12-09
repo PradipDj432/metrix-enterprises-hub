@@ -105,10 +105,19 @@ def main(cats):
     mp = os.path.join(OUT, 'meta.json')
     meta = json.load(open(mp)) if os.path.exists(mp) else {}
     s = new_session('isnet-general-use')
+    fills = json.load(open(os.path.join(A, 'fill.json'))) if os.path.exists(os.path.join(A, 'fill.json')) else []
     for c in cats:
-        meta[c] = process(c, s)
+        if c in fills:  # texture-type product: used full-frame, graded, not cut out
+            im = Image.open(os.path.join(SRC, c + '.jpg')).convert('RGB'); im.thumbnail((1800, 1800), Image.LANCZOS)
+            im = grade(im, np.full(im.size[::-1], 255, np.uint8)); im.save(os.path.join(OUT, c + '.jpg'), quality=88)
+            meta[c] = dict(w=im.size[0], h=im.size[1], edges=[], fill=True)
+            json.dump(meta, open(mp, 'w'), indent=1, sort_keys=True); print(c, 'fill', flush=True); continue
+        try:
+            meta[c] = process(c, s)
+        except Exception as e:
+            print('SKIP', c, e, flush=True); continue
         print(c, meta[c], flush=True)
-    json.dump(meta, open(mp, 'w'), indent=1, sort_keys=True)
+        json.dump(meta, open(mp, 'w'), indent=1, sort_keys=True)
 
 
 if __name__ == '__main__':

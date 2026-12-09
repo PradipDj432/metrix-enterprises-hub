@@ -7,6 +7,7 @@ import re, os, json
 from grid import *
 from data import CATS, GROUPS, PRINT_PAGES, INDUSTRIES, PROMISES
 from illus import svg as illus
+from photos import PHOTOS
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 B = '../../../brand'
@@ -115,17 +116,41 @@ def brand_tile(b):
 
 PHOTO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'photos', 'cut')
 PHOTO_META = json.load(open(os.path.join(PHOTO_DIR, 'meta.json'))) if os.path.exists(os.path.join(PHOTO_DIR, 'meta.json')) else {}
+import io as _io
+from PIL import Image as _Image
+_IMG_CACHE = {}
+PHOTO_DPI = [300]
+def img_data(path, w_mm, h_mm, dpi=None):
+    dpi = dpi or PHOTO_DPI[0]
+    """Downsample to what the box needs at `dpi`, return a data URI (PNG keeps alpha, JPEG for opaque)."""
+    key = (path, round(w_mm, 1), round(h_mm, 1), dpi)
+    if key in _IMG_CACHE: return _IMG_CACHE[key]
+    im = _Image.open(path)
+    tw, th = int(w_mm / 25.4 * dpi), int(h_mm / 25.4 * dpi)
+    if im.size[0] > tw * 1.05 or im.size[1] > th * 1.05:
+        sc = max(tw / im.size[0], th / im.size[1]); im = im.resize((max(1, int(im.size[0] * sc)), max(1, int(im.size[1] * sc))), _Image.LANCZOS)
+    b = _io.BytesIO()
+    if im.mode == 'RGBA':
+        im.save(b, 'PNG', optimize=True); mime = 'image/png'
+    else:
+        im.convert('RGB').save(b, 'JPEG', quality=88); mime = 'image/jpeg'
+    uri = f'data:{mime};base64,' + base64.b64encode(b.getvalue()).decode()
+    _IMG_CACHE[key] = uri
+    return uri
+
 def photo(cat, w, h, pad=4):
     """Product cut-out inside a w x h mm tile: contained, centred, anchored to any edge the object touches."""
+    if cat in PHOTOS and PHOTOS[cat] and PHOTOS[cat][0][1] in PHOTO_META: cat = PHOTOS[cat][0][1]
     m = PHOTO_META.get(cat)
     if not m: return illus(cat, w * .65, h * .85)
+    if m.get('fill'):
+        return f'<img alt="" class="abs" style="left:0;top:0;width:{w}mm;height:{h}mm;object-fit:cover" src="{img_data(os.path.join(PHOTO_DIR, cat + ".jpg"), w, h)}">'
     e = m['edges']
     bw, bh = w - (0 if 'left' in e else pad) - (0 if 'right' in e else pad), h - (0 if 'top' in e else pad) - (0 if 'bottom' in e else pad)
     sc = min(bw / m['w'], bh / m['h']); iw, ih = m['w'] * sc, m['h'] * sc
     x = 0 if 'left' in e and 'right' not in e else (w - iw if 'right' in e and 'left' not in e else (w - iw) / 2)
     y = 0 if 'top' in e and 'bottom' not in e else (h - ih if 'bottom' in e and 'top' not in e else (h - ih) / 2)
-    d = base64.b64encode(open(os.path.join(PHOTO_DIR, cat + '.png'), 'rb').read()).decode()
-    return f'<img alt="" class="abs" style="left:{x:.2f}mm;top:{y:.2f}mm;width:{iw:.2f}mm;height:{ih:.2f}mm" src="data:image/png;base64,{d}">'
+    return f'<img alt="" class="abs" style="left:{x:.2f}mm;top:{y:.2f}mm;width:{iw:.2f}mm;height:{ih:.2f}mm" src="{img_data(os.path.join(PHOTO_DIR, cat + ".png"), iw, ih)}">'
 
 def brands_row(c, label=True):
     if not c['brands']: return ''
@@ -143,12 +168,37 @@ def cover():
  <span>{tel()}</span><span>{mail()}</span><span>Ahmedabad, Gujarat</span></div>
 <div class="abs" style="left:{M_IN}mm;width:{span(12)}mm;top:{H-M_BOT}mm;border-top:.35mm solid {BLUE}"></div>""", dark_bg=NAVY)
 
+CREDITS = json.load(open(os.path.join(HERE, '..', '..', 'assets', 'photos', 'credits.json')))
+def credit_txt(k, short=False, link=False):
+    v = CREDITS.get(k, {}); name = (v.get('name') or 'unknown').strip() or 'unknown'
+    src = v.get('src') or 'Unsplash'; lic = (v.get('license') or '').strip()
+    lic = {'by 2.0': 'CC BY 2.0', 'by-sa 2.0': 'CC BY-SA 2.0', 'cc0 1.0': 'CC0'}.get(lic.lower(), lic)
+    src_short = 'Flickr' if 'Flickr' in src else ('Wikimedia' if 'Wikimedia' in src else 'Unsplash')
+    t = f'{name}, {src_short}' + ('' if lic in ('Unsplash License', '') else f', {lic}')
+    if link and v.get('link'): t = f'<a href="{v["link"]}" style="color:inherit">{t}</a>'
+    return t
+
+def credits_page(n):
+    rows = ''
+    for c in CATS:
+        for lab, k in PHOTOS.get(c['id'], []):
+            rows += (f'<div style="display:flex;gap:2mm;break-inside:avoid;font:400 6.5pt/3.4mm Montserrat;color:{G700};padding:.6mm 0;border-top:.15mm solid {G100}">'
+                     f'<span style="flex:none;width:{span(2)}mm;color:{NAVY};font-weight:600">{lab}</span><span>{credit_txt(k, link=True)}</span></div>')
+    return page(header('Photo credits', 'Image sources') +
+        f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP}mm;width:{span(12)}mm;font:400 8.5pt/4mm Montserrat;color:{G900}">'
+        'Product photos are used under the Unsplash License or the Creative Commons licence named next to each one (CC BY, CC BY-SA, CC0, public domain). '
+        'Photos were cut out from their background, colour balanced and resized. Tap a credit to open its source page.</div>'
+        f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP+4*BASE}mm;width:{span(12)}mm;column-count:2;column-gap:{GUT}mm">{rows}</div>' + footer(n))
+
 def back(full_credits=False):
     band = H-21*BASE-M_BOT
-    cr = json.load(open(os.path.join(HERE, '..', '..', 'assets', 'photos', 'credits.json')))
-    names = ', '.join(sorted({v['name'] for v in cr.values()}))
-    credit = ('Product photos from Unsplash' + (f' by {names}' if full_credits else ' (photographers named in the detailed catalogue)') +
-              '. Product images are for illustration only. Brand names and logos belong to their owners; we are a supplier, not the maker.')
+    if full_credits:
+        credit = ('Photo credits are listed on the previous page. Product images are for illustration only. '
+                  'Brand names and logos belong to their owners; we are a supplier, not the maker.')
+    else:
+        heroes = [PHOTOS[c['id']][0][1] for c in CATS if c['id'] in PHOTOS]
+        credit = ('Photos: ' + '; '.join(credit_txt(k, short=True) for k in heroes) +
+                  '. Product images are for illustration only. Brand names and logos belong to their owners; we are a supplier, not the maker.')
     lg, lh = logo2('reversed-colour', M_IN, band+3*BASE, span(4))
     steps = [('01', 'Send your requirement', 'Item, size, material and quantity, by phone or email.'),
              ('02', 'Get a quote', 'We check availability and send you a clear quote.'),
@@ -171,7 +221,7 @@ def back(full_credits=False):
 <div class="abs" style="left:{col_x(9)}mm;top:{M_TOP+24*BASE}mm;width:{span(3)}mm">
  <div class="ov" style="color:{GREY};margin-bottom:4mm">Save our contact</div>{qr_svg(VCARD, span(3))}
  <div style="font:500 7pt/4mm Montserrat;color:{GREY};margin-top:2mm">Scan with your phone camera</div></div>
-<div class="abs" style="left:{M_IN}mm;top:{band-11}mm;width:{span(12)}mm;font:400 5.5pt/2.6mm Montserrat;color:{GREY}">{credit}</div>
+<div class="abs" style="left:{M_IN}mm;top:{band-3}mm;transform:translateY(-100%);width:{span(12)}mm;font:400 5pt/2.4mm Montserrat;color:{GREY}">{credit}</div>
 <div class="abs dark" style="left:-6mm;top:{band}mm;width:{W+12}mm;height:{H-band+6}mm;background:{NAVY};overflow:hidden">{mark(col_x(7)+6, 3*BASE, 110, NAVY2, NAVY2)}</div>
 {lg}
 <div class="abs" style="left:{M_IN}mm;top:{band+3*BASE+lh+5}mm;font:500 10pt/5mm Montserrat;color:{LSTEEL}">{CO['desc']}</div>
@@ -194,7 +244,7 @@ def range_grid(top, pagemap, tile_h, cols=4, link=False):
         r, k = divmod(i, cols)
         x = col_x(k*(12//cols)); y = top + r*(tile_h+13)
         pg = pagemap[c['id']]
-        inner = (f'<div style="background:{MIST};height:{tile_h}mm;display:flex;align-items:center;justify-content:center">{illus(c["id"], cw*.62, tile_h*.86)}</div>'
+        inner = (f'<div style="background:{MIST};height:{tile_h}mm;position:relative;overflow:hidden">{photo(c["id"], cw, tile_h, pad=2.5)}</div>'
                  f'<div style="display:flex;justify-content:space-between;margin-top:1.5mm"><span class="ov" style="color:{BLUE}">{c["no"]}</span>'
                  f'<span class="ov" style="color:{GREY}">Page {pg:02d}</span></div>'
                  f'<div style="font:600 8pt/4mm Montserrat;color:{NAVY}">{c["name"]}</div>')
@@ -251,15 +301,29 @@ def about_detail():
         f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP+48*BASE}mm;width:{span(12)}mm;background:{NAVY};padding:6mm;display:flex;justify-content:space-between;align-items:center">'
         f'<div><div class="ov" style="color:{LSTEEL}">Talk to us</div><div style="font:600 12pt/6mm Montserrat;color:#fff">Send your requirement for a quick quote</div></div>'
         f'<div style="font:600 10pt/5mm Montserrat;color:#fff;text-align:right">{tel()}<br>{mail()}</div></div>' + footer(3))
+def photo_cards(c, top):
+    """Four labelled product photos (detailed catalogue). Falls back to one wide tile."""
+    ph = PHOTOS.get(c['id'], [])
+    ch = 13 * BASE
+    ph = [(l, k) for l, k in ph if k in PHOTO_META]
+    if len(ph) < 4:
+        return (f'<div class="abs" style="left:{M_IN}mm;top:{top}mm;width:{span(12)}mm;height:{ch}mm;background:{MIST};overflow:hidden">'
+                f'{photo(c["id"], span(12), ch, pad=6)}</div>')
+    out = ''
+    for k, (label, key) in enumerate(ph[:4]):
+        out += (f'<div class="abs" style="left:{col_x(3*k)}mm;top:{top}mm;width:{span(3)}mm">'
+                f'<div style="position:relative;height:{ch}mm;background:{MIST};overflow:hidden">{photo(key, span(3), ch, pad=4)}</div>'
+                f'<div style="font:600 8pt/4mm Montserrat;color:{NAVY};margin-top:2mm">{label}</div></div>')
+    return out
+
 def detail_page(c, n):
     rows = ''.join(f'<tr><td style="width:{span(4)}mm">{a}</td><td style="width:{span(5)}mm">{b}</td><td>{m if m != "-" else "&ndash;"}</td></tr>' for a, b, m in c['rows'])
     also = ', '.join(c['items'])
     br = brands_row(c)
-    th = 18 if len(c['rows']) <= 8 else 15   # photo tile height in baselines
     return page(header(f'{c["no"]} · {GNAME[c["g"]]}', c['name']) +
         f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP}mm;width:{span(12)}mm;font:400 10pt/5mm Montserrat;color:{G900}">{c["intro"]}</div>' +
-        f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP+3*BASE}mm;width:{span(12)}mm;height:{th*BASE}mm;background:{MIST};overflow:hidden">{photo(c["id"], span(12), th*BASE, pad=6)}</div>' +
-        f'<div class="abs dcontent" style="left:{M_IN}mm;top:{CONTENT_TOP+(th+5)*BASE}mm;width:{span(12)}mm">'
+        photo_cards(c, CONTENT_TOP + 3*BASE) +
+        f'<div class="abs dcontent" style="left:{M_IN}mm;top:{CONTENT_TOP+20*BASE}mm;width:{span(12)}mm">'
         f'<table class="sp"><tr><th>Product</th><th>Types and options</th><th>Material</th></tr>{rows}</table>'
         f'<div class="ov" style="color:{GREY};margin-top:5mm">Full list</div><div style="font:400 8pt/4mm Montserrat;color:{G900};margin-top:1mm">{also}.</div>'
         + (f'<div style="margin-top:5mm">{br}</div>' if br else '') + '</div>' +
@@ -276,7 +340,8 @@ def build():
     pm_print = {i: 3+k for k, (_, ids) in enumerate(PRINT_PAGES) for i in ids}
     p8 = [cover(), about_print(pm_print)] + [product_page(3+k, t, ids) for k, (t, ids) in enumerate(PRINT_PAGES)] + [back()]
     pm_det = {c['id']: 4+k for k, c in enumerate(CATS)}
-    d = [cover(), contents_page(pm_det), about_detail()] + [detail_page(c, 4+k) for k, c in enumerate(CATS)] + [back(full_credits=True)]
+    PHOTO_DPI[0] = 200  # detailed catalogue is screen only
+    d = [cover(), contents_page(pm_det), about_detail()] + [detail_page(c, 4+k) for k, c in enumerate(CATS)] + [credits_page(4+len(CATS)), back(full_credits=True)]
     out = {}
     for name, pages, bl in [('print', p8, BLEED), ('print-preview', p8, 0), ('detailed', d, 0)]:
         # rebuild with bleed-specific CSS (pages are bleed-agnostic; .t offsets them)

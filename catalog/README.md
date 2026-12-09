@@ -5,7 +5,7 @@
 |---|---|
 | `metrix-catalogue-8-page-PRINT-cmyk-3mm-bleed.pdf` | Send to the printer. A4, 8 pages, 3 mm bleed, CMYK |
 | `metrix-catalogue-8-page-screen.pdf` | Same 8 pages for WhatsApp/email |
-| `metrix-catalogue-detailed-24-page.pdf` | Detailed soft copy: contents, about, one page per category, links |
+| `metrix-catalogue-detailed-25-page.pdf` | Detailed soft copy: contents, about, one page per category, links |
 
 ## Rebuild
 ```
@@ -18,6 +18,6 @@ node render2.js ../html/detailed.html detailed.pdf png 210 297
 Needs Playwright (Chromium), Python `qrcode` and `pikepdf`.
 
 - Content (categories, items, brands): `data.py`. Contacts: `CO` in `catalogue.py` (set `web` when the website exists).
-- Illustrations: `illus.py`. Grid: `grid.py`.
+- Photos: sources in `catalog/assets/photos/src/`, picks per category in `photos.py`, credits in `credits.json`. Run `python3 photo_prep.py [keys]` to cut out (rembg); keys in `fill.json` are used full-frame. Illustrations (`illus.py`) are only a fallback. Grid: `grid.py`.
 - Brand logos: PNGs in `catalog/assets/logos/` (cropped from the DK reference pages by `crop_logos.py`), embedded by `brand_tile()`. A missing file falls back to a name tile.
 - `build.py` / `render.js` are the stage 1-2 drafts, kept for reference.

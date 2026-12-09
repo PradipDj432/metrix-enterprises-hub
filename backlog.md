@@ -13,7 +13,8 @@ Everything still to do. When work starts, note it in `progress.md`. When done, t
 - [ ] **P3 · Owner** Commission or send real photography (direction in guidelines, page "Photography direction").
 
 ## To do — Dev
-- [ ] **P1 · Dev** Real, clear, matching product photos for all 20 categories (owner asked 2026-12-09). Needs a photo source: free Unsplash developer key, or supplier photos.
+- [x] Real, matching product photos, 4 per category (2026-12-09).
+- [ ] **P3 · Dev** Swap any photo for a supplier/brand photo if the owner prefers (suppliers have given permission).
 - [ ] **P3 · Dev** Convert embedded logo images to CMYK in the print PDF (vector colours already CMYK).
 - [ ] **P2 · Dev** Add the website to catalogue back cover once the owner sends it; rebuild PDFs.
 - [ ] **P3 · Dev** Ask the chosen printer for their PDF spec (crop marks, ICC profile) before printing.

@@ -62,3 +62,8 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 - **Date:** 2026-12-09 · **Status:** Accepted
 - **Context:** D-011 asked for official logos from brand websites, but those sites block downloads from the cloud.
 - **Decision:** Use the official logos as printed in DK Engineer's catalogue (`references/dk-engineers/`), cropped and cleaned by `catalog/source/scripts/crop_logos.py`, never redrawn. Replace with a vector file from the brand's media kit when one is available.
+
+## D-014 — Product photos in the catalogue
+- **Date:** 2026-12-09 · **Status:** Accepted
+- **Context:** Owner has no photos and asked for real, clear, matching photos of the exact items (replaces the illustration part of D-011/D-012).
+- **Decision:** Use openly licensed photos (Unsplash License, CC BY, CC BY-SA, CC0, public domain) from Unsplash, Wikimedia Commons and Flickr via Openverse, 4 per category, cut out and graded to one style on Mist tiles (`catalog/source/scripts/photo_prep.py`). Credits in `catalog/assets/photos/credits.json`, a credits page in the detailed catalogue and a credit line on the print back cover. Owner says suppliers allow use of their product photos; these can replace any photo later.
