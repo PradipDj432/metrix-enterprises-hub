@@ -1,0 +1,276 @@
+"""Metrix Enterprises visiting card, 90 x 55 mm, 3 mm bleed, double sided.
+Builds: pdf/ print PDF (CMYK, bleed), print PDF with crop marks, screen PDF (RGB, trim), png/ previews.
+usage: python3 visiting-card/source/build_card.py [--email gmail|domain]
+Contact details come from business.md. Logo: brand/01-logos/horizontal-two-line (clear space trimmed only).
+Brand logos: catalog/assets/logos (D-013)."""
+import os, re, sys, subprocess, base64, math, zlib
+from PIL import Image
+import numpy as np
+import pikepdf
+from pikepdf import Operator, Name
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+OUT = os.path.join(ROOT, 'visiting-card')
+TMP = '/tmp/vcard'; os.makedirs(TMP, exist_ok=True)
+
+EMAIL_MODE = 'gmail'
+if '--email' in sys.argv: EMAIL_MODE = sys.argv[sys.argv.index('--email') + 1]
+
+# ---- content (business.md) ----
+C = dict(
+    name='Mahesh Jaliya', role='Proprietor',
+    descriptor='Industrial Supplies and Engineering Solutions',
+    phone='+91 63524 71043',
+    email='themetrixenterprises@gmail.com' if EMAIL_MODE == 'gmail' else 'info@metrixenterprises.in',
+    web='www.metrixenterprises.in',  # domain assumed until purchase is confirmed
+    addr=['201, 2nd Floor,', 'G.R. Complex, Khatri Pole,', 'Gandhi Road, Ahmedabad,', 'Gujarat – 380001'],
+    gstin='24COGPJ9918E1ZU',
+)
+BRANDS = ['bosch', 'skf', 'parker', 'festo', 'smc',
+          'janatics', 'fenner', 'hitachi', 'stanley', 'mitutoyo',
+          'norton', 'cumi', 'esab', 'unbrako', 'dunlop',
+          'astral', 'finolex', 'landt-valves', 'indef', 'karam']
+
+NAVY, BLUE, GREY, LIGHT = '#0A2D6B', '#007BFF', '#6B7280', '#C9D3E6'
+W, H, B = 90, 55, 3            # trim and bleed, mm
+PW, PH = W + 2 * B, H + 2 * B  # page with bleed
+
+def trimmed_svg(path):
+    """Master logo SVG with its built-in 2X clear space cropped from the viewBox (geometry untouched)."""
+    s = open(path).read()
+    vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', s).group(1).split()]
+    pad = float(re.search(r'translate\(([\d.]+) ', s).group(1))
+    w, h = vb[2] - 2 * pad, vb[3] - 2 * pad
+    s = re.sub(r'viewBox="[^"]+" width="[^"]+" height="[^"]+"', f'viewBox="{pad} {pad} {w} {h}"', s, count=1)
+    return s, w / h
+
+def data_uri(s, mime='image/svg+xml'):
+    if isinstance(s, str): s = s.encode()
+    return f'data:{mime};base64,' + base64.b64encode(s).decode()
+
+def icon(kind):
+    p = {'phone': '<path d="M7 2.5 H17 V21.5 H7 Z"/><path d="M10.5 18 H13.5"/>',
+         'mail': '<path d="M2.5 5 H21.5 V19 H2.5 Z"/><path d="M2.5 6 L12 13.5 L21.5 6"/>',
+         'web': None, 'pin': None}[kind]
+    if p is None:  # use the kit icons as drawn
+        f = {'web': 'global', 'pin': 'location'}[kind]
+        s = open(f'{ROOT}/brand/05-graphic-elements/icons/svg/metrix-icon-{f}.svg').read()
+    else:
+        s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0A2D6B" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">{p}</svg>'
+    s = re.sub(r'<title>.*?</title>', '', s).replace('#0A2D6B', BLUE)
+    return data_uri(s)
+
+def font_face():
+    out = ''
+    for wt, nm in [(400, 'Regular'), (500, 'Medium'), (600, 'SemiBold'), (700, 'Bold')]:
+        out += f"@font-face{{font-family:M;font-weight:{wt};src:url('file://{ROOT}/brand/04-typography/fonts/Montserrat-{nm}.ttf')}}\n"
+    return out
+
+def brand_tiles(x0, y0, gw, gh, cols, rows):
+    cw, ch = gw / cols, gh / rows
+    bw, bh = cw - 3.2, ch - 2.6          # logo box inside each cell
+    area = 0.62 * bw * bh                 # equal optical area for every logo
+    html = ''
+    for i, n in enumerate(BRANDS):
+        im = Image.open(f'{ROOT}/catalog/assets/logos/{n}.png'); a = im.width / im.height
+        h = math.sqrt(area / a); w = a * h
+        if w > bw: w, h = bw, bw / a
+        if h > bh: w, h = bh * a, bh
+        cx = x0 + (i % cols) * cw + cw / 2; cy = y0 + (i // cols) * ch + ch / 2
+        src = 'file://' + f'{ROOT}/catalog/assets/logos/{n}.png'
+        html += f'<img class="a" src="{src}" style="left:{cx - w/2:.3f}mm;top:{cy - h/2:.3f}mm;width:{w:.3f}mm;height:{h:.3f}mm">'
+    # hairline grid
+    for c in range(1, cols):
+        html += f'<div class="a" style="left:{x0 + c*cw - 0.05:.3f}mm;top:{y0 + 1.2}mm;width:0.1mm;height:{gh - 2.4}mm;background:{LIGHT}"></div>'
+    for r in range(1, rows):
+        html += f'<div class="a" style="left:{x0 + 1.2}mm;top:{y0 + r*ch - 0.05:.3f}mm;width:{gw - 2.4}mm;height:0.1mm;background:{LIGHT}"></div>'
+    return html
+
+def build_html():
+    logo, la = trimmed_svg(f'{ROOT}/brand/01-logos/horizontal-two-line/svg/metrix-horizontal-two-line-primary.svg')
+    mark, ma = trimmed_svg(f'{ROOT}/brand/01-logos/mark/svg/metrix-mark-primary.svg')
+    o = B  # trim offset
+    LW = 37  # logo width mm (min for two-line logo is 25 mm)
+    panel = 25.5  # navy panel top, from trim top
+    css = f'''{font_face()}
+@page{{size:{PW}mm {PH}mm;margin:0}} *{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{width:{PW}mm;background:#fff}} body{{font-family:M;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.pg{{position:relative;width:{PW}mm;height:{PH}mm;overflow:hidden;page-break-after:always;background:#fff}}
+.a{{position:absolute;display:block}}
+.nm{{font:700 10pt/1 M;color:{NAVY};letter-spacing:.01em}} .rl{{font:500 6.5pt/1 M;color:{GREY};margin-top:1.4mm;letter-spacing:.04em}}
+.ds{{font:600 5.6pt/1 M;color:{GREY};letter-spacing:.11em;text-transform:uppercase}}
+.ln{{font:500 6.4pt/1 M;color:#fff;display:flex;align-items:center;white-space:nowrap;height:3.5mm}}
+.ln img{{width:2.6mm;height:2.6mm;margin-right:1.8mm;flex:none}}
+.ad{{font:500 6.1pt/4.8mm M;color:#fff;white-space:nowrap}} .lb{{font:700 5.4pt/1 M;color:{LIGHT};letter-spacing:.11em}}
+.hd{{font:700 6pt/1 M;color:{NAVY};letter-spacing:.14em}}
+'''
+    front = f'''<div class="pg">
+<img class="a" src="{data_uri(logo)}" style="left:{o+5}mm;top:{o+5.2}mm;width:{LW}mm;height:{LW/la:.3f}mm">
+<div class="a" style="right:{o+5}mm;top:{o+6.2}mm;text-align:right"><div class="nm">{C['name']}</div><div class="rl">{C['role']}</div></div>
+<div class="a ds" style="left:{o+5}mm;top:{o+19.4}mm">{C['descriptor']}</div>
+<div class="a" style="left:0;top:{o+panel}mm;width:{PW}mm;height:{PH}mm;background:{NAVY}"></div>
+<div class="a" style="left:0;top:{o+panel}mm;width:{PW}mm;height:0.7mm;background:{BLUE}"></div>
+<div class="a" style="left:{o+5}mm;top:{o+panel+4.1}mm">
+  <div class="ln"><img src="{icon('phone')}">{C['phone']}</div>
+  <div class="ln" style="margin-top:1.3mm"><img src="{icon('mail')}">{C['email']}</div>
+  <div class="ln" style="margin-top:1.3mm"><img src="{icon('web')}">{C['web']}</div>
+  <div class="ln" style="margin-top:1.3mm"><span class="lb" style="width:2.6mm;margin-right:1.8mm"></span><span class="lb">GSTIN&nbsp;&nbsp;</span><span style="letter-spacing:.03em">{C['gstin']}</span></div>
+</div>
+<div class="a" style="left:{o+49.5}mm;top:{o+panel+3.45}mm;display:flex">
+  <img src="{icon('pin')}" style="width:2.6mm;height:2.6mm;margin:1.1mm 1.8mm 0 0;flex:none">
+  <div class="ad">{'<br>'.join(C['addr'])}</div>
+</div>
+</div>'''
+    gx, gy, gw, gh = o + 5, o + 11.2, 80, 33.4
+    back = f'''<div class="pg">
+<img class="a" src="{data_uri(mark)}" style="left:{o+5}mm;top:{o+4.6}mm;width:{3.6*ma:.3f}mm;height:3.6mm">
+<div class="a hd" style="left:{o+5+3.6*ma+2}mm;top:{o+5.45}mm">BRANDS WE DEAL IN</div>
+<div class="a" style="right:{o+5}mm;top:{o+5.45}mm;font:600 6pt/1 M;color:{GREY};letter-spacing:.1em">AND MANY MORE</div>
+{brand_tiles(gx, gy, gw, gh, 5, 4)}
+<div class="a" style="left:0;top:{o+47.2}mm;width:{PW}mm;height:{PH}mm;background:{NAVY}"></div>
+<div class="a" style="left:0;top:{o+47.2}mm;width:{PW}mm;height:0.7mm;background:{BLUE}"></div>
+<div class="a" style="left:{o+5}mm;top:{o+49.7}mm;font:600 6.2pt/1 M;color:#fff;letter-spacing:.06em">{C['web']}</div>
+<div class="a" style="right:{o+5}mm;top:{o+49.7}mm;font:600 6.2pt/1 M;color:#fff;letter-spacing:.06em">{C['phone']}</div>
+</div>'''
+    p = f'{TMP}/card.html'
+    open(p, 'w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{front}{back}</body></html>')
+    return p
+
+RENDER = r'''
+const {chromium} = require('playwright');
+(async () => {
+  const [, , html, pdf, png1, png2, pw, ph] = process.argv;
+  const b = await chromium.launch(); const p = await b.newPage({deviceScaleFactor: 1});
+  await p.goto('file://' + html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
+  await p.pdf({path: pdf, width: pw + 'mm', height: ph + 'mm', printBackground: true, preferCSSPageSize: true});
+  await b.close();
+})();'''
+
+# ---- CMYK conversion (brand formula, full GCR; same as catalog/source/scripts/tocmyk.py) ----
+def cmyk(r, g, b):
+    k = 1 - max(r, g, b)
+    if k >= 0.9999: return (0, 0, 0, 1)
+    return ((1-r-k)/(1-k), (1-g-k)/(1-k), (1-b-k)/(1-k), k)
+
+def conv_stream(owner):
+    out = []
+    for operands, op in pikepdf.parse_content_stream(owner):
+        o = str(op)
+        if o in ('rg', 'RG'):
+            out.append(([round(v, 4) for v in cmyk(*[float(x) for x in operands])], Operator('k' if o == 'rg' else 'K')))
+        elif o in ('g', 'G'):
+            out.append(([0, 0, 0, round(1 - float(operands[0]), 4)], Operator('k' if o == 'g' else 'K')))
+        else:
+            out.append((operands, op))
+    return pikepdf.unparse_content_stream(out)
+
+def conv_image(pdf, x):
+    if x.get('/ColorSpace') == Name.DeviceCMYK: return
+    from pikepdf import PdfImage
+    im = PdfImage(x).as_pil_image().convert('RGB')
+    a = np.asarray(im).astype(np.float32) / 255
+    k = 1 - a.max(axis=2); d = np.where(k < 0.9999, 1 - k, 1)
+    c = (1 - a[..., 0] - k) / d; m = (1 - a[..., 1] - k) / d; y = (1 - a[..., 2] - k) / d
+    arr = (np.clip(np.stack([c, m, y, k], 2), 0, 1) * 255 + 0.5).astype(np.uint8)
+    x.write(zlib.compress(arr.tobytes(), 9), filter=Name.FlateDecode)
+    x.ColorSpace = Name.DeviceCMYK; x.BitsPerComponent = 8
+    for key in ('/DecodeParms', '/Decode', '/Intent'):
+        if key in x: del x[key]
+
+def walk(res, pdf):
+    for _, x in (res.get('/XObject', {}) or {}).items():
+        st = x.get('/Subtype')
+        if st == '/Form':
+            x.write(conv_stream(x))
+            if '/Group' in x: x.Group.CS = Name.DeviceCMYK
+            walk(x.get('/Resources', {}), pdf)
+        elif st == '/Image':
+            conv_image(pdf, x)
+    for _, pat in (res.get('/Pattern', {}) or {}).items():
+        pass
+
+def to_cmyk(src, dst):
+    pdf = pikepdf.open(src)
+    mm = 72 / 25.4
+    for page in pdf.pages:
+        page.contents_coalesce(); page.Contents.write(conv_stream(page))
+        if '/Group' in page.obj: page.obj.Group.CS = Name.DeviceCMYK
+        walk(page.Resources, pdf)
+        page.obj.TrimBox = [B*mm, B*mm, (B+W)*mm, (B+H)*mm]
+        page.obj.BleedBox = [0, 0, PW*mm, PH*mm]
+    pdf.docinfo['/Title'] = 'Metrix Enterprises visiting card, 90 x 55 mm, 3 mm bleed, CMYK (page 1 front, page 2 back)'
+    pdf.docinfo['/Author'] = 'Metrix Enterprises'
+    pdf.save(dst)
+
+def crop_marks(src, dst, slug=10):
+    """Same artwork on a larger sheet with crop marks (0.25 pt registration) and a slug line."""
+    mm = 72 / 25.4
+    srcpdf = pikepdf.open(src); out = pikepdf.new()
+    SW, SH = PW + 2*slug, PH + 2*slug
+    for i, sp in enumerate(srcpdf.pages):
+        form = out.copy_foreign(sp.as_form_xobject())
+        pg = out.add_blank_page(page_size=(SW*mm, SH*mm))
+        pg.Resources = pikepdf.Dictionary(XObject=pikepdf.Dictionary(Fm0=form))
+        ox, oy = slug*mm, slug*mm
+        tl, tb, tr, tt = (slug+B)*mm, (slug+B)*mm, (slug+B+W)*mm, (slug+B+H)*mm
+        L0, L1 = (slug - 1)*mm, (slug - 1 - 6)*mm  # marks stop 1 mm outside the bleed... measured from sheet edge below
+        s = f'q 1 0 0 1 {ox} {oy} cm /Fm0 Do Q\nq 0.25 w 1 1 1 1 K\n'
+        g = (B + 1) * mm   # gap: marks start 1 mm outside the bleed edge
+        ln = 6 * mm
+        for x in (tl, tr):
+            s += f'{x} {tb - g} m {x} {tb - g - ln} l S {x} {tt + g} m {x} {tt + g + ln} l S\n'
+        for y in (tb, tt):
+            s += f'{tl - g} {y} m {tl - g - ln} {y} l S {tr + g} {y} m {tr + g + ln} {y} l S\n'
+        s += 'Q\n'
+        side = 'FRONT' if i == 0 else 'BACK'
+        s += f'BT /F1 5 Tf 0 0 0 1 k {(slug+B+W/2-30)*mm} {2.5*mm} Td (Metrix Enterprises visiting card  {side}  90 x 55 mm  bleed 3 mm  CMYK) Tj ET\n'
+        pg.Resources.Font = pikepdf.Dictionary(F1=pikepdf.Dictionary(Type=Name.Font, Subtype=Name.Type1, BaseFont=Name.Helvetica))
+        pg.Contents = out.make_stream(s.encode())
+        pg.obj.TrimBox = [tl, tb, tr, tt]
+        pg.obj.BleedBox = [ox, oy, ox + PW*mm, oy + PH*mm]
+    out.docinfo['/Title'] = 'Metrix Enterprises visiting card with crop marks (page 1 front, page 2 back)'
+    out.save(dst)
+
+def screen_pdf(src, dst):
+    """RGB, trimmed to 90 x 55 mm, for WhatsApp/email."""
+    mm = 72 / 25.4
+    pdf = pikepdf.open(src)
+    for page in pdf.pages:
+        page.obj.MediaBox = page.obj.CropBox = [B*mm, B*mm, (B+W)*mm, (B+H)*mm]
+    pdf.docinfo['/Title'] = 'Metrix Enterprises visiting card (screen)'
+    pdf.save(dst)
+
+def previews(cmyk_pdf, tag):
+    # render the CMYK print file itself (what the printer gets), crop to trim
+    dpi = 600
+    subprocess.run(['pdftoppm', '-r', str(dpi), '-png', cmyk_pdf, f'{TMP}/p'], check=True)
+    px = dpi / 25.4
+    sides = []
+    for i, side in ((1, 'front'), (2, 'back')):
+        im = Image.open(f'{TMP}/p-{i}.png').convert('RGB')
+        t = im.crop((round(B*px), round(B*px), round((B+W)*px), round((B+H)*px)))
+        t.save(f'{OUT}/png/metrix-visiting-card{tag}-{side}.png', optimize=True)
+        sides.append(t)
+    # presentation: both sides on a soft background with shadow
+    from PIL import ImageFilter, ImageDraw
+    s = 0.6; cw, ch = int(sides[0].width * s), int(sides[0].height * s)
+    pad = 120; bg = Image.new('RGB', (cw + 2*pad, 2*ch + 3*pad), '#E9EDF4')
+    for j, im in enumerate(sides):
+        x, y = pad, pad + j*(ch + pad)
+        sh = Image.new('L', bg.size, 0); ImageDraw.Draw(sh).rectangle([x+10, y+18, x+cw+10, y+ch+18], fill=90)
+        sh = sh.filter(ImageFilter.GaussianBlur(22)); bg.paste(Image.new('RGB', bg.size, '#9AA6BB'), (0, 0), sh)
+        bg.paste(im.resize((cw, ch), Image.LANCZOS), (x, y))
+    bg.save(f'{OUT}/png/metrix-visiting-card{tag}-both-sides.png', optimize=True)
+
+if __name__ == '__main__':
+    tag = '' if EMAIL_MODE == 'gmail' else '-domain-email'
+    html = build_html()
+    js = f'{TMP}/render.js'; open(js, 'w').write(RENDER)
+    rgb = f'{TMP}/card-rgb.pdf'
+    subprocess.run(['node', js, html, rgb, '', '', str(PW), str(PH)], check=True, cwd='/tmp')
+    base = f'{OUT}/pdf/metrix-visiting-card{tag}'
+    to_cmyk(rgb, f'{base}-print-cmyk-bleed.pdf')
+    crop_marks(f'{base}-print-cmyk-bleed.pdf', f'{base}-print-cmyk-cropmarks.pdf')
+    screen_pdf(rgb, f'{base}-screen.pdf')
+    previews(f'{base}-print-cmyk-bleed.pdf', tag)
+    print('done', base)

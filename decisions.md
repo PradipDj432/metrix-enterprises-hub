@@ -72,3 +72,7 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 - **Date:** 2026-12-09 · **Status:** Accepted
 - **Context:** Owner reviewed v2 (real photos, logos, credits) and did not like the result.
 - **Decision:** Keep v2 files and sources in the hub for reference (`catalog/pdf/`, `catalog/assets/`). Do not build v3 until the owner says what to change.
+
+## D-016 — Visiting card format and content
+- **Date:** 2026-12-09 · **Status:** Proposed
+- **Decision:** Indian standard 90 × 55 mm, 3 mm bleed, 5 mm safe area, CMYK by the brand formula, double sided. Front: two-line logo, owner name and title, descriptor, phone, email, website, GSTIN, Gandhi Road address. Back: "Brands we deal in" with 20 logos from the catalogue set (D-013) plus website and phone. Email stays Gmail until the domain email works; a domain-email version is ready. Wording "deal in", never "authorised".
