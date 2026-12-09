@@ -15,6 +15,7 @@ TMP = '/tmp/vcard'; os.makedirs(TMP, exist_ok=True)
 
 EMAIL_MODE = 'gmail'
 if '--email' in sys.argv: EMAIL_MODE = sys.argv[sys.argv.index('--email') + 1]
+FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'a'   # a | b | c (see fronts())
 
 # ---- content (business.md) ----
 C = dict(
@@ -25,7 +26,17 @@ C = dict(
     web='www.metrixenterprises.in',  # domain assumed until purchase is confirmed
     addr=['201, 2nd Floor,', 'G.R. Complex, Khatri Pole,', 'Gandhi Road, Ahmedabad,', 'Gujarat – 380001'],
     gstin='24COGPJ9918E1ZU',
+    products='Hoses · Valves · Pneumatics · Hydraulics · Power Transmission · Tools',
 )
+VCARD = ('BEGIN:VCARD\nVERSION:3.0\nN:Jaliya;Mahesh;;;\nFN:Mahesh Jaliya\nORG:Metrix Enterprises\nTITLE:Proprietor\n'
+         'TEL;TYPE=CELL:+916352471043\nEMAIL:{email}\nURL:https://{web}\nEND:VCARD')
+
+def qr_svg(data, fg='#0A2D6B'):
+    import qrcode
+    q = qrcode.QRCode(border=0, error_correction=qrcode.constants.ERROR_CORRECT_M); q.add_data(data); q.make(fit=True)
+    m = q.get_matrix(); n = len(m)
+    d = ''.join(f'M{x} {y}h1v1h-1z' for y, r in enumerate(m) for x, v in enumerate(r) if v)
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n} {n}" shape-rendering="crispEdges"><path fill="{fg}" d="{d}"/></svg>', n
 BRANDS = ['bosch', 'skf', 'parker', 'festo', 'smc',
           'janatics', 'fenner', 'hitachi', 'stanley', 'mitutoyo',
           'norton', 'cumi', 'esab', 'unbrako', 'dunlop',
@@ -86,6 +97,66 @@ def brand_tiles(x0, y0, gw, gh, cols, rows):
         html += f'<div class="a" style="left:{x0 + 1.2}mm;top:{y0 + r*ch - 0.05:.3f}mm;width:{gw - 2.4}mm;height:0.1mm;background:{LIGHT}"></div>'
     return html
 
+def fronts(o, logo, la):
+    rev, _ = trimmed_svg(f'{ROOT}/brand/01-logos/horizontal-two-line/svg/metrix-horizontal-two-line-reversed-colour.svg')
+    qr, qn = qr_svg(VCARD.format(email=C['email'], web=C['web'].replace('www.', '')))
+    def rows(color='#fff', ic=BLUE, gst_lb=LIGHT, items=('phone', 'mail', 'web', 'gst')):
+        h = ''
+        for i, k in enumerate(items):
+            mt = '' if i == 0 else 'margin-top:1.3mm;'
+            if k == 'gst':
+                h += f'<div class="ln" style="{mt}color:{color}"><span style="width:2.6mm;margin-right:1.8mm"></span><span class="lb" style="color:{gst_lb}">GSTIN&nbsp;&nbsp;</span><span style="letter-spacing:.03em">{C['gstin']}</span></div>'
+            else:
+                v = {'phone': C['phone'], 'mail': C['email'], 'web': C['web']}[k]
+                h += f'<div class="ln" style="{mt}color:{color}"><img src="{icon(k)}">{v}</div>'
+        return h
+    def addr(color, lines, top, left, lh=4.8):
+        return (f'<div class="a" style="left:{left}mm;top:{top}mm;display:flex"><img src="{icon('pin')}" style="width:2.6mm;height:2.6mm;margin:{(lh-2.6)/2:.2f}mm 1.8mm 0 0;flex:none">'
+                f'<div class="ad" style="color:{color};line-height:{lh}mm">{'<br>'.join(lines)}</div></div>')
+    qrimg = lambda x, y, sz: f'<img class="a" src="{data_uri(qr)}" style="left:{x}mm;top:{y}mm;width:{sz}mm;height:{sz}mm">'
+    F = {}
+    # A: full Navy front, reversed logo, QR on a white tile, contacts below
+    F['a'] = f'''<div class="pg" style="background:{NAVY}">
+<img class="a" src="{data_uri(rev)}" style="left:{o+5}mm;top:{o+5}mm;width:33mm;height:{33/la:.3f}mm">
+<div class="a" style="left:{o+70.5}mm;top:{o+4.5}mm;width:14.5mm;height:14.5mm;background:#fff;border-radius:.8mm"></div>
+{qrimg(o+71.5, o+5.5, 12.5)}
+<div class="a" style="left:{o+5}mm;top:{o+19.2}mm"><div class="nm" style="color:#fff">{C['name']}</div><div class="rl" style="color:{LIGHT}">{C['role']}</div></div>
+<div class="a" style="left:{o+5}mm;top:{o+28.2}mm;width:10mm;height:.6mm;background:{BLUE}"></div>
+<div class="a" style="left:{o+5}mm;top:{o+31.6}mm">{rows()}</div>
+{addr('#fff', C['addr'], o+31.6-0.65, o+49.5)}
+<div class="a" style="right:{o+5}mm;top:{o+20.6}mm;font:600 4.6pt/1 M;color:{LIGHT};letter-spacing:.1em;width:14.5mm;text-align:center">SCAN TO SAVE</div>
+</div>'''
+    # B: white left with logo, name and QR; Navy right panel with every contact
+    px = 38
+    F['b'] = f'''<div class="pg">
+<img class="a" src="{data_uri(logo)}" style="left:{o+5}mm;top:{o+5.5}mm;width:30mm;height:{30/la:.3f}mm">
+<div class="a" style="left:{o+5}mm;top:{o+19.5}mm"><div class="nm" style="font-size:9.5pt">{C['name']}</div><div class="rl">{C['role']}</div></div>
+{qrimg(o+5, o+36.5, 13.5)}
+<div class="a" style="left:{o+20.5}mm;top:{o+40.6}mm;font:600 4.6pt/1.45 M;color:{GREY};letter-spacing:.1em">SCAN TO<br>SAVE<br>CONTACT</div>
+<div class="a" style="left:{o+px}mm;top:0;width:{PW}mm;height:{PH}mm;background:{NAVY}"></div>
+<div class="a" style="left:{o+px}mm;top:0;width:.7mm;height:{PH}mm;background:{BLUE}"></div>
+<div class="a" style="left:{o+px+4.2}mm;top:{o+6.2}mm" class="bp">{rows(items=('phone','mail','web'))}</div>
+{addr('#fff', ['201, 2nd Floor, G.R. Complex,', 'Khatri Pole, Gandhi Road,', 'Ahmedabad – 380001, Gujarat'], o+22.6, o+px+4.2, 3.6)}
+<div class="a" style="left:{o+px+4.2}mm;top:{o+38.6}mm;width:{90-px-9.2}mm;height:.1mm;background:#3B5687"></div>
+<div class="a" style="left:{o+px+4.2}mm;top:{o+41.2}mm"><div class="ln" style="color:#fff"><span class="lb">GSTIN&nbsp;&nbsp;</span><span style="letter-spacing:.03em">{C['gstin']}</span></div></div>
+<div class="a" style="left:{o+px+4.2}mm;top:{o+46.4}mm;font:600 4.6pt/1.5 M;color:{LIGHT};letter-spacing:.08em;width:{90-px-9.2}mm">INDUSTRIAL SUPPLIES AND<br>ENGINEERING SOLUTIONS</div>
+</div>'''
+    # C: clean white, contacts + QR, product range line, Navy address strip
+    F['c'] = f'''<div class="pg">
+<img class="a" src="{data_uri(logo)}" style="left:{o+5}mm;top:{o+5}mm;width:33mm;height:{33/la:.3f}mm">
+<div class="a" style="right:{o+5}mm;top:{o+5.8}mm;text-align:right"><div class="nm">{C['name']}</div><div class="rl">{C['role']}</div></div>
+<div class="a" style="left:{o+5}mm;top:{o+18.2}mm;width:80mm;height:.25mm;background:{BLUE}"></div>
+<div class="a" style="left:{o+5}mm;top:{o+21.6}mm">{rows(color=NAVY, gst_lb=GREY)}</div>
+{qrimg(o+71.5, o+21.6, 13.5)}
+<div class="a" style="left:{o+57.5}mm;top:{o+27.6}mm;font:600 4.6pt/1.45 M;color:{GREY};letter-spacing:.1em;text-align:right;width:12.5mm">SCAN TO<br>SAVE<br>CONTACT</div>
+<div class="a" style="left:0;top:{o+43.6}mm;width:{PW}mm;height:{PH}mm;background:{NAVY}"></div>
+<div class="a" style="left:0;top:{o+43.6}mm;width:{PW}mm;height:.6mm;background:{BLUE}"></div>
+<div class="a" style="left:{o+5}mm;top:{o+46.2}mm;display:flex;align-items:center"><img src="{icon('pin')}" style="width:2.4mm;height:2.4mm;margin-right:1.6mm">
+<span style="font:500 5.5pt/1 M;color:#fff;white-space:nowrap">201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road, Ahmedabad – 380001</span></div>
+<div class="a" style="left:{o+5}mm;top:{o+50.6}mm;font:600 4.6pt/1 M;color:{LIGHT};letter-spacing:.04em;white-space:nowrap">{C['products'].upper()}</div>
+</div>'''
+    return F
+
 def build_html():
     logo, la = trimmed_svg(f'{ROOT}/brand/01-logos/horizontal-two-line/svg/metrix-horizontal-two-line-primary.svg')
     mark, ma = trimmed_svg(f'{ROOT}/brand/01-logos/mark/svg/metrix-mark-primary.svg')
@@ -102,7 +173,7 @@ html,body{{width:{PW}mm;background:#fff}} body{{font-family:M;-webkit-print-colo
 .ln{{font:500 6.4pt/1 M;color:#fff;display:flex;align-items:center;white-space:nowrap;height:3.5mm}}
 .ln img{{width:2.6mm;height:2.6mm;margin-right:1.8mm;flex:none}}
 .ad{{font:500 6.1pt/4.8mm M;color:#fff;white-space:nowrap}} .lb{{font:700 5.4pt/1 M;color:{LIGHT};letter-spacing:.11em}}
-.hd{{font:700 6pt/1 M;color:{NAVY};letter-spacing:.14em}}
+.bp .ln{{font-size:5.6pt}} .hd{{font:700 6pt/1 M;color:{NAVY};letter-spacing:.14em}}
 '''
     front = f'''<div class="pg">
 <img class="a" src="{data_uri(logo)}" style="left:{o+5}mm;top:{o+5.2}mm;width:{LW}mm;height:{LW/la:.3f}mm">
@@ -121,6 +192,7 @@ html,body{{width:{PW}mm;background:#fff}} body{{font-family:M;-webkit-print-colo
   <div class="ad">{'<br>'.join(C['addr'])}</div>
 </div>
 </div>'''
+    front = fronts(o, logo, la)[FRONT]
     gx, gy, gw, gh = o + 5, o + 11.2, 80, 33.4
     back = f'''<div class="pg">
 <img class="a" src="{data_uri(mark)}" style="left:{o+5}mm;top:{o+4.6}mm;width:{3.6*ma:.3f}mm;height:3.6mm">
@@ -263,7 +335,9 @@ def previews(cmyk_pdf, tag):
     bg.save(f'{OUT}/png/metrix-visiting-card{tag}-both-sides.png', optimize=True)
 
 if __name__ == '__main__':
-    tag = '' if EMAIL_MODE == 'gmail' else '-domain-email'
+    tag = ('' if EMAIL_MODE == 'gmail' else '-domain-email') + ('' if FRONT == 'a' and '--front' not in sys.argv else f'-front-{FRONT}')
+    if '--review' in sys.argv:
+        OUT = os.path.join(ROOT, 'visiting-card', 'review'); os.makedirs(f'{OUT}/pdf', exist_ok=True); os.makedirs(f'{OUT}/png', exist_ok=True)
     html = build_html()
     js = f'{TMP}/render.js'; open(js, 'w').write(RENDER)
     rgb = f'{TMP}/card-rgb.pdf'
