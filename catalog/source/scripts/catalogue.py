@@ -76,6 +76,7 @@ html,body{{background:#fff;font-family:Montserrat,sans-serif;color:{NAVY};-webki
 .dark .ph{{color:#66B0FF;text-decoration-color:#66B0FF}}
 .li{{font:500 7.5pt/4mm Montserrat;color:{G900};padding-left:3mm;position:relative}}
 .li:before{{content:"";position:absolute;left:0;top:1.6mm;width:1.2mm;height:1.2mm;background:{BLUE}}}
+.brandimg{{width:20mm;height:9mm;padding:0;justify-content:center;background:#fff;box-sizing:border-box}}.brandimg img{{max-height:5.5mm;max-width:16mm;display:block}}
 .brand{{height:7mm;padding:0 2.5mm;border:.25mm solid {G100};display:flex;align-items:center;font:700 7pt/4mm Montserrat;color:{G700};letter-spacing:.02em;white-space:nowrap}}
 table.sp{{border-collapse:collapse;width:100%}}
 table.sp th{{font:700 6.5pt/4mm Montserrat;letter-spacing:.1em;text-transform:uppercase;color:{GREY};text-align:left;padding:0 3mm 2mm 0;border-bottom:.35mm solid {NAVY}}}
@@ -103,10 +104,18 @@ def page(inner, dark_bg=None, anchor=None):
     bg = f'<div class="fb" style="background:{dark_bg}"></div>' if dark_bg else ''
     a = f' id="{anchor}"' if anchor else ''
     return f'<section class="pg"{a}><div class="t{" dark" if dark_bg else ""}">{bg}{inner}</div></section>'
+import os, base64
+LOGO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'logos')
+def brand_tile(b):
+    f = os.path.join(LOGO_DIR, b.lower().replace(' ','-').replace('&','and') + '.png')
+    if not os.path.exists(f): return f'<div class="brand">{b}</div>'
+    d = base64.b64encode(open(f,'rb').read()).decode()
+    return f'<div class="brand brandimg" title="{b}"><img alt="{b}" src="data:image/png;base64,{d}"></div>'
+
 def brands_row(c, label=True):
     if not c['brands']: return ''
     return ((f'<div class="ov" style="color:{GREY};margin-bottom:1.5mm">Brands</div>' if label else '') +
-            '<div style="display:flex;gap:2mm;flex-wrap:wrap">' + ''.join(f'<div class="brand">{b}</div>' for b in c['brands']) + '</div>')
+            '<div style="display:flex;gap:2mm;flex-wrap:wrap">' + ''.join(brand_tile(b) for b in c['brands']) + '</div>')
 
 # ---------- covers ----------
 def cover():

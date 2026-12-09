@@ -57,3 +57,8 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 ## D-012 — Catalogue format and production
 - **Date:** 2026-12-08 · **Status:** Proposed
 - **Decision:** Print: A4, 8 pages (saddle stitch), 3 mm bleed, CMYK by the brand formula (full GCR; Navy = C91 M58 Y0 K58), no prices. Screen: same design at trim size, links live. Product images are Claude-drawn line illustrations in Navy and Bright Blue (`catalog/source/scripts/illus.py`). UK spelling "Catalogue".
+
+## D-013 — Source of brand logos in the catalogue
+- **Date:** 2026-12-09 · **Status:** Accepted
+- **Context:** D-011 asked for official logos from brand websites, but those sites block downloads from the cloud.
+- **Decision:** Use the official logos as printed in DK Engineer's catalogue (`references/dk-engineers/`), cropped and cleaned by `catalog/source/scripts/crop_logos.py`, never redrawn. Replace with a vector file from the brand's media kit when one is available.

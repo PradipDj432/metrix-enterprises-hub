@@ -13,7 +13,8 @@ Everything still to do. When work starts, note it in `progress.md`. When done, t
 - [ ] **P3 · Owner** Commission or send real photography (direction in guidelines, page "Photography direction").
 
 ## To do — Dev
-- [ ] **P2 · Dev** Add official brand logo files to the catalogue brand tiles (could not be downloaded from this environment; currently brand names).
+- [ ] **P1 · Dev** Real, clear, matching product photos for all 20 categories (owner asked 2026-12-09). Needs a photo source: free Unsplash developer key, or supplier photos.
+- [ ] **P3 · Dev** Convert embedded logo images to CMYK in the print PDF (vector colours already CMYK).
 - [ ] **P2 · Dev** Add the website to catalogue back cover once the owner sends it; rebuild PDFs.
 - [ ] **P3 · Dev** Ask the chosen printer for their PDF spec (crop marks, ICC profile) before printing.
 - [ ] **P1 · Dev** Contacts arrived: update business card, letterhead, envelope, email signature, packaging label; rebuild PDFs.
@@ -26,4 +27,5 @@ Everything still to do. When work starts, note it in `progress.md`. When done, t
 - [x] Saved GST certificate and DK Engineer's reference catalogues (2026-12-08).
 - [x] Brand kit 2.0: logos, stroke system, variations, colour, type, graphics, applications, guidelines (2026-12-08).
 - [x] Two-line horizontal logo (2026-12-08).
+- [x] Brand logos on every catalogue category, 37 brands (2026-12-09).
 - [x] Hub repo set up like `aara-culture-hub` (2026-12-08).

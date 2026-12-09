@@ -19,5 +19,5 @@ Needs Playwright (Chromium), Python `qrcode` and `pikepdf`.
 
 - Content (categories, items, brands): `data.py`. Contacts: `CO` in `catalogue.py` (set `web` when the website exists).
 - Illustrations: `illus.py`. Grid: `grid.py`.
-- Brand logos are shown as name tiles; to use official logos, drop the files in and change `brands_row()`.
+- Brand logos: PNGs in `catalog/assets/logos/` (cropped from the DK reference pages by `crop_logos.py`), embedded by `brand_tile()`. A missing file falls back to a name tile.
 - `build.py` / `render.js` are the stage 1-2 drafts, kept for reference.
