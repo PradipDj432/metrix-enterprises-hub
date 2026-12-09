@@ -15,7 +15,7 @@ TMP = '/tmp/vcard'; os.makedirs(TMP, exist_ok=True)
 
 EMAIL_MODE = 'gmail'
 if '--email' in sys.argv: EMAIL_MODE = sys.argv[sys.argv.index('--email') + 1]
-FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'e'   # a|b|c|d|e (see fronts()); e = layout B + owner's 8 changes (D-019)
+FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'f'   # a..f (see fronts()); f = current (D-020)
 SLOGANS = {1: 'Right Parts. Right Brands. Right Time.', 2: 'Your Trusted Industrial Supply Partner',
            3: 'Quality Brands. Reliable Supply.', 4: 'Industrial Supplies and Engineering Solutions'}
 SLOGAN = SLOGANS[int(sys.argv[sys.argv.index('--slogan') + 1]) if '--slogan' in sys.argv else 1]
@@ -26,7 +26,7 @@ C = dict(
     descriptor='Industrial Supplies and Engineering Solutions',
     phone='+91 63524 71043',
     email='themetrixenterprises@gmail.com' if EMAIL_MODE == 'gmail' else 'info@metrixenterprises.in',
-    web='metrixenterprises.in',  # domain assumed until purchase is confirmed
+    web='www.metrixenterprises.in',  # domain assumed until purchase is confirmed
     addr=['201, 2nd Floor,', 'G.R. Complex, Khatri Pole,', 'Gandhi Road, Ahmedabad,', 'Gujarat – 380001'],
     gstin='24COGPJ9918E1ZU',
     products='Hoses · Valves · Pneumatics · Hydraulics · Power Transmission · Tools',
@@ -124,6 +124,45 @@ def skyline(x0, base, color):
     R(0, 3.2, 31, .45); R(0, 5.4, 15, .35)
     R(-1, -0.2, 33, .6)
     return ''.join(e)
+
+def hardware(items, color, sw):
+    """Line-art industrial hardware for backgrounds: (kind, cx, cy, size, angle) in mm."""
+    out = []
+    for kind, cx, cy, r, ang in items:
+        g = f'<g transform="translate({cx} {cy}) rotate({ang})" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round">'
+        if kind == 'nut':
+            hexp = ' '.join(f'{r*math.cos(math.radians(60*i)):.3f},{r*math.sin(math.radians(60*i)):.3f}' for i in range(6))
+            g += f'<polygon points="{hexp}"/><circle r="{r*.5:.3f}"/><circle r="{r*.36:.3f}"/>'
+        elif kind == 'washer':
+            g += f'<circle r="{r:.3f}"/><circle r="{r*.45:.3f}"/>'
+        elif kind == 'flange':
+            g += f'<circle r="{r:.3f}"/><circle r="{r*.42:.3f}"/>' + ''.join(
+                f'<circle cx="{r*.72*math.cos(math.radians(45*i)):.3f}" cy="{r*.72*math.sin(math.radians(45*i)):.3f}" r="{r*.09:.3f}"/>' for i in range(8))
+        elif kind == 'bolt':   # head at origin, shank along +x, length r*4
+            h = r; L = r * 4.2; d = r * .55
+            g += f'<rect x="{-h*.9:.3f}" y="{-h:.3f}" width="{h*.9:.3f}" height="{2*h:.3f}"/><line x1="{-h*.9:.3f}" y1="0" x2="0" y2="0" stroke-width="{sw*.6}"/>'
+            g += f'<rect x="0" y="{-d:.3f}" width="{L:.3f}" height="{2*d:.3f}"/>'
+            g += ''.join(f'<line x1="{L*.4 + i*r*.32:.3f}" y1="{-d:.3f}" x2="{L*.4 + i*r*.32 + r*.2:.3f}" y2="{d:.3f}"/>' for i in range(int(L*.6/(r*.32))))
+        elif kind == 'spanner':  # open-end spanner, length r*6
+            L = r * 6; w = r * .55
+            g += (f'<path d="M {r*.9:.3f} {-w:.3f} L {L:.3f} {-w:.3f} L {L:.3f} {w:.3f} L {r*.9:.3f} {w:.3f}"/>'
+                  f'<path d="M {r*.9:.3f} {-w:.3f} A {r} {r} 0 1 0 {r*.9:.3f} {w:.3f}"/>'
+                  f'<path d="M {-r*1.1:.3f} {-r*.42:.3f} L {-r*.2:.3f} {-r*.42:.3f} L {-r*.2:.3f} {r*.42:.3f} L {-r*1.1:.3f} {r*.42:.3f}"/>'
+                  f'<circle cx="{L+r*.9:.3f}" cy="0" r="{r*.95:.3f}"/><circle cx="{L+r*.9:.3f}" cy="0" r="{r*.5:.3f}"/>')
+        elif kind == 'gear':
+            pts = []
+            for i in range(10 * 4):
+                a = 2 * math.pi * i / 40; rr = r if (i % 4) in (0, 1) else r * .82
+                pts.append(f'{rr*math.cos(a):.3f},{rr*math.sin(a):.3f}')
+            g += f'<polygon points="{" ".join(pts)}"/><circle r="{r*.42:.3f}"/><circle r="{r*.18:.3f}"/>'
+        elif kind == 'elbow':  # pipe elbow 90 deg
+            a1, a2 = r * .55, r * 1.45
+            g += (f'<path d="M 0 {-a2:.3f} A {a2} {a2} 0 0 1 {a2:.3f} 0"/><path d="M 0 {-a1:.3f} A {a1} {a1} 0 0 1 {a1:.3f} 0"/>'
+                  f'<line x1="0" y1="{-a2:.3f}" x2="0" y2="{-a1:.3f}"/><line x1="{a1:.3f}" y1="0" x2="{a2:.3f}" y2="0"/>'
+                  f'<rect x="{-r*.3:.3f}" y="{-a2-r*.12:.3f}" width="{r*.3:.3f}" height="{a2-a1+r*.24:.3f}"/>'
+                  f'<rect x="{a1-r*.12:.3f}" y="0" width="{a2-a1+r*.24:.3f}" height="{r*.3:.3f}"/>')
+        out.append(g + '</g>')
+    return ''.join(out)
 
 def fronts(o, logo, la):
     rev, _ = trimmed_svg(f'{ROOT}/brand/01-logos/horizontal-two-line/svg/metrix-horizontal-two-line-reversed-colour.svg')
@@ -233,6 +272,28 @@ def fronts(o, logo, la):
 <div class="a" style="left:{o+pe+4.2}mm;top:{o+38.6}mm;width:{90-pe-9.2}mm;height:.1mm;background:#3B5687"></div>
 <div class="a" style="left:{o+pe+4.2}mm;top:{o+41.2}mm"><div class="ln" style="color:#fff"><span class="lb">GSTIN&nbsp;&nbsp;</span><span style="letter-spacing:.03em">{C['gstin']}</span></div></div>
 <div class="a" style="left:{o+pe+4.2}mm;top:{o+46.4}mm;font:600 4.6pt/1.5 M;color:{LIGHT};letter-spacing:.08em;width:{90-pe-9.2}mm">{sl}</div>
+</div>'''
+    # F (D-020): layout B grid; name on the Navy panel above the phone; QR without label; no slogan;
+    # industrial hardware line art as background
+    pe = 38; cx = o + pe / 2; rx = o + pe + 5
+    sw2 = 22; sh2 = sw2 / sa; q = 13
+    hw_navy = hardware([('gear', o+85, o+49, 8.5, 0), ('nut', o+75.5, o+55.5, 4.2, 12), ('elbow', o+82, o+8.5, 4.2, 0), ('bolt', o+71, o+3.2, 1.5, 0),
+                        ('flange', o+93, o+33, 5, 0), ('washer', o+68.5, o+52.5, 1.7, 0)], '#1D4486', .32)
+    hw_white = hardware([('spanner', o-3, o+54, 2.4, -18), ('nut', o+33.5, o+54.5, 3, 0), ('washer', o+2.2, o+2, 2.2, 0)], '#E3E8F0', .35)
+    bgf = (f'<svg class="a" style="left:0;top:0;width:{PW}mm;height:{PH}mm" viewBox="0 0 {PW} {PH}" xmlns="http://www.w3.org/2000/svg">'
+           f'{hw_white}<rect x="{o+pe}" y="0" width="{PW}" height="{PH}" fill="{NAVY}"/>{hw_navy}'
+           f'<rect x="{o+pe}" y="0" width=".7" height="{PH}" fill="{BLUE}"/></svg>')
+    F['f'] = f'''<div class="pg">
+{bgf}
+<img class="a" src="{data_uri(st)}" style="left:{cx-sw2/2:.3f}mm;top:{o+5}mm;width:{sw2}mm;height:{sh2:.3f}mm">
+<div class="a" style="left:{cx-q/2-.6:.3f}mm;top:{o+50-q-.6:.3f}mm;width:{q+1.2}mm;height:{q+1.2}mm;background:#fff"></div>
+<img class="a" src="{data_uri(wa)}" style="left:{cx-q/2:.3f}mm;top:{o+50-q:.3f}mm;width:{q}mm;height:{q}mm">
+<div class="a nm" style="left:{rx}mm;top:{o+5}mm;height:3.6mm;display:flex;align-items:center;color:#fff;font-size:10pt">{C['name']}</div>
+<div class="a" style="left:{rx}mm;top:{o+10.3}mm;width:8mm;height:.45mm;background:{BLUE}"></div>
+<div class="a bp" style="left:{rx}mm;top:{o+13.6}mm">{rows(items=('phone','mail','web'))}</div>
+{addr('#fff', ['201, 2nd Floor, G.R. Complex,', 'Khatri Pole, Gandhi Road,', 'Ahmedabad – 380001, Gujarat'], o+28.9, rx, 3.6)}
+<div class="a" style="left:{rx}mm;top:{o+43.1}mm;width:{85-pe-5}mm;height:.1mm;background:#3B5687"></div>
+<div class="a" style="left:{rx}mm;top:{o+46.5}mm"><div class="ln" style="color:#fff"><span style="width:2.6mm;margin-right:1.8mm"></span><span class="lb">GSTIN&nbsp;&nbsp;</span><span style="letter-spacing:.03em">{C['gstin']}</span></div></div>
 </div>'''
     return F
 

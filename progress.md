@@ -9,7 +9,7 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 | **Logos** | Single-line horizontal (primary), two-line horizontal, stacked, wordmark, symbol, app icons, favicons |
 | **Applications** | Stationery PDFs, website homepage, email signature, social templates, packaging, photography direction |
 | **Catalogue** | Version 1 done (2026-12-08): 8-page print PDF (CMYK, 3 mm bleed), 8-page screen PDF, 24-page detailed PDF in `catalog/pdf/`. v2 built 2026-12-09 (80 photos, logos, credits page) but **owner did not like the result**; saved for reference, needs a new direction |
-| **Visiting card** | Print-ready, double sided, 90 × 55 mm (2026-12-09) in `visiting-card/`. Layout B kept with the owner's 8 changes (D-019): stacked logo, WhatsApp QR, background art. Slogan still to pick. Website `metrixenterprises.in` is assumed until the domain is bought |
+| **Visiting card** | Print-ready, double sided, 90 × 55 mm (2026-12-09) in `visiting-card/`. Layout F (D-020): name on the Navy panel, WhatsApp QR, hardware line-art background, www website, no slogan. Website `metrixenterprises.in` is assumed until the domain is bought |
 | **Waiting on owner** | Website / domain; review of catalogue v1 (see `backlog.md`) |
 
 ## Next
@@ -20,6 +20,7 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 ## Log
 
 ### 2026-12-09
+- Visiting card layout F: name above phone, QR label removed, www kept, slogan dropped, alignment grid redone, industrial hardware line-art background.
 - Visiting card: owner asked to keep layout B and apply only the listed changes (not the reference layout). Rebuilt as layout E (D-019).
 - Visiting card v3 from owner's reference and 8 changes: stacked logo, no title, diagonal background with skyline and gears, WhatsApp QR (scan-checked), Polyhose and Champion logos, website without www, slogan options.
 - Visiting card front redesigned: owner did not like the first front. Made 3 layouts (A full Navy, B split, C white + address strip), all with a contact QR (scan-checked). Owner chose B; print PDFs rebuilt.
