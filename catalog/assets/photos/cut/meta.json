@@ -1,0 +1,459 @@
+{
+ "bearings-1": {
+  "edges": [],
+  "h": 515,
+  "w": 1583
+ },
+ "bearings-2": {
+  "edges": [
+   "left"
+  ],
+  "h": 863,
+  "w": 1290
+ },
+ "bearings-3": {
+  "edges": [],
+  "h": 843,
+  "w": 933
+ },
+ "bearings-4": {
+  "edges": [],
+  "h": 493,
+  "w": 937
+ },
+ "castors-1": {
+  "edges": [],
+  "h": 1334,
+  "w": 934
+ },
+ "castors-2": {
+  "edges": [],
+  "h": 811,
+  "w": 736
+ },
+ "castors-3": {
+  "edges": [],
+  "h": 1324,
+  "w": 652
+ },
+ "castors-4": {
+  "edges": [],
+  "h": 1385,
+  "w": 942
+ },
+ "cutting-1": {
+  "edges": [
+   "left"
+  ],
+  "h": 888,
+  "w": 1500
+ },
+ "cutting-2": {
+  "edges": [],
+  "h": 931,
+  "w": 1557
+ },
+ "cutting-3": {
+  "edges": [],
+  "h": 905,
+  "w": 1421
+ },
+ "cutting-4": {
+  "edges": [
+   "top",
+   "left"
+  ],
+  "h": 1586,
+  "w": 1800
+ },
+ "fasteners-1": {
+  "edges": [],
+  "h": 868,
+  "w": 1045
+ },
+ "fasteners-2": {
+  "edges": [],
+  "h": 622,
+  "w": 707
+ },
+ "fasteners-3": {
+  "edges": [],
+  "h": 484,
+  "w": 994
+ },
+ "fasteners-4": {
+  "edges": [],
+  "h": 571,
+  "w": 945
+ },
+ "gaskets-1": {
+  "edges": [
+   "bottom"
+  ],
+  "h": 965,
+  "w": 1022
+ },
+ "gaskets-2": {
+  "edges": [],
+  "h": 1137,
+  "w": 1371
+ },
+ "gaskets-3": {
+  "edges": [],
+  "h": 597,
+  "w": 846
+ },
+ "gaskets-4": {
+  "edges": [],
+  "h": 1039,
+  "w": 987
+ },
+ "handtools-1": {
+  "edges": [],
+  "h": 331,
+  "w": 861
+ },
+ "handtools-2": {
+  "edges": [],
+  "h": 606,
+  "w": 1189
+ },
+ "handtools-3": {
+  "edges": [],
+  "h": 949,
+  "w": 868
+ },
+ "handtools-4": {
+  "edges": [],
+  "h": 487,
+  "w": 1126
+ },
+ "hoses-1": {
+  "edges": [
+   "bottom"
+  ],
+  "h": 1704,
+  "w": 751
+ },
+ "hoses-2": {
+  "edges": [
+   "left",
+   "right"
+  ],
+  "h": 333,
+  "w": 1280
+ },
+ "hoses-3": {
+  "edges": [
+   "top",
+   "bottom"
+  ],
+  "h": 1500,
+  "w": 1191
+ },
+ "hoses-4": {
+  "edges": [],
+  "h": 655,
+  "w": 750
+ },
+ "hydraulic-1": {
+  "edges": [
+   "left",
+   "right"
+  ],
+  "h": 773,
+  "w": 1280
+ },
+ "hydraulic-2": {
+  "edges": [],
+  "h": 574,
+  "w": 1702
+ },
+ "hydraulic-3": {
+  "edges": [],
+  "h": 485,
+  "w": 723
+ },
+ "hydraulic-4": {
+  "edges": [],
+  "h": 555,
+  "w": 605
+ },
+ "lifting-1": {
+  "edges": [
+   "top"
+  ],
+  "h": 1622,
+  "w": 505
+ },
+ "lifting-2": {
+  "edges": [],
+  "h": 1458,
+  "w": 1115
+ },
+ "lifting-3": {
+  "edges": [
+   "top",
+   "bottom",
+   "left"
+  ],
+  "h": 1800,
+  "w": 1217
+ },
+ "lifting-4": {
+  "edges": [],
+  "fill": true,
+  "h": 853,
+  "w": 1280
+ },
+ "lubricants-1": {
+  "edges": [],
+  "h": 1165,
+  "w": 432
+ },
+ "lubricants-2": {
+  "edges": [],
+  "h": 1188,
+  "w": 1331
+ },
+ "lubricants-3": {
+  "edges": [],
+  "h": 942,
+  "w": 885
+ },
+ "lubricants-4": {
+  "edges": [
+   "bottom"
+  ],
+  "h": 918,
+  "w": 1467
+ },
+ "measuring-1": {
+  "edges": [
+   "bottom"
+  ],
+  "h": 1373,
+  "w": 680
+ },
+ "measuring-2": {
+  "edges": [],
+  "fill": true,
+  "h": 1013,
+  "w": 1800
+ },
+ "measuring-3": {
+  "edges": [],
+  "h": 1282,
+  "w": 1405
+ },
+ "measuring-4": {
+  "edges": [],
+  "fill": true,
+  "h": 1350,
+  "w": 1800
+ },
+ "pipes-1": {
+  "edges": [],
+  "fill": true,
+  "h": 984,
+  "w": 1280
+ },
+ "pipes-2": {
+  "edges": [],
+  "h": 886,
+  "w": 1800
+ },
+ "pipes-3": {
+  "edges": [],
+  "h": 713,
+  "w": 1192
+ },
+ "pipes-4": {
+  "edges": [
+   "right"
+  ],
+  "h": 1132,
+  "w": 1800
+ },
+ "pneumatic-1": {
+  "edges": [],
+  "h": 433,
+  "w": 1190
+ },
+ "pneumatic-2": {
+  "edges": [],
+  "h": 1449,
+  "w": 1683
+ },
+ "pneumatic-3": {
+  "edges": [],
+  "h": 1007,
+  "w": 843
+ },
+ "pneumatic-4": {
+  "edges": [
+   "top"
+  ],
+  "h": 845,
+  "w": 1185
+ },
+ "power-1": {
+  "edges": [
+   "top",
+   "right"
+  ],
+  "h": 1073,
+  "w": 1192
+ },
+ "power-2": {
+  "edges": [],
+  "h": 594,
+  "w": 1764
+ },
+ "power-3": {
+  "edges": [
+   "bottom",
+   "right"
+  ],
+  "h": 841,
+  "w": 1287
+ },
+ "power-4": {
+  "edges": [
+   "bottom"
+  ],
+  "h": 744,
+  "w": 944
+ },
+ "powertools-1": {
+  "edges": [],
+  "h": 1000,
+  "w": 940
+ },
+ "powertools-2": {
+  "edges": [],
+  "fill": true,
+  "h": 1200,
+  "w": 1800
+ },
+ "powertools-3": {
+  "edges": [],
+  "fill": true,
+  "h": 1800,
+  "w": 1350
+ },
+ "powertools-4": {
+  "edges": [],
+  "h": 1217,
+  "w": 1116
+ },
+ "ptfe-1": {
+  "edges": [],
+  "h": 938,
+  "w": 1431
+ },
+ "ptfe-2": {
+  "edges": [],
+  "h": 1477,
+  "w": 1078
+ },
+ "ptfe-3": {
+  "edges": [],
+  "h": 775,
+  "w": 1098
+ },
+ "ptfe-4": {
+  "edges": [],
+  "h": 508,
+  "w": 823
+ },
+ "rubber-1": {
+  "edges": [],
+  "h": 584,
+  "w": 873
+ },
+ "rubber-2": {
+  "edges": [],
+  "h": 809,
+  "w": 1136
+ },
+ "rubber-3": {
+  "edges": [
+   "top"
+  ],
+  "h": 902,
+  "w": 1221
+ },
+ "rubber-4": {
+  "edges": [],
+  "fill": true,
+  "h": 1200,
+  "w": 1800
+ },
+ "safety-1": {
+  "edges": [],
+  "h": 1348,
+  "w": 1072
+ },
+ "safety-2": {
+  "edges": [],
+  "h": 1131,
+  "w": 903
+ },
+ "safety-3": {
+  "edges": [],
+  "h": 1064,
+  "w": 1445
+ },
+ "safety-4": {
+  "edges": [],
+  "h": 776,
+  "w": 1800
+ },
+ "valves-1": {
+  "edges": [
+   "right"
+  ],
+  "h": 438,
+  "w": 1034
+ },
+ "valves-2": {
+  "edges": [],
+  "h": 1524,
+  "w": 772
+ },
+ "valves-3": {
+  "edges": [
+   "bottom",
+   "right"
+  ],
+  "h": 1800,
+  "w": 1190
+ },
+ "valves-4": {
+  "edges": [],
+  "h": 524,
+  "w": 1193
+ },
+ "welding-1": {
+  "edges": [],
+  "fill": true,
+  "h": 1013,
+  "w": 1800
+ },
+ "welding-2": {
+  "edges": [],
+  "h": 1289,
+  "w": 946
+ },
+ "welding-3": {
+  "edges": [],
+  "h": 1622,
+  "w": 400
+ },
+ "welding-4": {
+  "edges": [],
+  "h": 1305,
+  "w": 689
+ }
+}

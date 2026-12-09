@@ -1,0 +1,23 @@
+"""Product photos per category: (label, key). Key = assets/photos/cut/<key>.png. First one is the hero (print)."""
+PHOTOS = {
+    'hoses': [('SS corrugated hose', 'hoses-1'), ('SS braided hose', 'hoses-2'), ('Coiled air hose', 'hoses-3'), ('Hose clamps', 'hoses-4')],
+    'pipes': [('Steel and GI pipes', 'pipes-1'), ('SS pipes', 'pipes-2'), ('Pipe fittings', 'pipes-3'), ('Flanges', 'pipes-4')],
+    'valves': [('Ball valves', 'valves-1'), ('Gate valves', 'valves-2'), ('Butterfly valves', 'valves-3'), ('Check valves', 'valves-4')],
+    'pneumatic': [('Pneumatic cylinders', 'pneumatic-1'), ('Cylinder with FRL unit', 'pneumatic-2'), ('Push-in fittings', 'pneumatic-3'), ('Solenoid valves', 'pneumatic-4')],
+    'hydraulic': [('Hydraulic cylinders', 'hydraulic-1'), ('Cylinder cutaway', 'hydraulic-2'), ('Hose fittings and couplings', 'hydraulic-3'), ('Banjo bolts and fittings', 'hydraulic-4')],
+    'rubber': [('O-rings', 'rubber-1'), ('Seals and couplings', 'rubber-2'), ('Rubber bellows', 'rubber-3'), ('Rubber sheets and mats', 'rubber-4')],
+    'gaskets': [('Cut gaskets', 'gaskets-1'), ('Gasket and seal kits', 'gaskets-2'), ('Jointing tape', 'gaskets-3'), ('Metal ring gaskets', 'gaskets-4')],
+    'ptfe': [('PTFE rods', 'ptfe-1'), ('PTFE thread seal tape', 'ptfe-2'), ('Taped pipe joints', 'ptfe-3'), ('Sealed threaded fittings', 'ptfe-4')],
+    'power': [('V-belts', 'power-1'), ('Chains and sprockets', 'power-2'), ('Belt drives and pulleys', 'power-3'), ('Gear boxes', 'power-4')],
+    'bearings': [('Ball bearings', 'bearings-1'), ('Pillow block bearings', 'bearings-2'), ('Flanged bearing units', 'bearings-3'), ('Thrust bearings', 'bearings-4')],
+    'fasteners': [('Hex bolts and nuts', 'fasteners-1'), ('Anchor bolts', 'fasteners-2'), ('Cavity wall anchors', 'fasteners-3'), ('Plugs and lock nuts', 'fasteners-4')],
+    'lifting': [('Hook blocks', 'lifting-1'), ('Shackles', 'lifting-2'), ('Wire rope fittings', 'lifting-3'), ('Wire ropes', 'lifting-4')],
+    'castors': [('PU wheels', 'castors-1'), ('Swivel castors', 'castors-2'), ('Cast iron wheels', 'castors-3'), ('Rubber castors', 'castors-4')],
+    'handtools': [('Spanners', 'handtools-1'), ('Pliers', 'handtools-2'), ('Screwdriver sets', 'handtools-3'), ('Socket sets', 'handtools-4')],
+    'cutting': [('Drill bits', 'cutting-1'), ('End mills', 'cutting-2'), ('Gear and form cutters', 'cutting-3'), ('Files', 'cutting-4')],
+    'powertools': [('Cordless drills', 'powertools-1'), ('Angle grinders', 'powertools-2'), ('Impact drivers', 'powertools-3'), ('Drill drivers', 'powertools-4')],
+    'welding': [('Welding machines', 'welding-1'), ('Welding electrodes', 'welding-2'), ('TIG torches', 'welding-3'), ('Electrode drying ovens', 'welding-4')],
+    'safety': [('Safety helmets', 'safety-1'), ('Leather gloves', 'safety-2'), ('Safety shoes', 'safety-3'), ('Safety glasses', 'safety-4')],
+    'measuring': [('Pressure gauges', 'measuring-1'), ('Vernier calipers', 'measuring-2'), ('Measuring tapes', 'measuring-3'), ('Micrometers', 'measuring-4')],
+    'lubricants': [('Lubricant sprays', 'lubricants-1'), ('Oil cans', 'lubricants-2'), ('Oils and coolants', 'lubricants-3'), ('Aerosol range', 'lubricants-4')],
+}

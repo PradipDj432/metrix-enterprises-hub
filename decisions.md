@@ -40,3 +40,35 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 ## D-008 — Flat colour only; v1 gradients and metallic looks dropped
 - **Date:** 2026-12-08 · **Status:** Proposed
 - **Decision:** Brand kit 2.0 uses flat colour only, for precision and consistency. v1 kit kept in `brand/references/`.
+
+## D-009 — Two catalogues: 8-page print and detailed soft copy
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Decision:** One design system, two outputs: an 8-page A4 print catalogue (no prices) and a ~20-24 page detailed soft-copy PDF. Plan: claude.ai doc "Metrix Enterprises catalogue plan".
+
+## D-010 — Catalogue content rules
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Decision:** Two-line logo (symbol left). Descriptor "Industrial Supplies and Engineering Solutions". Print the Gandhi Road address, not the GST address. Range and brands as DK Engineer's. Wording says "supplier", never "manufacturer". No year on the cover. Website added later when owner sends it.
+
+## D-011 — Official brand logos on catalogue product pages
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Context:** Offered brand names as text (recommended, no trademark risk) or official logos. Owner chose official logos.
+- **Decision:** Show each brand's official logo, taken from the brand's own website or media kit, never redrawn, on the category it belongs to (brands as in DK Engineer's catalogue). Product images are Claude-drawn brand-style illustrations, not copied photos.
+
+## D-012 — Catalogue format and production
+- **Date:** 2026-12-08 · **Status:** Proposed
+- **Decision:** Print: A4, 8 pages (saddle stitch), 3 mm bleed, CMYK by the brand formula (full GCR; Navy = C91 M58 Y0 K58), no prices. Screen: same design at trim size, links live. Product images are Claude-drawn line illustrations in Navy and Bright Blue (`catalog/source/scripts/illus.py`). UK spelling "Catalogue".
+
+## D-013 — Source of brand logos in the catalogue
+- **Date:** 2026-12-09 · **Status:** Accepted
+- **Context:** D-011 asked for official logos from brand websites, but those sites block downloads from the cloud.
+- **Decision:** Use the official logos as printed in DK Engineer's catalogue (`references/dk-engineers/`), cropped and cleaned by `catalog/source/scripts/crop_logos.py`, never redrawn. Replace with a vector file from the brand's media kit when one is available.
+
+## D-014 — Product photos in the catalogue
+- **Date:** 2026-12-09 · **Status:** Accepted
+- **Context:** Owner has no photos and asked for real, clear, matching photos of the exact items (replaces the illustration part of D-011/D-012).
+- **Decision:** Use openly licensed photos (Unsplash License, CC BY, CC BY-SA, CC0, public domain) from Unsplash, Wikimedia Commons and Flickr via Openverse, 4 per category, cut out and graded to one style on Mist tiles (`catalog/source/scripts/photo_prep.py`). Credits in `catalog/assets/photos/credits.json`, a credits page in the detailed catalogue and a credit line on the print back cover. Owner says suppliers allow use of their product photos; these can replace any photo later.
+
+## D-015 — Catalogue v2 not accepted
+- **Date:** 2026-12-09 · **Status:** Accepted
+- **Context:** Owner reviewed v2 (real photos, logos, credits) and did not like the result.
+- **Decision:** Keep v2 files and sources in the hub for reference (`catalog/pdf/`, `catalog/assets/`). Do not build v3 until the owner says what to change.
