@@ -78,6 +78,11 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 - **Decision:** Indian standard 90 × 55 mm, 3 mm bleed, 5 mm safe area, CMYK by the brand formula, double sided. Front: two-line logo, owner name and title, descriptor, phone, email, website, GSTIN, Gandhi Road address. Back: "Brands we deal in" with 20 logos from the catalogue set (D-013) plus website and phone. Email stays Gmail until the domain email works; a domain-email version is ready. Wording "deal in", never "authorised".
 
 ## D-017 — Visiting card front: layout B (split)
-- **Date:** 2026-12-09 · **Status:** Accepted
+- **Date:** 2026-12-09 · **Status:** Replaced by D-018
 - **Context:** Owner did not like the first front (logo on white, contacts on a Navy bottom panel). Three layouts offered.
 - **Decision:** Layout B: white left side with two-line logo, name, title and a contact QR (vCard); Navy right panel with phone, email, website, address, GSTIN and descriptor. Back unchanged (D-016).
+
+## D-018 — Visiting card v3 from the owner's reference
+- **Date:** 2026-12-09 · **Status:** Accepted
+- **Context:** Owner sent a reference card and 8 changes.
+- **Decision:** Stacked (3-line) logo; no "Proprietor"; reference-style background (diagonal split, plant skyline, gears) in brand colours only (Bright Blue replaces the reference's orange); QR opens WhatsApp (wa.me/916352471043); back keeps brand logos only, with a Navy band (slogan + GSTIN); Polyhose replaces CUMI, Champion replaces Indef. Website printed without "www" (`metrixenterprises.in`); the site should answer on both and redirect www to the bare domain. Slogan: owner picks from 4 options (default "Right Parts. Right Brands. Right Time." until chosen).

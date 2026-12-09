@@ -15,7 +15,10 @@ TMP = '/tmp/vcard'; os.makedirs(TMP, exist_ok=True)
 
 EMAIL_MODE = 'gmail'
 if '--email' in sys.argv: EMAIL_MODE = sys.argv[sys.argv.index('--email') + 1]
-FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'b'   # a | b | c (see fronts()); b chosen by owner (D-017)
+FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'd'   # a | b | c | d (see fronts()); d = owner's reference style (D-018)
+SLOGANS = {1: 'Right Parts. Right Brands. Right Time.', 2: 'Your Trusted Industrial Supply Partner',
+           3: 'Quality Brands. Reliable Supply.', 4: 'Industrial Supplies and Engineering Solutions'}
+SLOGAN = SLOGANS[int(sys.argv[sys.argv.index('--slogan') + 1]) if '--slogan' in sys.argv else 1]
 
 # ---- content (business.md) ----
 C = dict(
@@ -23,13 +26,14 @@ C = dict(
     descriptor='Industrial Supplies and Engineering Solutions',
     phone='+91 63524 71043',
     email='themetrixenterprises@gmail.com' if EMAIL_MODE == 'gmail' else 'info@metrixenterprises.in',
-    web='www.metrixenterprises.in',  # domain assumed until purchase is confirmed
+    web='metrixenterprises.in',  # domain assumed until purchase is confirmed
     addr=['201, 2nd Floor,', 'G.R. Complex, Khatri Pole,', 'Gandhi Road, Ahmedabad,', 'Gujarat – 380001'],
     gstin='24COGPJ9918E1ZU',
     products='Hoses · Valves · Pneumatics · Hydraulics · Power Transmission · Tools',
 )
-VCARD = ('BEGIN:VCARD\nVERSION:3.0\nN:Jaliya;Mahesh;;;\nFN:Mahesh Jaliya\nORG:Metrix Enterprises\nTITLE:Proprietor\n'
+VCARD = ('BEGIN:VCARD\nVERSION:3.0\nN:Jaliya;Mahesh;;;\nFN:Mahesh Jaliya\nORG:Metrix Enterprises\n'
          'TEL;TYPE=CELL:+916352471043\nEMAIL:{email}\nURL:https://{web}\nEND:VCARD')
+WHATSAPP = 'https://wa.me/916352471043'
 
 def qr_svg(data, fg='#0A2D6B'):
     import qrcode
@@ -39,8 +43,8 @@ def qr_svg(data, fg='#0A2D6B'):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n} {n}" shape-rendering="crispEdges"><path fill="{fg}" d="{d}"/></svg>', n
 BRANDS = ['bosch', 'skf', 'parker', 'festo', 'smc',
           'janatics', 'fenner', 'hitachi', 'stanley', 'mitutoyo',
-          'norton', 'cumi', 'esab', 'unbrako', 'dunlop',
-          'astral', 'finolex', 'landt-valves', 'indef', 'karam']
+          'norton', 'polyhose', 'esab', 'unbrako', 'dunlop',
+          'astral', 'finolex', 'landt-valves', 'champion', 'karam']
 
 NAVY, BLUE, GREY, LIGHT = '#0A2D6B', '#007BFF', '#6B7280', '#C9D3E6'
 W, H, B = 90, 55, 3            # trim and bleed, mm
@@ -96,6 +100,30 @@ def brand_tiles(x0, y0, gw, gh, cols, rows):
     for r in range(1, rows):
         html += f'<div class="a" style="left:{x0 + 1.2}mm;top:{y0 + r*ch - 0.05:.3f}mm;width:{gw - 2.4}mm;height:0.1mm;background:{LIGHT}"></div>'
     return html
+
+def gear(cx, cy, r, teeth, color, sw):
+    """Outline gear (background art only)."""
+    pts = []
+    for i in range(teeth * 4):
+        a = 2 * math.pi * i / (teeth * 4)
+        rr = r if (i % 4) in (0, 1) else r * 0.82
+        pts.append(f'{cx + rr*math.cos(a):.3f},{cy + rr*math.sin(a):.3f}')
+    return (f'<polygon points="{" ".join(pts)}" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linejoin="round"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r*0.42:.3f}" fill="none" stroke="{color}" stroke-width="{sw}"/>')
+
+def skyline(x0, base, color):
+    """Simple industrial plant silhouette (chimneys, tanks, pipe rack), background art only."""
+    e = []
+    def R(x, y, w, h, rx=0):
+        e.append(f'<rect x="{x0+x:.2f}" y="{base-y-h:.2f}" width="{w}" height="{h}" rx="{rx}" fill="{color}"/>')
+    R(2, 0, 1.6, 16); R(1.6, 15.2, 2.4, .8)
+    R(5.2, 0, 1.3, 12.5); R(4.9, 11.8, 1.9, .7)
+    R(8, 0, 6.5, 6.5, .6); R(8.6, 6.5, 5.3, 1.6, .8)
+    R(15.5, 0, 4.2, 9, .4); R(16.5, 9, 2.2, 1.5)
+    R(20.5, 0, 9, 4.2); R(21.5, 4.2, 1, 3); R(24, 4.2, 1, 5); R(26.5, 4.2, 1, 3.5)
+    R(0, 3.2, 31, .45); R(0, 5.4, 15, .35)
+    R(-1, -0.2, 33, .6)
+    return ''.join(e)
 
 def fronts(o, logo, la):
     rev, _ = trimmed_svg(f'{ROOT}/brand/01-logos/horizontal-two-line/svg/metrix-horizontal-two-line-reversed-colour.svg')
@@ -155,6 +183,33 @@ def fronts(o, logo, la):
 <span style="font:500 5.5pt/1 M;color:#fff;white-space:nowrap">201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road, Ahmedabad – 380001</span></div>
 <div class="a" style="left:{o+5}mm;top:{o+50.6}mm;font:600 4.6pt/1 M;color:{LIGHT};letter-spacing:.04em;white-space:nowrap">{C['products'].upper()}</div>
 </div>'''
+    # D: owner's reference style: stacked logo on white, slogan, plant skyline; diagonal Navy panel, blue stripe, gears
+    st, sa = trimmed_svg(f'{ROOT}/brand/01-logos/stacked/svg/metrix-stacked-primary.svg')
+    wa, _ = qr_svg(WHATSAPP)
+    tx, bx = 41, 33   # diagonal: x at top and bottom of trim
+    k = (tx - bx) * o / H
+    art = (f'<svg class="a" style="left:0;top:0;width:{PW}mm;height:{PH}mm" viewBox="0 0 {PW} {PH}" xmlns="http://www.w3.org/2000/svg">'
+           f'<g transform="translate({o+1} {o+H+0.3}) scale(.62) translate({-(o+1)} {-(o+H+0.3)})">{skyline(o+1, o+H+0.3, "#E4E9F1")}</g>'
+           f'<polygon points="{o+tx-2.3+k:.3f},0 {o+tx+k:.3f},0 {o+bx-k:.3f},{PH} {o+bx-2.3-k:.3f},{PH}" fill="{BLUE}"/>'
+           f'<polygon points="{o+tx+0.9+k:.3f},0 {PW},0 {PW},{PH} {o+bx+0.9-k:.3f},{PH}" fill="{NAVY}"/>'
+           f'{gear(o+83, o+47, 9, 10, "#1C4183", .35)}{gear(o+70.5, o+53.5, 5.5, 8, "#1C4183", .35)}</svg>')
+    SW = 23.5; SH = SW / sa; lx = o + 17.6 - SW / 2
+    rx = o + 45
+    slog = SLOGAN.replace('. ', '.<br>', 1) if SLOGAN.count('.') > 1 else SLOGAN
+    F['d'] = f'''<div class="pg">
+{art}
+<img class="a" src="{data_uri(st)}" style="left:{lx:.3f}mm;top:{o+5.2}mm;width:{SW}mm;height:{SH:.3f}mm">
+<div class="a" style="left:{o+2}mm;width:31.2mm;top:{o+5.2+SH+3.4:.3f}mm;text-align:center">
+  <div style="width:7mm;height:.45mm;background:{BLUE};margin:0 auto 2mm"></div>
+  <div style="font:600 6pt/1.4 M;color:{NAVY}">{slog}</div></div>
+<div class="a nm" style="left:{rx}mm;top:{o+6.6}mm;color:#fff;font-size:9.6pt">{C['name']}</div>
+<div class="a" style="left:{rx}mm;top:{o+11.6}mm;width:9mm;height:.5mm;background:{BLUE}"></div>
+<div class="a" style="left:{o+73.5}mm;top:{o+4.6}mm;width:11.5mm;height:11.5mm;background:#fff;border-radius:.6mm"></div>
+<img class="a" src="{data_uri(wa)}" style="left:{o+74.3}mm;top:{o+5.4}mm;width:9.9mm;height:9.9mm">
+<div class="a" style="left:{o+71.5}mm;width:13.5mm;top:{o+17}mm;text-align:right;font:600 4.3pt/1.3 M;color:{LIGHT};letter-spacing:.07em">SCAN TO<br>WHATSAPP</div>
+<div class="a bp" style="left:{rx}mm;top:{o+21.4}mm">{rows(items=('phone','mail','web'))}</div>
+{addr('#fff', ['201, 2nd Floor, G.R. Complex,', 'Khatri Pole, Gandhi Road,', 'Ahmedabad – 380001, Gujarat'], o+36.6, rx, 3.55)}
+</div>'''
     return F
 
 def build_html():
@@ -194,15 +249,21 @@ html,body{{width:{PW}mm;background:#fff}} body{{font-family:M;-webkit-print-colo
 </div>'''
     front = fronts(o, logo, la)[FRONT]
     gx, gy, gw, gh = o + 5, o + 11.2, 80, 33.4
+    by = o + 45.6   # bottom band top
+    band = (f'<svg class="a" style="left:0;top:0;width:{PW}mm;height:{PH}mm" viewBox="0 0 {PW} {PH}" xmlns="http://www.w3.org/2000/svg">'
+            f'<rect x="0" y="{by}" width="{PW}" height="{PH-by}" fill="{NAVY}"/>'
+            f'<polygon points="{o+80.6},{PH} {o+84.6},{by} {o+86.6},{by} {o+82.6},{PH}" fill="{BLUE}"/>'
+            f'<polygon points="{o+83.8},{PH} {o+87.8},{by} {PW},{by} {PW},{PH}" fill="#1C4183"/>'
+            f'<rect x="0" y="{by}" width="{PW}" height=".5" fill="{BLUE}"/></svg>')
     back = f'''<div class="pg">
 <img class="a" src="{data_uri(mark)}" style="left:{o+5}mm;top:{o+4.6}mm;width:{3.6*ma:.3f}mm;height:3.6mm">
 <div class="a hd" style="left:{o+5+3.6*ma+2}mm;top:{o+5.45}mm">BRANDS WE DEAL IN</div>
 <div class="a" style="right:{o+5}mm;top:{o+5.45}mm;font:600 6pt/1 M;color:{GREY};letter-spacing:.1em">AND MANY MORE</div>
-{brand_tiles(gx, gy, gw, gh, 5, 4)}
-<div class="a" style="left:0;top:{o+47.2}mm;width:{PW}mm;height:{PH}mm;background:{NAVY}"></div>
-<div class="a" style="left:0;top:{o+47.2}mm;width:{PW}mm;height:0.7mm;background:{BLUE}"></div>
-<div class="a" style="left:{o+5}mm;top:{o+49.7}mm;font:600 6.2pt/1 M;color:#fff;letter-spacing:.06em">{C['web']}</div>
-<div class="a" style="right:{o+5}mm;top:{o+49.7}mm;font:600 6.2pt/1 M;color:#fff;letter-spacing:.06em">{C['phone']}</div>
+{brand_tiles(o + 5, o + 10.8, 80, 33.6, 5, 4)}
+{band}
+<div class="a" style="left:{o+5}mm;top:{by+.5}mm;height:{H+o-by-.5}mm;display:flex;align-items:center;font:600 5.7pt/1 M;color:#fff;white-space:nowrap">{SLOGAN}</div>
+<div class="a" style="right:{o+11.5}mm;top:{by+2.3}mm;height:5mm;border:.3mm solid {BLUE};border-radius:.8mm;padding:0 1.8mm;display:flex;align-items:center;white-space:nowrap">
+  <span class="lb" style="font-size:5pt">GSTIN&nbsp;&nbsp;</span><span style="font:600 5.6pt/1 M;color:#fff;letter-spacing:.03em">{C['gstin']}</span></div>
 </div>'''
     p = f'{TMP}/card.html'
     open(p, 'w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{front}{back}</body></html>')
@@ -335,7 +396,7 @@ def previews(cmyk_pdf, tag):
     bg.save(f'{OUT}/png/metrix-visiting-card{tag}-both-sides.png', optimize=True)
 
 if __name__ == '__main__':
-    tag = ('' if EMAIL_MODE == 'gmail' else '-domain-email') + ('' if FRONT == 'b' and '--front' not in sys.argv else f'-front-{FRONT}')
+    tag = ('' if EMAIL_MODE == 'gmail' else '-domain-email') + ('' if '--front' not in sys.argv else f'-front-{FRONT}')
     if '--review' in sys.argv:
         OUT = os.path.join(ROOT, 'visiting-card', 'review'); os.makedirs(f'{OUT}/pdf', exist_ok=True); os.makedirs(f'{OUT}/png', exist_ok=True)
     html = build_html()
