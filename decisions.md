@@ -83,6 +83,11 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 - **Decision:** Layout B: white left side with two-line logo, name, title and a contact QR (vCard); Navy right panel with phone, email, website, address, GSTIN and descriptor. Back unchanged (D-016).
 
 ## D-018 — Visiting card v3 from the owner's reference
-- **Date:** 2026-12-09 · **Status:** Accepted
+- **Date:** 2026-12-09 · **Status:** Replaced by D-019
 - **Context:** Owner sent a reference card and 8 changes.
 - **Decision:** Stacked (3-line) logo; no "Proprietor"; reference-style background (diagonal split, plant skyline, gears) in brand colours only (Bright Blue replaces the reference's orange); QR opens WhatsApp (wa.me/916352471043); back keeps brand logos only, with a Navy band (slogan + GSTIN); Polyhose replaces CUMI, Champion replaces Indef. Website printed without "www" (`metrixenterprises.in`); the site should answer on both and redirect www to the bare domain. Slogan: owner picks from 4 options (default "Right Parts. Right Brands. Right Time." until chosen).
+
+## D-019 — Visiting card: keep layout B, apply only the owner's changes
+- **Date:** 2026-12-09 · **Status:** Accepted
+- **Context:** Owner: "keep our one, only change what I give", not the rest of the reference.
+- **Decision:** Layout B (D-017) stays. Changes: stacked logo, no "Proprietor", background art only where the reference has it (plant skyline on white, gears on Navy, diagonal stripe in the back band), QR opens WhatsApp, website without www, Polyhose for CUMI, Champion for Indef, slogan from the owner's pick. Back band shows website and phone as before.

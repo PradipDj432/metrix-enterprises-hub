@@ -11,7 +11,7 @@ Double-sided Metrix Enterprises visiting card, Indian standard size **90 × 55 m
 | `png/metrix-visiting-card-both-sides.png` | Both sides together, for sharing |
 | `…-domain-email-…` | Alternative with `info@metrixenterprises.in` instead of the Gmail address. Use only once the domain email works |
 
-**Front (layout D, D-018, owner's reference style):** white left side with the stacked (3-line) logo, slogan and a light plant skyline; diagonal Bright Blue stripe; Navy right panel with name (no title), WhatsApp QR (`wa.me/916352471043`), phone, email, website and Gandhi Road address, faint gears bottom right.
+**Front (layout E = owner's layout B + owner's 8 changes, D-019):** white left side with the stacked (3-line) logo, name (no title), WhatsApp QR (`wa.me/916352471043`) and a light plant skyline; Navy right panel with phone, email, website (no www), Gandhi Road address, GSTIN and slogan, faint gears bottom right.
 **Back:** "Brands we deal in": 20 logos from `catalog/assets/logos/` (D-013; CUMI → Polyhose, Indef → Champion), Navy band with slogan and GSTIN.
 Slogan options: `--slogan 1..4` (list at the top of `build_card.py`). Older fronts: `--front a|b|c`, previews in `review/png/`.
 

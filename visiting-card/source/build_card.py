@@ -15,7 +15,7 @@ TMP = '/tmp/vcard'; os.makedirs(TMP, exist_ok=True)
 
 EMAIL_MODE = 'gmail'
 if '--email' in sys.argv: EMAIL_MODE = sys.argv[sys.argv.index('--email') + 1]
-FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'd'   # a | b | c | d (see fronts()); d = owner's reference style (D-018)
+FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'e'   # a|b|c|d|e (see fronts()); e = layout B + owner's 8 changes (D-019)
 SLOGANS = {1: 'Right Parts. Right Brands. Right Time.', 2: 'Your Trusted Industrial Supply Partner',
            3: 'Quality Brands. Reliable Supply.', 4: 'Industrial Supplies and Engineering Solutions'}
 SLOGAN = SLOGANS[int(sys.argv[sys.argv.index('--slogan') + 1]) if '--slogan' in sys.argv else 1]
@@ -210,6 +210,30 @@ def fronts(o, logo, la):
 <div class="a bp" style="left:{rx}mm;top:{o+21.4}mm">{rows(items=('phone','mail','web'))}</div>
 {addr('#fff', ['201, 2nd Floor, G.R. Complex,', 'Khatri Pole, Gandhi Road,', 'Ahmedabad – 380001, Gujarat'], o+36.6, rx, 3.55)}
 </div>'''
+    # E: layout B (owner's choice) with only the owner's changes: stacked logo, no title, WhatsApp QR,
+    # background art (plant skyline on white, gears on Navy), slogan
+    pe = 38
+    sw_ = 22; sh_ = sw_ / sa
+    bgart = (f'<svg class="a" style="left:0;top:0;width:{PW}mm;height:{PH}mm" viewBox="0 0 {PW} {PH}" xmlns="http://www.w3.org/2000/svg">'
+             f'<g transform="translate({o+19.5} {o+H+0.3}) scale(.48) translate({-(o+19.5)} {-(o+H+0.3)})">{skyline(o+19.5, o+H+0.3, "#E6EBF2")}</g>'
+             f'<rect x="{o+pe}" y="0" width="{PW}" height="{PH}" fill="{NAVY}"/>'
+             f'{gear(o+84, o+47.5, 8.5, 10, "#1C4183", .35)}{gear(o+72.5, o+54, 5.2, 8, "#1C4183", .35)}'
+             f'<rect x="{o+pe}" y="0" width=".7" height="{PH}" fill="{BLUE}"/></svg>')
+    sl = SLOGAN.upper().replace('. ', '.<br>', 1) if SLOGAN.count('.') > 1 else SLOGAN.upper()
+    F['e'] = f'''<div class="pg">
+{bgart}
+<img class="a" src="{data_uri(st)}" style="left:{o+5}mm;top:{o+4.8}mm;width:{sw_}mm;height:{sh_:.3f}mm">
+<div class="a nm" style="left:{o+5}mm;top:{o+4.8+sh_+3.6:.3f}mm;font-size:9.5pt">{C['name']}</div>
+<div class="a" style="left:{o+5}mm;top:{o+4.8+sh_+8.2:.3f}mm;width:8mm;height:.45mm;background:{BLUE}"></div>
+<div class="a" style="left:{o+5}mm;top:{o+39.5}mm;width:11.5mm;height:11.5mm;background:#fff"></div>
+<img class="a" src="{data_uri(wa)}" style="left:{o+5}mm;top:{o+39.5}mm;width:10.5mm;height:10.5mm">
+<div class="a" style="left:{o+17.6}mm;top:{o+40.2}mm;font:600 4.6pt/1.45 M;color:{GREY};letter-spacing:.1em">SCAN TO<br>WHATSAPP</div>
+<div class="a bp" style="left:{o+pe+4.2}mm;top:{o+6.2}mm">{rows(items=('phone','mail','web'))}</div>
+{addr('#fff', ['201, 2nd Floor, G.R. Complex,', 'Khatri Pole, Gandhi Road,', 'Ahmedabad – 380001, Gujarat'], o+22.6, o+pe+4.2, 3.6)}
+<div class="a" style="left:{o+pe+4.2}mm;top:{o+38.6}mm;width:{90-pe-9.2}mm;height:.1mm;background:#3B5687"></div>
+<div class="a" style="left:{o+pe+4.2}mm;top:{o+41.2}mm"><div class="ln" style="color:#fff"><span class="lb">GSTIN&nbsp;&nbsp;</span><span style="letter-spacing:.03em">{C['gstin']}</span></div></div>
+<div class="a" style="left:{o+pe+4.2}mm;top:{o+46.4}mm;font:600 4.6pt/1.5 M;color:{LIGHT};letter-spacing:.08em;width:{90-pe-9.2}mm">{sl}</div>
+</div>'''
     return F
 
 def build_html():
@@ -261,9 +285,8 @@ html,body{{width:{PW}mm;background:#fff}} body{{font-family:M;-webkit-print-colo
 <div class="a" style="right:{o+5}mm;top:{o+5.45}mm;font:600 6pt/1 M;color:{GREY};letter-spacing:.1em">AND MANY MORE</div>
 {brand_tiles(o + 5, o + 10.8, 80, 33.6, 5, 4)}
 {band}
-<div class="a" style="left:{o+5}mm;top:{by+.5}mm;height:{H+o-by-.5}mm;display:flex;align-items:center;font:600 5.7pt/1 M;color:#fff;white-space:nowrap">{SLOGAN}</div>
-<div class="a" style="right:{o+11.5}mm;top:{by+2.3}mm;height:5mm;border:.3mm solid {BLUE};border-radius:.8mm;padding:0 1.8mm;display:flex;align-items:center;white-space:nowrap">
-  <span class="lb" style="font-size:5pt">GSTIN&nbsp;&nbsp;</span><span style="font:600 5.6pt/1 M;color:#fff;letter-spacing:.03em">{C['gstin']}</span></div>
+<div class="a" style="left:{o+5}mm;top:{by+.5}mm;height:{H+o-by-.5}mm;display:flex;align-items:center;font:600 6.2pt/1 M;color:#fff;letter-spacing:.06em;white-space:nowrap">{C['web']}</div>
+<div class="a" style="right:{o+11.5}mm;top:{by+.5}mm;height:{H+o-by-.5}mm;display:flex;align-items:center;font:600 6.2pt/1 M;color:#fff;letter-spacing:.06em;white-space:nowrap">{C['phone']}</div>
 </div>'''
     p = f'{TMP}/card.html'
     open(p, 'w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{front}{back}</body></html>')
