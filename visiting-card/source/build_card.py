@@ -15,7 +15,7 @@ TMP = '/tmp/vcard'; os.makedirs(TMP, exist_ok=True)
 
 EMAIL_MODE = 'gmail'
 if '--email' in sys.argv: EMAIL_MODE = sys.argv[sys.argv.index('--email') + 1]
-FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'a'   # a | b | c (see fronts())
+FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'b'   # a | b | c (see fronts()); b chosen by owner (D-017)
 
 # ---- content (business.md) ----
 C = dict(
@@ -335,7 +335,7 @@ def previews(cmyk_pdf, tag):
     bg.save(f'{OUT}/png/metrix-visiting-card{tag}-both-sides.png', optimize=True)
 
 if __name__ == '__main__':
-    tag = ('' if EMAIL_MODE == 'gmail' else '-domain-email') + ('' if FRONT == 'a' and '--front' not in sys.argv else f'-front-{FRONT}')
+    tag = ('' if EMAIL_MODE == 'gmail' else '-domain-email') + ('' if FRONT == 'b' and '--front' not in sys.argv else f'-front-{FRONT}')
     if '--review' in sys.argv:
         OUT = os.path.join(ROOT, 'visiting-card', 'review'); os.makedirs(f'{OUT}/pdf', exist_ok=True); os.makedirs(f'{OUT}/png', exist_ok=True)
     html = build_html()

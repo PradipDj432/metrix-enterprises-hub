@@ -9,7 +9,7 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 | **Logos** | Single-line horizontal (primary), two-line horizontal, stacked, wordmark, symbol, app icons, favicons |
 | **Applications** | Stationery PDFs, website homepage, email signature, social templates, packaging, photography direction |
 | **Catalogue** | Version 1 done (2026-12-08): 8-page print PDF (CMYK, 3 mm bleed), 8-page screen PDF, 24-page detailed PDF in `catalog/pdf/`. v2 built 2026-12-09 (80 photos, logos, credits page) but **owner did not like the result**; saved for reference, needs a new direction |
-| **Visiting card** | Print-ready, double sided, 90 × 55 mm (2026-12-09) in `visiting-card/`. Website `metrixenterprises.in` is assumed until the domain is bought |
+| **Visiting card** | Print-ready, double sided, 90 × 55 mm (2026-12-09) in `visiting-card/`. Owner chose front layout B (split, contact QR). Website `metrixenterprises.in` is assumed until the domain is bought |
 | **Waiting on owner** | Website / domain; review of catalogue v1 (see `backlog.md`) |
 
 ## Next
@@ -20,6 +20,7 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 ## Log
 
 ### 2026-12-09
+- Visiting card front redesigned: owner did not like the first front. Made 3 layouts (A full Navy, B split, C white + address strip), all with a contact QR (scan-checked). Owner chose B; print PDFs rebuilt.
 - Visiting card built for printing on 10 Dec: front = two-line logo, Mahesh Jaliya (Proprietor), descriptor, phone, Gmail, www.metrixenterprises.in, GSTIN, Gandhi Road address; back = 20 brand logos (Bosch, SKF, Parker, Festo, SMC…). Print PDF (CMYK, 3 mm bleed), crop-marks PDF, screen PDF, 600 dpi PNGs. Extra version with info@metrixenterprises.in. Script `visiting-card/source/build_card.py`.
 - Owner reviewed catalogue v2 and did not like the result. Asked to save all work and progress on the hub anyway. Next step: get the owner's specific likes and dislikes before redesigning.
 - Catalogue v2: 80 product photos from Unsplash (API key), Wikimedia Commons and Openverse/Flickr, each matching a listed item; cut out with `photo_prep.py` into one style. Detailed pages now show 4 labelled photos; print and contents use the hero photo. Photo credits page added (CC BY/BY-SA need attribution). 10 missing material lines filled. Owner said suppliers allow use of their photos (not needed so far).

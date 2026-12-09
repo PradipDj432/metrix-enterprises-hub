@@ -76,3 +76,8 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 ## D-016 — Visiting card format and content
 - **Date:** 2026-12-09 · **Status:** Proposed
 - **Decision:** Indian standard 90 × 55 mm, 3 mm bleed, 5 mm safe area, CMYK by the brand formula, double sided. Front: two-line logo, owner name and title, descriptor, phone, email, website, GSTIN, Gandhi Road address. Back: "Brands we deal in" with 20 logos from the catalogue set (D-013) plus website and phone. Email stays Gmail until the domain email works; a domain-email version is ready. Wording "deal in", never "authorised".
+
+## D-017 — Visiting card front: layout B (split)
+- **Date:** 2026-12-09 · **Status:** Accepted
+- **Context:** Owner did not like the first front (logo on white, contacts on a Navy bottom panel). Three layouts offered.
+- **Decision:** Layout B: white left side with two-line logo, name, title and a contact QR (vCard); Navy right panel with phone, email, website, address, GSTIN and descriptor. Back unchanged (D-016).
