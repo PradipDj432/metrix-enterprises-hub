@@ -30,3 +30,5 @@ Everything still to do. When work starts, note it in `progress.md`. When done, t
 - [x] Two-line horizontal logo (2026-12-08).
 - [x] Brand logos on every catalogue category, 37 brands (2026-12-09).
 - [x] Hub repo set up like `aara-culture-hub` (2026-12-08).
+
+- [ ] **Owner** Say what you did not like in catalogue v2 (photos, layout, colours, content?) and share 1-2 catalogues you like as examples.

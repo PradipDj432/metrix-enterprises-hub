@@ -67,3 +67,8 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 - **Date:** 2026-12-09 · **Status:** Accepted
 - **Context:** Owner has no photos and asked for real, clear, matching photos of the exact items (replaces the illustration part of D-011/D-012).
 - **Decision:** Use openly licensed photos (Unsplash License, CC BY, CC BY-SA, CC0, public domain) from Unsplash, Wikimedia Commons and Flickr via Openverse, 4 per category, cut out and graded to one style on Mist tiles (`catalog/source/scripts/photo_prep.py`). Credits in `catalog/assets/photos/credits.json`, a credits page in the detailed catalogue and a credit line on the print back cover. Owner says suppliers allow use of their product photos; these can replace any photo later.
+
+## D-015 — Catalogue v2 not accepted
+- **Date:** 2026-12-09 · **Status:** Accepted
+- **Context:** Owner reviewed v2 (real photos, logos, credits) and did not like the result.
+- **Decision:** Keep v2 files and sources in the hub for reference (`catalog/pdf/`, `catalog/assets/`). Do not build v3 until the owner says what to change.

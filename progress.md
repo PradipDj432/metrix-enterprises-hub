@@ -8,17 +8,18 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 | **Brand kit** | Version 2.0 done and stored in `brand/`. Guidelines: `brand/metrix-brand-guidelines.pdf` (27 pages) |
 | **Logos** | Single-line horizontal (primary), two-line horizontal, stacked, wordmark, symbol, app icons, favicons |
 | **Applications** | Stationery PDFs, website homepage, email signature, social templates, packaging, photography direction |
-| **Catalogue** | Version 1 done (2026-12-08): 8-page print PDF (CMYK, 3 mm bleed), 8-page screen PDF, 24-page detailed PDF in `catalog/pdf/`. v2 (2026-12-09): 80 real product photos (4 per category, exact items, one cut-out style), brand logos, photo credits page; detailed is now 25 pages |
+| **Catalogue** | Version 1 done (2026-12-08): 8-page print PDF (CMYK, 3 mm bleed), 8-page screen PDF, 24-page detailed PDF in `catalog/pdf/`. v2 built 2026-12-09 (80 photos, logos, credits page) but **owner did not like the result**; saved for reference, needs a new direction |
 | **Waiting on owner** | Website / domain; review of catalogue v1 (see `backlog.md`) |
 
 ## Next
-1. **Owner:** review catalogue v1; send the website when ready.
+1. **Owner:** say what to change in the catalogue (v2 not liked); send the website when ready.
 2. **Dev:** add the website when the owner sends it, rebuild with `python3 catalog/source/scripts/catalogue.py` (see `catalog/README.md`).
 3. **Dev:** put real contact details into stationery templates and rebuild.
 
 ## Log
 
 ### 2026-12-09
+- Owner reviewed catalogue v2 and did not like the result. Asked to save all work and progress on the hub anyway. Next step: get the owner's specific likes and dislikes before redesigning.
 - Catalogue v2: 80 product photos from Unsplash (API key), Wikimedia Commons and Openverse/Flickr, each matching a listed item; cut out with `photo_prep.py` into one style. Detailed pages now show 4 labelled photos; print and contents use the hero photo. Photo credits page added (CC BY/BY-SA need attribution). 10 missing material lines filled. Owner said suppliers allow use of their photos (not needed so far).
 - Owner feedback on v1: good, but needs (1) real, clear, matching product photos and (2) brand logos on each item.
 - Brand logos done: 37 logos cropped from the DK reference pages (brand sites blocked from the cloud), saved in `catalog/assets/logos/`, shown as uniform 20 x 9 mm tiles in both catalogues. PDFs rebuilt.
