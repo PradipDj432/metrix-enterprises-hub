@@ -104,13 +104,28 @@ def page(inner, dark_bg=None, anchor=None):
     bg = f'<div class="fb" style="background:{dark_bg}"></div>' if dark_bg else ''
     a = f' id="{anchor}"' if anchor else ''
     return f'<section class="pg"{a}><div class="t{" dark" if dark_bg else ""}">{bg}{inner}</div></section>'
-import os, base64
+import os, base64, json
 LOGO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'logos')
 def brand_tile(b):
     f = os.path.join(LOGO_DIR, b.lower().replace(' ','-').replace('&','and') + '.png')
     if not os.path.exists(f): return f'<div class="brand">{b}</div>'
     d = base64.b64encode(open(f,'rb').read()).decode()
     return f'<div class="brand brandimg" title="{b}"><img alt="{b}" src="data:image/png;base64,{d}"></div>'
+
+
+PHOTO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'photos', 'cut')
+PHOTO_META = json.load(open(os.path.join(PHOTO_DIR, 'meta.json'))) if os.path.exists(os.path.join(PHOTO_DIR, 'meta.json')) else {}
+def photo(cat, w, h, pad=4):
+    """Product cut-out inside a w x h mm tile: contained, centred, anchored to any edge the object touches."""
+    m = PHOTO_META.get(cat)
+    if not m: return illus(cat, w * .65, h * .85)
+    e = m['edges']
+    bw, bh = w - (0 if 'left' in e else pad) - (0 if 'right' in e else pad), h - (0 if 'top' in e else pad) - (0 if 'bottom' in e else pad)
+    sc = min(bw / m['w'], bh / m['h']); iw, ih = m['w'] * sc, m['h'] * sc
+    x = 0 if 'left' in e and 'right' not in e else (w - iw if 'right' in e and 'left' not in e else (w - iw) / 2)
+    y = 0 if 'top' in e and 'bottom' not in e else (h - ih if 'bottom' in e and 'top' not in e else (h - ih) / 2)
+    d = base64.b64encode(open(os.path.join(PHOTO_DIR, cat + '.png'), 'rb').read()).decode()
+    return f'<img alt="" class="abs" style="left:{x:.2f}mm;top:{y:.2f}mm;width:{iw:.2f}mm;height:{ih:.2f}mm" src="data:image/png;base64,{d}">'
 
 def brands_row(c, label=True):
     if not c['brands']: return ''
@@ -128,8 +143,12 @@ def cover():
  <span>{tel()}</span><span>{mail()}</span><span>Ahmedabad, Gujarat</span></div>
 <div class="abs" style="left:{M_IN}mm;width:{span(12)}mm;top:{H-M_BOT}mm;border-top:.35mm solid {BLUE}"></div>""", dark_bg=NAVY)
 
-def back():
+def back(full_credits=False):
     band = H-21*BASE-M_BOT
+    cr = json.load(open(os.path.join(HERE, '..', '..', 'assets', 'photos', 'credits.json')))
+    names = ', '.join(sorted({v['name'] for v in cr.values()}))
+    credit = ('Product photos from Unsplash' + (f' by {names}' if full_credits else ' (photographers named in the detailed catalogue)') +
+              '. Product images are for illustration only. Brand names and logos belong to their owners; we are a supplier, not the maker.')
     lg, lh = logo2('reversed-colour', M_IN, band+3*BASE, span(4))
     steps = [('01', 'Send your requirement', 'Item, size, material and quantity, by phone or email.'),
              ('02', 'Get a quote', 'We check availability and send you a clear quote.'),
@@ -152,6 +171,7 @@ def back():
 <div class="abs" style="left:{col_x(9)}mm;top:{M_TOP+24*BASE}mm;width:{span(3)}mm">
  <div class="ov" style="color:{GREY};margin-bottom:4mm">Save our contact</div>{qr_svg(VCARD, span(3))}
  <div style="font:500 7pt/4mm Montserrat;color:{GREY};margin-top:2mm">Scan with your phone camera</div></div>
+<div class="abs" style="left:{M_IN}mm;top:{band-11}mm;width:{span(12)}mm;font:400 5.5pt/2.6mm Montserrat;color:{GREY}">{credit}</div>
 <div class="abs dark" style="left:-6mm;top:{band}mm;width:{W+12}mm;height:{H-band+6}mm;background:{NAVY};overflow:hidden">{mark(col_x(7)+6, 3*BASE, 110, NAVY2, NAVY2)}</div>
 {lg}
 <div class="abs" style="left:{M_IN}mm;top:{band+3*BASE+lh+5}mm;font:500 10pt/5mm Montserrat;color:{LSTEEL}">{CO['desc']}</div>
@@ -201,8 +221,8 @@ def cat_block(c, x, y):
                                       f'<div style="font:500 7.5pt/4mm Montserrat;color:{G900}">{c["moc"]}</div>')
     br = f'<div style="margin-top:3mm">{brands_row(c)}</div>' if c['brands'] else ''
     return (f'<div class="abs" id="cat-{c["id"]}" style="left:{x}mm;top:{y}mm;width:{span(6)}mm">'
-            f'<div style="background:{MIST};height:{tile_h}mm;position:relative;display:flex;align-items:center;justify-content:center">'
-            f'<span class="ov abs" style="left:3mm;top:2.5mm;color:{BLUE}">{c["no"]}</span>{illus(c["id"], 60, 34)}</div>'
+            f'<div style="background:{MIST};height:{tile_h}mm;position:relative;overflow:hidden">'
+            f'{photo(c["id"], span(6), tile_h)}<span class="ov abs" style="left:3mm;top:2.5mm;color:{BLUE}">{c["no"]}</span></div>'
             f'<div style="font:600 12pt/6mm Montserrat;color:{NAVY};margin-top:3mm">{c["name"]}</div>'
             f'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:{GUT}mm;margin-top:2mm">{items}</div>{moc}{br}</div>')
 def product_page(n, title, ids):
@@ -235,14 +255,15 @@ def detail_page(c, n):
     rows = ''.join(f'<tr><td style="width:{span(4)}mm">{a}</td><td style="width:{span(5)}mm">{b}</td><td>{m if m != "-" else "&ndash;"}</td></tr>' for a, b, m in c['rows'])
     also = ', '.join(c['items'])
     br = brands_row(c)
+    th = 18 if len(c['rows']) <= 8 else 15   # photo tile height in baselines
     return page(header(f'{c["no"]} · {GNAME[c["g"]]}', c['name']) +
         f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP}mm;width:{span(12)}mm;font:400 10pt/5mm Montserrat;color:{G900}">{c["intro"]}</div>' +
-        f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP+3*BASE}mm;width:{span(12)}mm;height:{14*BASE}mm;background:{MIST};display:flex;align-items:center;justify-content:center">{illus(c["id"], 100, 50)}</div>' +
-        f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP+19*BASE}mm;width:{span(12)}mm">'
+        f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP+3*BASE}mm;width:{span(12)}mm;height:{th*BASE}mm;background:{MIST};overflow:hidden">{photo(c["id"], span(12), th*BASE, pad=6)}</div>' +
+        f'<div class="abs dcontent" style="left:{M_IN}mm;top:{CONTENT_TOP+(th+5)*BASE}mm;width:{span(12)}mm">'
         f'<table class="sp"><tr><th>Product</th><th>Types and options</th><th>Material</th></tr>{rows}</table>'
         f'<div class="ov" style="color:{GREY};margin-top:5mm">Full list</div><div style="font:400 8pt/4mm Montserrat;color:{G900};margin-top:1mm">{also}.</div>'
         + (f'<div style="margin-top:5mm">{br}</div>' if br else '') + '</div>' +
-        f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_BOT-7}mm;width:{span(12)}mm;display:flex;justify-content:space-between;align-items:center;background:{MIST};padding:2mm 3mm;font:500 7.5pt/4mm Montserrat;color:{NAVY}">'
+        f'<div class="abs qbar" style="left:{M_IN}mm;top:{CONTENT_BOT-7}mm;width:{span(12)}mm;display:flex;justify-content:space-between;align-items:center;background:{MIST};padding:2mm 3mm;font:500 7.5pt/4mm Montserrat;color:{NAVY}">'
         f'<span>Sizes, grades and makes on request.</span><span><b>Ask for a quote:</b> {tel()} · {mail()} · <a href="#contents" style="color:{BLUE}">Contents</a></span></div>' +
         footer(n), anchor=f'cat-{c["id"]}')
 
@@ -255,7 +276,7 @@ def build():
     pm_print = {i: 3+k for k, (_, ids) in enumerate(PRINT_PAGES) for i in ids}
     p8 = [cover(), about_print(pm_print)] + [product_page(3+k, t, ids) for k, (t, ids) in enumerate(PRINT_PAGES)] + [back()]
     pm_det = {c['id']: 4+k for k, c in enumerate(CATS)}
-    d = [cover(), contents_page(pm_det), about_detail()] + [detail_page(c, 4+k) for k, c in enumerate(CATS)] + [back()]
+    d = [cover(), contents_page(pm_det), about_detail()] + [detail_page(c, 4+k) for k, c in enumerate(CATS)] + [back(full_credits=True)]
     out = {}
     for name, pages, bl in [('print', p8, BLEED), ('print-preview', p8, 0), ('detailed', d, 0)]:
         # rebuild with bleed-specific CSS (pages are bleed-agnostic; .t offsets them)

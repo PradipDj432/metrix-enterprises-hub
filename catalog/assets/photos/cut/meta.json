@@ -1,0 +1,113 @@
+{
+ "bearings": {
+  "edges": [],
+  "h": 515,
+  "w": 1583
+ },
+ "castors": {
+  "edges": [],
+  "h": 1334,
+  "w": 934
+ },
+ "cutting": {
+  "edges": [
+   "left"
+  ],
+  "h": 888,
+  "w": 1500
+ },
+ "fasteners": {
+  "edges": [],
+  "h": 748,
+  "w": 1349
+ },
+ "gaskets": {
+  "edges": [
+   "right"
+  ],
+  "h": 1139,
+  "w": 1800
+ },
+ "handtools": {
+  "edges": [],
+  "h": 1113,
+  "w": 625
+ },
+ "hoses": {
+  "edges": [
+   "bottom"
+  ],
+  "h": 1704,
+  "w": 751
+ },
+ "hydraulic": {
+  "edges": [],
+  "h": 574,
+  "w": 1702
+ },
+ "lifting": {
+  "edges": [],
+  "h": 970,
+  "w": 696
+ },
+ "lubricants": {
+  "edges": [],
+  "h": 942,
+  "w": 885
+ },
+ "measuring": {
+  "edges": [
+   "bottom"
+  ],
+  "h": 906,
+  "w": 728
+ },
+ "pipes": {
+  "edges": [],
+  "h": 886,
+  "w": 1800
+ },
+ "pneumatic": {
+  "edges": [],
+  "h": 1449,
+  "w": 1683
+ },
+ "power": {
+  "edges": [],
+  "h": 594,
+  "w": 1764
+ },
+ "powertools": {
+  "edges": [],
+  "h": 1217,
+  "w": 1116
+ },
+ "ptfe": {
+  "edges": [],
+  "h": 938,
+  "w": 1431
+ },
+ "rubber": {
+  "edges": [],
+  "h": 1137,
+  "w": 1371
+ },
+ "safety": {
+  "edges": [],
+  "h": 1348,
+  "w": 1072
+ },
+ "valves": {
+  "edges": [],
+  "h": 1214,
+  "w": 635
+ },
+ "welding": {
+  "edges": [
+   "bottom",
+   "right"
+  ],
+  "h": 1259,
+  "w": 1092
+ }
+}
