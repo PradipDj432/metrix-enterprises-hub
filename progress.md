@@ -19,6 +19,9 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 
 ## Log
 
+### 2026-12-10
+- Visiting card back: 20 brands in the owner's order (Mitutoyo … SMC). Diamond logo cropped from the DK page (low-res source). Lovejoy and Yuri have no logo file yet, so they show as grey text until the owner sends them.
+
 ### 2026-12-09
 - Visiting card layout F: name above phone, QR label removed, www kept, slogan dropped, alignment grid redone, industrial hardware line-art background.
 - Visiting card: owner asked to keep layout B and apply only the listed changes (not the reference layout). Rebuilt as layout E (D-019).

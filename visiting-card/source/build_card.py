@@ -41,10 +41,11 @@ def qr_svg(data, fg='#0A2D6B'):
     m = q.get_matrix(); n = len(m)
     d = ''.join(f'M{x} {y}h1v1h-1z' for y, r in enumerate(m) for x, v in enumerate(r) if v)
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n} {n}" shape-rendering="crispEdges"><path fill="{fg}" d="{d}"/></svg>', n
-BRANDS = ['bosch', 'skf', 'parker', 'festo', 'smc',
-          'janatics', 'fenner', 'hitachi', 'stanley', 'mitutoyo',
-          'norton', 'polyhose', 'esab', 'unbrako', 'dunlop',
-          'astral', 'finolex', 'landt-valves', 'champion', 'karam']
+BRANDS = ['mitutoyo', 'skf', 'janatics', 'festo', 'baumer',          # order set by the owner, 10 Dec 2026
+          'unbrako', 'champion', 'racer', 'kranti', 'landt-valves',
+          'fenner', 'lovejoy', 'stanley', 'finolex', 'yuri',
+          'parker', 'diamond', 'bosch', 'karam', 'smc']
+TEXT_STANDIN = {'lovejoy': 'LOVEJOY', 'yuri': 'YURI'}   # used only until the real logo file is in catalog/assets/logos
 
 NAVY, BLUE, GREY, LIGHT = '#0A2D6B', '#007BFF', '#6B7280', '#C9D3E6'
 W, H, B = 90, 55, 3            # trim and bleed, mm
@@ -87,7 +88,13 @@ def brand_tiles(x0, y0, gw, gh, cols, rows):
     area = 0.62 * bw * bh                 # equal optical area for every logo
     html = ''
     for i, n in enumerate(BRANDS):
-        im = Image.open(f'{ROOT}/catalog/assets/logos/{n}.png'); a = im.width / im.height
+        f = f'{ROOT}/catalog/assets/logos/{n}.png'
+        cx = x0 + (i % cols) * cw + cw / 2; cy = y0 + (i // cols) * ch + ch / 2
+        if not os.path.exists(f):
+            html += (f'<div class="a" style="left:{cx - bw/2:.3f}mm;top:{cy - 2:.3f}mm;width:{bw:.3f}mm;height:4mm;display:flex;align-items:center;'
+                     f'justify-content:center;font:700 7.5pt/1 M;color:{GREY};letter-spacing:.06em">{TEXT_STANDIN[n]}</div>')
+            continue
+        im = Image.open(f); a = im.width / im.height
         h = math.sqrt(area / a); w = a * h
         if w > bw: w, h = bw, bw / a
         if h > bh: w, h = bh * a, bh
