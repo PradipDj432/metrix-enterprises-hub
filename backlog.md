@@ -6,7 +6,7 @@ Everything still to do. When work starts, note it in `progress.md`. When done, t
 **Owner:** `Owner` (must provide or decide) · `Dev` (Claude work)
 
 ## To do — waiting on the owner
-- [ ] **P1 · Owner** Send Lovejoy and Yuri logo images (and a sharper Diamond logo if possible) for the visiting card back.
+- [ ] **P1 · Owner** Send Yuri's website or logo image (Lovejoy done) (and a sharper Diamond logo if possible) for the visiting card back.
 - [ ] **P1 · Owner** Confirm the domain `metrixenterprises.in` is bought before the cards go to print (it is printed on both sides).
 - [ ] **P2 · Owner** Send website / domain (promised by ~2026-12-11, before the final catalogue). Phone, email, GSTIN and address received 2026-12-08.
 - [ ] **P2 · Owner** Confirm what the business does (services, industries) so website and social copy can be written.

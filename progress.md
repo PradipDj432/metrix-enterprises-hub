@@ -20,6 +20,7 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 ## Log
 
 ### 2026-12-10
+- Official Lovejoy (by Timken) logo downloaded from lovejoy-inc.com (host allowed by owner) and placed on the card. Yuri still waiting on the owner.
 - Visiting card back: 20 brands in the owner's order (Mitutoyo … SMC). Diamond logo cropped from the DK page (low-res source). Lovejoy and Yuri have no logo file yet, so they show as grey text until the owner sends them.
 
 ### 2026-12-09
