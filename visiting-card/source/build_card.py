@@ -18,6 +18,9 @@ if '--email' in sys.argv: EMAIL_MODE = sys.argv[sys.argv.index('--email') + 1]
 FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'g'   # a..g (see fronts()); g = current (D-021)
 SLOGANS = {1: 'Right Parts. Right Brands. Right Time.', 2: 'Your Trusted Industrial Supply Partner',
            3: 'Quality Brands. Reliable Supply.', 4: 'Industrial Supplies and Engineering Solutions'}
+DESCS = {1: 'INDUSTRIAL SUPPLIES<br>&amp; ENGINEERING SOLUTIONS', 2: 'INDUSTRIAL &amp;<br>ENGINEERING SUPPLIER',
+         3: 'INDUSTRIAL HARDWARE<br>&amp; ENGINEERING SUPPLIER', 4: 'INDUSTRIAL AUTOMATION<br>&amp; ENGINEERING SUPPLIER'}
+DESC = DESCS[int(sys.argv[sys.argv.index('--desc') + 1]) if '--desc' in sys.argv else 1]
 SLOGAN = SLOGANS[int(sys.argv[sys.argv.index('--slogan') + 1]) if '--slogan' in sys.argv else 1]
 
 # ---- content (business.md) ----
@@ -329,7 +332,7 @@ def fronts(o, logo, la):
     F['g'] = f'''<div class="pg">
 {bgf}
 <img class="a" src="{data_uri(st)}" style="left:{cx-sw3/2:.3f}mm;top:{y0}mm;width:{sw3}mm;height:{sh3:.3f}mm">
-<div class="a" style="left:{cx-16}mm;width:32mm;top:{y0+sh3+3.2:.3f}mm;text-align:center;font:700 4.9pt/2.3mm M;color:{NAVY};letter-spacing:.09em">INDUSTRIAL AUTOMATION<br>&amp; ENGINEERING SUPPLIER</div>
+<div class="a" style="left:{cx-16}mm;width:32mm;top:{y0+sh3+3.2:.3f}mm;text-align:center;font:700 4.8pt/2.3mm M;color:{NAVY};letter-spacing:.06em">{DESC}</div>
 <div class="a" style="left:{cx-q3/2-.6:.3f}mm;top:{o+50-q3-.6:.3f}mm;width:{q3+1.2}mm;height:{q3+1.2}mm;background:#fff"></div>
 <img class="a" src="{data_uri(wa)}" style="left:{cx-q3/2:.3f}mm;top:{o+50-q3:.3f}mm;width:{q3}mm;height:{q3}mm">
 {g}

@@ -11,7 +11,7 @@ Double-sided Metrix Enterprises visiting card, Indian standard size **90 × 55 m
 | `png/metrix-visiting-card-both-sides.png` | Both sides together, for sharing |
 | `…-domain-email-…` | Alternative with `info@metrixenterprises.in` instead of the Gmail address. Use only once the domain email works |
 
-**Front (layout G, D-021):** white left side: stacked logo (20 mm), "INDUSTRIAL AUTOMATION & ENGINEERING SUPPLIER" (2 lines), WhatsApp QR (`wa.me/916352471043`), all centred on the column; logo top on the 5 mm line, QR bottom on the 50 mm line. Navy right side on a strict grid: name, rule, phone, email, www website, address (3 lines), divider, GSTIN. One text size (6 pt), every line on a 4.2 mm pitch, icons in a 4.4 mm column, one left edge for all text. Background: light line-art industrial hardware.
+**Front (layout G, D-021):** white left side: stacked logo (20 mm), "INDUSTRIAL SUPPLIES & ENGINEERING SOLUTIONS" (2 lines; options via `--desc 1..4`), WhatsApp QR (`wa.me/916352471043`), all centred on the column; logo top on the 5 mm line, QR bottom on the 50 mm line. Navy right side on a strict grid: name, rule, phone, email, www website, address (3 lines), divider, GSTIN. One text size (6 pt), every line on a 4.2 mm pitch, icons in a 4.4 mm column, one left edge for all text. Background: light line-art industrial hardware.
 **Back:** "Brands we deal in": 20 logos from `catalog/assets/logos/` (D-013; order set by the owner on 10 Dec; Lovejoy India logo from rathicouplings.com; Yuri replaced by Norton at the owner's request), Navy band with website and phone and a diagonal stripe.
 Slogan options: `--slogan 1..4` (list at the top of `build_card.py`). Older fronts: `--front a|b|c`, previews in `review/png/`.
 

@@ -20,6 +20,7 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 ## Log
 
 ### 2026-12-10
+- Owner: not 'automation'. Line under the logo now 'Industrial Supplies & Engineering Solutions' (same as catalogue, D-010); options kept in build_card.py (--desc).
 - Owner: card 'perfect'. Added descriptor 'Industrial Automation & Engineering Supplier' under the logo; rebuilt the Navy panel on one grid (layout G, D-021).
 - Owner asked to fill the Yuri slot with another famous brand: Norton (Saint-Gobain) placed there.
 - Lovejoy: owner wants the Lovejoy India (light blue) logo, not Lovejoy by Timken. Taken from rathicouplings.com (Rathi Transpower, the Indian licensee), background cleaned. Yuri still waiting on the owner.

@@ -98,4 +98,4 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 
 ## D-021 — Visiting card layout G (final grid) and descriptor
 - **Date:** 2026-12-10 · **Status:** Accepted
-- **Decision:** Descriptor "INDUSTRIAL AUTOMATION & ENGINEERING SUPPLIER" under the logo, above the QR. Navy panel on a strict grid: 6 pt text, 4.2 mm line pitch, 4.4 mm icon column, single text edge, GSTIN label on that edge. Back: owner's brand order with Lovejoy India (rathicouplings.com) and Norton in place of Yuri.
+- **Decision:** Descriptor under the logo (owner then rejected "Automation"; now "INDUSTRIAL SUPPLIES & ENGINEERING SOLUTIONS", as D-010), above the QR. Navy panel on a strict grid: 6 pt text, 4.2 mm line pitch, 4.4 mm icon column, single text edge, GSTIN label on that edge. Back: owner's brand order with Lovejoy India (rathicouplings.com) and Norton in place of Yuri.
