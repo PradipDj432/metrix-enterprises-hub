@@ -21,6 +21,10 @@ SLOGANS = {1: 'Right Parts. Right Brands. Right Time.', 2: 'Your Trusted Industr
 BACK = sys.argv[sys.argv.index('--back') + 1] if '--back' in sys.argv else 'a'   # a = logos + web/phone band; b, c = with products and industries
 PRODUCTS = 'Valves • Bearings • Pneumatics • Hydraulics • Hoses • Fasteners • Tools'
 INDUSTRIES = 'Pharma • Chemical • Manufacturing • Engineering'
+# from the catalogue (catalog/source/scripts/data.py CATS and INDUSTRIES)
+PRODUCT_LINES = ['Hoses &amp; Fittings • Pipes &amp; Fittings • Valves • Pneumatics • Hydraulics',
+                 'Gaskets &amp; PTFE • Bearings • Power Transmission • Fasteners • Tools • Safety']
+INDUSTRY_LINE = 'Chemical • Pharma • Food &amp; Dairy • Engineering • Manufacturing'
 DESCS = {1: 'INDUSTRIAL SUPPLIES<br>&amp; ENGINEERING SOLUTIONS', 2: 'INDUSTRIAL &amp;<br>ENGINEERING SUPPLIER',
          3: 'INDUSTRIAL HARDWARE<br>&amp; ENGINEERING SUPPLIER', 4: 'INDUSTRIAL AUTOMATION<br>&amp; ENGINEERING SUPPLIER'}
 DESC = DESCS[int(sys.argv[sys.argv.index('--desc') + 1]) if '--desc' in sys.argv else 1]
@@ -423,6 +427,21 @@ html,body{{width:{PW}mm;background:#fff}} body{{font-family:M;-webkit-print-colo
 {brand_tiles(o + 5, o + 15.4, 80, 30.6, 5, 4)}
 {bandsvg(by)}
 <div class="a" style="left:{o+5}mm;top:{by+.5}mm;height:{H+o-by-.5}mm;display:flex;align-items:center;white-space:nowrap"><span style="{LB};margin-right:2.4mm">INDUSTRIES WE SERVE</span><span style="{TX}">{INDUSTRIES}</span></div>
+</div>'''
+    if BACK == 'd':   # three sections on one left edge: products (Mist strip), brands, industries (Navy band)
+        SL = 'font:700 4.5pt/1 M;letter-spacing:.14em;white-space:nowrap'
+        PL = f'font:600 5pt/1 M;color:{NAVY};white-space:nowrap'
+        by = o + 47.4
+        strip = f'<div class="a" style="left:0;top:0;width:{PW}mm;height:{o+12.6}mm;background:#EEF2F8"></div>'
+        back = f'''<div class="pg">{strip}
+<div class="a" style="left:{o+5}mm;top:{o+3.6}mm;{SL};color:{GREY}">PRODUCTS WE SUPPLY</div>
+<div class="a" style="left:{o+5}mm;top:{o+6.3}mm;{PL}">{PRODUCT_LINES[0]}</div>
+<div class="a" style="left:{o+5}mm;top:{o+9.2}mm;{PL}">{PRODUCT_LINES[1]}</div>
+<div class="a" style="left:{o+5}mm;top:{o+15.2}mm;{SL};color:{GREY}">BRANDS WE DEAL IN</div>
+<div class="a" style="right:{o+5}mm;top:{o+15.2}mm;{SL};color:{GREY}">AND MANY MORE</div>
+{brand_tiles(o + 5, o + 17.6, 80, 28.8, 5, 4)}
+{bandsvg(by)}
+<div class="a" style="left:{o+5}mm;top:{by+.5}mm;height:{H+o-by-.5}mm;display:flex;align-items:center;white-space:nowrap"><span style="{SL};color:{LIGHT};margin-right:2.4mm">INDUSTRIES</span><span style="font:500 5pt/1 M;color:#fff">{INDUSTRY_LINE}</span></div>
 </div>'''
     p = f'{TMP}/card.html'
     open(p, 'w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{front}{back}</body></html>')
