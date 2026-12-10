@@ -93,5 +93,9 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 - **Decision:** Layout B (D-017) stays. Changes: stacked logo, no "Proprietor", background art only where the reference has it (plant skyline on white, gears on Navy, diagonal stripe in the back band), QR opens WhatsApp, website without www, Polyhose for CUMI, Champion for Indef, slogan from the owner's pick. Back band shows website and phone as before.
 
 ## D-020 — Visiting card layout F
-- **Date:** 2026-12-09 · **Status:** Accepted
+- **Date:** 2026-12-09 · **Status:** Replaced by D-021
 - **Decision:** Name moves to the Navy panel above the phone; no "Scan to WhatsApp" label; website printed with www; no slogan for now; background = line-art industrial hardware (not skyline or gears alone); strict alignment (5 mm top and 50 mm bottom lines, one left edge per column). Replaces the no-www part of D-018.
+
+## D-021 — Visiting card layout G (final grid) and descriptor
+- **Date:** 2026-12-10 · **Status:** Accepted
+- **Decision:** Descriptor "INDUSTRIAL AUTOMATION & ENGINEERING SUPPLIER" under the logo, above the QR. Navy panel on a strict grid: 6 pt text, 4.2 mm line pitch, 4.4 mm icon column, single text edge, GSTIN label on that edge. Back: owner's brand order with Lovejoy India (rathicouplings.com) and Norton in place of Yuri.

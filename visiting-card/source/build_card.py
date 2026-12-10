@@ -15,7 +15,7 @@ TMP = '/tmp/vcard'; os.makedirs(TMP, exist_ok=True)
 
 EMAIL_MODE = 'gmail'
 if '--email' in sys.argv: EMAIL_MODE = sys.argv[sys.argv.index('--email') + 1]
-FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'f'   # a..f (see fronts()); f = current (D-020)
+FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'g'   # a..g (see fronts()); g = current (D-021)
 SLOGANS = {1: 'Right Parts. Right Brands. Right Time.', 2: 'Your Trusted Industrial Supply Partner',
            3: 'Quality Brands. Reliable Supply.', 4: 'Industrial Supplies and Engineering Solutions'}
 SLOGAN = SLOGANS[int(sys.argv[sys.argv.index('--slogan') + 1]) if '--slogan' in sys.argv else 1]
@@ -301,6 +301,38 @@ def fronts(o, logo, la):
 {addr('#fff', ['201, 2nd Floor, G.R. Complex,', 'Khatri Pole, Gandhi Road,', 'Ahmedabad – 380001, Gujarat'], o+28.9, rx, 3.6)}
 <div class="a" style="left:{rx}mm;top:{o+43.1}mm;width:{85-pe-5}mm;height:.1mm;background:#3B5687"></div>
 <div class="a" style="left:{rx}mm;top:{o+46.5}mm"><div class="ln" style="color:#fff"><span style="width:2.6mm;margin-right:1.8mm"></span><span class="lb">GSTIN&nbsp;&nbsp;</span><span style="letter-spacing:.03em">{C['gstin']}</span></div></div>
+</div>'''
+    # G (D-021): F with a strict grid on the Navy panel and the descriptor under the logo.
+    # Navy panel grid: icon column 4.4 mm, one text size (6 pt), rows 3.6 mm tall, 1.2 mm between rows,
+    # 3 mm between groups. Top line 5 mm, bottom line 50 mm (trim).
+    TXT = 'font:500 6pt/1 M;color:#fff;white-space:nowrap'
+    IC = 4.4; RH = 3.6; P = 4.2   # every line on a 4.2 mm pitch
+    def row(y, k, text, x=rx):
+        ic = f'<img class="a" src="{icon(k)}" style="left:{x}mm;top:{y + (RH-2.6)/2:.2f}mm;width:2.6mm;height:2.6mm">' if k else ''
+        return ic + f'<div class="a" style="left:{x+IC}mm;top:{y}mm;height:{RH}mm;display:flex;align-items:center;{TXT}">{text}</div>'
+    y0 = o + 5
+    g = ''
+    g += f'<div class="a" style="left:{rx}mm;top:{y0}mm;height:4mm;display:flex;align-items:center;font:700 10pt/1 M;color:#fff">{C["name"]}</div>'
+    g += f'<div class="a" style="left:{rx}mm;top:{y0+5.4}mm;width:8mm;height:.45mm;background:{BLUE}"></div>'
+    yc = y0 + 8.9
+    for i, (k, t) in enumerate((('phone', C['phone']), ('mail', C['email']), ('web', C['web']))):
+        g += row(yc + i * P, k, t)
+    ya = yc + 3 * P + 2.4
+    g += f'<img class="a" src="{icon("pin")}" style="left:{rx}mm;top:{ya + (RH-2.6)/2:.2f}mm;width:2.6mm;height:2.6mm">'
+    for i, t in enumerate(['201, 2nd Floor, G.R. Complex,', 'Khatri Pole, Gandhi Road,', 'Ahmedabad – 380001, Gujarat']):
+        g += row(ya + i * P, None, t)
+    yg = o + 50 - RH
+    ydiv = (ya + 2 * P + RH + yg) / 2
+    g += f'<div class="a" style="left:{rx}mm;top:{ydiv:.2f}mm;width:{85-pe-5}mm;height:.12mm;background:#3B5687"></div>'
+    g += row(yg, None, f'<span><span style="font:700 5pt/1 M;color:{LIGHT};letter-spacing:.12em;margin-right:2.2mm">GSTIN</span><span style="letter-spacing:.03em">{C["gstin"]}</span></span>')
+    sw3 = 20; sh3 = sw3 / sa; q3 = 12
+    F['g'] = f'''<div class="pg">
+{bgf}
+<img class="a" src="{data_uri(st)}" style="left:{cx-sw3/2:.3f}mm;top:{y0}mm;width:{sw3}mm;height:{sh3:.3f}mm">
+<div class="a" style="left:{cx-16}mm;width:32mm;top:{y0+sh3+3.2:.3f}mm;text-align:center;font:700 4.9pt/2.3mm M;color:{NAVY};letter-spacing:.09em">INDUSTRIAL AUTOMATION<br>&amp; ENGINEERING SUPPLIER</div>
+<div class="a" style="left:{cx-q3/2-.6:.3f}mm;top:{o+50-q3-.6:.3f}mm;width:{q3+1.2}mm;height:{q3+1.2}mm;background:#fff"></div>
+<img class="a" src="{data_uri(wa)}" style="left:{cx-q3/2:.3f}mm;top:{o+50-q3:.3f}mm;width:{q3}mm;height:{q3}mm">
+{g}
 </div>'''
     return F
 

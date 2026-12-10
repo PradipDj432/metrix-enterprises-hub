@@ -9,7 +9,7 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 | **Logos** | Single-line horizontal (primary), two-line horizontal, stacked, wordmark, symbol, app icons, favicons |
 | **Applications** | Stationery PDFs, website homepage, email signature, social templates, packaging, photography direction |
 | **Catalogue** | Version 1 done (2026-12-08): 8-page print PDF (CMYK, 3 mm bleed), 8-page screen PDF, 24-page detailed PDF in `catalog/pdf/`. v2 built 2026-12-09 (80 photos, logos, credits page) but **owner did not like the result**; saved for reference, needs a new direction |
-| **Visiting card** | Print-ready, double sided, 90 × 55 mm (2026-12-09) in `visiting-card/`. Layout F (D-020): name on the Navy panel, WhatsApp QR, hardware line-art background, www website, no slogan. Website `metrixenterprises.in` is assumed until the domain is bought |
+| **Visiting card** | Print-ready, double sided, 90 × 55 mm (2026-12-09) in `visiting-card/`. Final layout G (D-021), ready to print. Website `metrixenterprises.in` is assumed until the domain is bought |
 | **Waiting on owner** | Website / domain; review of catalogue v1 (see `backlog.md`) |
 
 ## Next
@@ -20,6 +20,7 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 ## Log
 
 ### 2026-12-10
+- Owner: card 'perfect'. Added descriptor 'Industrial Automation & Engineering Supplier' under the logo; rebuilt the Navy panel on one grid (layout G, D-021).
 - Owner asked to fill the Yuri slot with another famous brand: Norton (Saint-Gobain) placed there.
 - Lovejoy: owner wants the Lovejoy India (light blue) logo, not Lovejoy by Timken. Taken from rathicouplings.com (Rathi Transpower, the Indian licensee), background cleaned. Yuri still waiting on the owner.
 - Visiting card back: 20 brands in the owner's order (Mitutoyo … SMC). Diamond logo cropped from the DK page (low-res source). Lovejoy and Yuri have no logo file yet, so they show as grey text until the owner sends them.
