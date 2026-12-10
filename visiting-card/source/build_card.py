@@ -43,7 +43,7 @@ def qr_svg(data, fg='#0A2D6B'):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n} {n}" shape-rendering="crispEdges"><path fill="{fg}" d="{d}"/></svg>', n
 BRANDS = ['mitutoyo', 'skf', 'janatics', 'festo', 'baumer',          # order set by the owner, 10 Dec 2026
           'unbrako', 'champion', 'racer', 'kranti', 'landt-valves',
-          'fenner', 'lovejoy', 'stanley', 'finolex', 'yuri',
+          'fenner', 'lovejoy', 'stanley', 'finolex', 'norton',
           'parker', 'diamond', 'bosch', 'karam', 'smc']
 TEXT_STANDIN = {'lovejoy': 'LOVEJOY', 'yuri': 'YURI'}   # used only until the real logo file is in catalog/assets/logos
 
