@@ -16,6 +16,7 @@ Private cloud storage and sync hub for **Metrix Enterprises** (not a web app). O
 | `brand/references/` | Original brand board and the archived v1 kit |
 | `business-docs/` | Official papers (GST registration certificate) |
 | `references/dk-engineers/` | DK Engineer's catalogues, used as reference for the Metrix catalogue |
+| `visiting-card/` | Print-ready visiting card (90 × 55 mm, CMYK, bleed, crop marks), previews and build script |
 | `catalog/` | Product catalogues: final PDFs in `catalog/pdf/`, sources in `catalog/source/`, review images |
 
 ## How we use it

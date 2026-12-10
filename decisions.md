@@ -72,3 +72,30 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 - **Date:** 2026-12-09 · **Status:** Accepted
 - **Context:** Owner reviewed v2 (real photos, logos, credits) and did not like the result.
 - **Decision:** Keep v2 files and sources in the hub for reference (`catalog/pdf/`, `catalog/assets/`). Do not build v3 until the owner says what to change.
+
+## D-016 — Visiting card format and content
+- **Date:** 2026-12-09 · **Status:** Proposed
+- **Decision:** Indian standard 90 × 55 mm, 3 mm bleed, 5 mm safe area, CMYK by the brand formula, double sided. Front: two-line logo, owner name and title, descriptor, phone, email, website, GSTIN, Gandhi Road address. Back: "Brands we deal in" with 20 logos from the catalogue set (D-013) plus website and phone. Email stays Gmail until the domain email works; a domain-email version is ready. Wording "deal in", never "authorised".
+
+## D-017 — Visiting card front: layout B (split)
+- **Date:** 2026-12-09 · **Status:** Replaced by D-018
+- **Context:** Owner did not like the first front (logo on white, contacts on a Navy bottom panel). Three layouts offered.
+- **Decision:** Layout B: white left side with two-line logo, name, title and a contact QR (vCard); Navy right panel with phone, email, website, address, GSTIN and descriptor. Back unchanged (D-016).
+
+## D-018 — Visiting card v3 from the owner's reference
+- **Date:** 2026-12-09 · **Status:** Replaced by D-019
+- **Context:** Owner sent a reference card and 8 changes.
+- **Decision:** Stacked (3-line) logo; no "Proprietor"; reference-style background (diagonal split, plant skyline, gears) in brand colours only (Bright Blue replaces the reference's orange); QR opens WhatsApp (wa.me/916352471043); back keeps brand logos only, with a Navy band (slogan + GSTIN); Polyhose replaces CUMI, Champion replaces Indef. Website printed without "www" (`metrixenterprises.in`); the site should answer on both and redirect www to the bare domain. Slogan: owner picks from 4 options (default "Right Parts. Right Brands. Right Time." until chosen).
+
+## D-019 — Visiting card: keep layout B, apply only the owner's changes
+- **Date:** 2026-12-09 · **Status:** Replaced by D-020
+- **Context:** Owner: "keep our one, only change what I give", not the rest of the reference.
+- **Decision:** Layout B (D-017) stays. Changes: stacked logo, no "Proprietor", background art only where the reference has it (plant skyline on white, gears on Navy, diagonal stripe in the back band), QR opens WhatsApp, website without www, Polyhose for CUMI, Champion for Indef, slogan from the owner's pick. Back band shows website and phone as before.
+
+## D-020 — Visiting card layout F
+- **Date:** 2026-12-09 · **Status:** Replaced by D-021
+- **Decision:** Name moves to the Navy panel above the phone; no "Scan to WhatsApp" label; website printed with www; no slogan for now; background = line-art industrial hardware (not skyline or gears alone); strict alignment (5 mm top and 50 mm bottom lines, one left edge per column). Replaces the no-www part of D-018.
+
+## D-021 — Visiting card layout G (final grid) and descriptor
+- **Date:** 2026-12-10 · **Status:** Accepted
+- **Decision:** Descriptor under the logo (owner then rejected "Automation"; now "INDUSTRIAL SUPPLIES & ENGINEERING SOLUTIONS", as D-010), above the QR. Navy panel on a strict grid: 6 pt text, 4.2 mm line pitch, 4.4 mm icon column, single text edge, GSTIN label on that edge. Back: owner's brand order with Lovejoy India (rathicouplings.com) and Norton in place of Yuri.
