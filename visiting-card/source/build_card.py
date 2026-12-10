@@ -18,6 +18,9 @@ if '--email' in sys.argv: EMAIL_MODE = sys.argv[sys.argv.index('--email') + 1]
 FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'g'   # a..g (see fronts()); g = current (D-021)
 SLOGANS = {1: 'Right Parts. Right Brands. Right Time.', 2: 'Your Trusted Industrial Supply Partner',
            3: 'Quality Brands. Reliable Supply.', 4: 'Industrial Supplies and Engineering Solutions'}
+BACK = sys.argv[sys.argv.index('--back') + 1] if '--back' in sys.argv else 'a'   # a = logos + web/phone band; b, c = with products and industries
+PRODUCTS = 'Valves • Bearings • Pneumatics • Hydraulics • Hoses • Fasteners • Tools'
+INDUSTRIES = 'Pharma • Chemical • Manufacturing • Engineering'
 DESCS = {1: 'INDUSTRIAL SUPPLIES<br>&amp; ENGINEERING SOLUTIONS', 2: 'INDUSTRIAL &amp;<br>ENGINEERING SUPPLIER',
          3: 'INDUSTRIAL HARDWARE<br>&amp; ENGINEERING SUPPLIER', 4: 'INDUSTRIAL AUTOMATION<br>&amp; ENGINEERING SUPPLIER'}
 DESC = DESCS[int(sys.argv[sys.argv.index('--desc') + 1]) if '--desc' in sys.argv else 1]
@@ -390,6 +393,36 @@ html,body{{width:{PW}mm;background:#fff}} body{{font-family:M;-webkit-print-colo
 {band}
 <div class="a" style="left:{o+5}mm;top:{by+.5}mm;height:{H+o-by-.5}mm;display:flex;align-items:center;font:600 6.2pt/1 M;color:#fff;letter-spacing:.06em;white-space:nowrap">{C['web']}</div>
 <div class="a" style="right:{o+11.5}mm;top:{by+.5}mm;height:{H+o-by-.5}mm;display:flex;align-items:center;font:600 6.2pt/1 M;color:#fff;letter-spacing:.06em;white-space:nowrap">{C['phone']}</div>
+</div>'''
+    LB = f'font:700 4.4pt/1 M;color:{LIGHT};letter-spacing:.12em;white-space:nowrap'
+    TX = 'font:500 5.3pt/1 M;color:#fff;white-space:nowrap;letter-spacing:.01em'
+    def bandsvg(by):
+        return (f'<svg class="a" style="left:0;top:0;width:{PW}mm;height:{PH}mm" viewBox="0 0 {PW} {PH}" xmlns="http://www.w3.org/2000/svg">'
+                f'<rect x="0" y="{by}" width="{PW}" height="{PH-by}" fill="{NAVY}"/>'
+                f'<polygon points="{o+80.6},{PH} {o+84.6},{by} {o+86.6},{by} {o+82.6},{PH}" fill="{BLUE}"/>'
+                f'<polygon points="{o+83.8},{PH} {o+87.8},{by} {PW},{by} {PW},{PH}" fill="#1C4183"/>'
+                f'<rect x="0" y="{by}" width="{PW}" height=".5" fill="{BLUE}"/></svg>')
+    head = f'''<img class="a" src="{data_uri(mark)}" style="left:{o+5}mm;top:{o+4.6}mm;width:{3.6*ma:.3f}mm;height:3.6mm">
+<div class="a hd" style="left:{o+5+3.6*ma+2}mm;top:{o+5.45}mm">BRANDS WE DEAL IN</div>
+<div class="a" style="right:{o+5}mm;top:{o+5.45}mm;font:600 6pt/1 M;color:{GREY};letter-spacing:.1em">AND MANY MORE</div>'''
+    def lrow(y, label, text, lw=15.5):
+        return (f'<div class="a" style="left:{o+5}mm;top:{y}mm;height:3mm;display:flex;align-items:center;{LB}">{label}</div>'
+                f'<div class="a" style="left:{o+5+lw}mm;top:{y}mm;height:3mm;display:flex;align-items:center;{TX}">{text}</div>')
+    if BACK == 'b':   # both lines in a taller Navy band; web/phone already on the front
+        by = o + 41.6
+        back = f'''<div class="pg">{head}
+{brand_tiles(o + 5, o + 10.4, 80, 30.2, 5, 4)}
+{bandsvg(by)}
+{lrow(by + 2.9, 'PRODUCTS', PRODUCTS)}
+{lrow(by + 7.6, 'INDUSTRIES', INDUSTRIES)}
+</div>'''
+    elif BACK == 'c':  # products as a light strip under the header, industries in the band
+        by = o + 47.2
+        back = f'''<div class="pg">{head}
+<div class="a" style="left:{o+5}mm;top:{o+10.2}mm;width:80mm;height:4.4mm;background:#EEF2F8;display:flex;align-items:center;justify-content:center;font:600 5.2pt/1 M;color:{NAVY};white-space:nowrap">{PRODUCTS}</div>
+{brand_tiles(o + 5, o + 15.4, 80, 30.6, 5, 4)}
+{bandsvg(by)}
+<div class="a" style="left:{o+5}mm;top:{by+.5}mm;height:{H+o-by-.5}mm;display:flex;align-items:center;white-space:nowrap"><span style="{LB};margin-right:2.4mm">INDUSTRIES WE SERVE</span><span style="{TX}">{INDUSTRIES}</span></div>
 </div>'''
     p = f'{TMP}/card.html'
     open(p, 'w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{front}{back}</body></html>')
