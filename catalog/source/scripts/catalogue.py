@@ -191,25 +191,30 @@ def brands_row(c, label=True):
             '<div style="display:flex;gap:2mm;flex-wrap:wrap">' + ''.join(brand_tile(b) for b in c['brands']) + '</div>')
 
 # ---------- covers ----------
+from icons48 import ICONS48
+def icon48(k, s, w='#fff', b=BLUE):
+    return (f'<svg viewBox="0 0 48 48" style="width:{s}mm;height:{s}mm;display:block" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+            f'<style>.b{{stroke:{b}}}.bf{{stroke:{b};fill:{b}}}</style><g stroke="{w}" stroke-width="1.8">{ICONS48[k]}</g></svg>')
 COVER_BRANDS = ['Mitutoyo','SKF','Janatics','Festo','Baumer','Unbrako','Champion','Racer','Kranti','L&T Valves',
                 'Fenner','Lovejoy','Stanley','Finolex','Norton','Parker','Diamond','Bosch','Karam','SMC']
 def logo_img(b, mh, mw):
     f = os.path.join(LOGO_DIR, b.lower().replace(' ','-').replace('&','and') + '.png')
     d = base64.b64encode(open(f,'rb').read()).decode()
     return f'<img alt="{b}" src="data:image/png;base64,{d}" style="max-height:{mh}mm;max-width:{mw}mm;display:block">'
-def logo_wall(top, cols, rows_h, mh, mw, brands=COVER_BRANDS, bg='#fff', border=G100):
-    cw = span(12) / cols; cells = ''
-    for k, b in enumerate(brands):
-        cells += (f'<div style="width:{cw}mm;height:{rows_h}mm;display:flex;align-items:center;justify-content:center;box-sizing:border-box;'
-                  f'border-top:.2mm solid {border}">{logo_img(b, mh, mw)}</div>')
-    return (f'<div class="abs" style="left:{M_IN}mm;top:{top}mm;width:{span(12)}mm;display:flex;flex-wrap:wrap;background:{bg}">{cells}</div>')
+def logo_wall(top, cols, rows_h, mh, mw, brands=COVER_BRANDS, bg='#fff', border=None, gap=3):
+    cw = (span(12) - gap*(cols-1)) / cols; cells = ''
+    bd = f'border:.25mm solid {border};' if border else ''
+    for b in brands:
+        cells += (f'<div style="width:{cw}mm;height:{rows_h}mm;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:{bg};{bd}">'
+                  f'{logo_img(b, mh, mw)}</div>')
+    return (f'<div class="abs" style="left:{M_IN}mm;top:{top}mm;width:{span(12)}mm;display:flex;flex-wrap:wrap;gap:{gap}mm">{cells}</div>')
 COVER_ICONS = [('i_hose','Hoses and pipes'),('i_valve','Valves'),('i_hyd','Hydraulics'),('i_pneu','Pneumatics'),('i_bear','Bearings'),
                ('i_fast','Fasteners'),('i_power','Power transmission'),('i_lift','Lifting'),('i_tool','Tools and welding'),('i_safe','Safety')]
 def cover():
     lg, lh = logo2('reversed-colour', M_IN, M_TOP, span(5))
     cw = span(12) / 5
     icons = ''.join(f'<div style="width:{cw}mm;height:23mm;display:flex;flex-direction:column;align-items:center;gap:2.2mm">'
-                    f'<div style="width:14mm;height:14mm;border:.3mm solid {BLUE};display:flex;align-items:center;justify-content:center">{ico(k, "#fff", 9)}</div>'
+                    f'<div style="width:17mm;height:17mm;border:.3mm solid {BLUE};background:{NAVY2};display:flex;align-items:center;justify-content:center">{icon48(k, 13.5)}</div>'
                     f'<div style="font:500 7pt/3.4mm Montserrat;color:{LSTEEL};text-align:center">{t}</div></div>' for k, t in COVER_ICONS)
     return page(f"""{mark(col_x(5), M_TOP+30*BASE, 150, NAVY2, NAVY2)}{lg}
 <div class="abs" style="left:{M_IN}mm;top:66mm;width:{span(11)}mm">
@@ -217,10 +222,8 @@ def cover():
  <div style="font:500 11pt/6mm Montserrat;color:{LSTEEL};margin-top:4mm">{CO['desc']}</div></div>
 <div class="abs" style="left:{M_IN}mm;top:121mm;width:{span(12)}mm"><div class="ov" style="color:{LSTEEL};margin-bottom:4mm">What we supply</div>
  <div style="display:flex;flex-wrap:wrap;row-gap:3mm">{icons}</div></div>
-<div class="abs" style="left:{M_IN}mm;top:187mm;width:{span(12)}mm;height:12mm;background:#fff"></div>
-<div class="abs ov" style="left:{M_IN+4}mm;top:189.6mm;color:{NAVY}">Brands we supply</div>
-{logo_wall(199, 5, 13, 7.5, 26)}
-<div class="abs" style="left:{M_IN}mm;top:251mm;width:{span(12)}mm;height:3mm;background:#fff"></div>
+<div class="abs ov" style="left:{M_IN}mm;top:188mm;color:{LSTEEL}">Brands we supply</div>
+{logo_wall(194, 5, 14, 7.5, 26, gap=3)}
 <div class="abs" style="left:{M_IN}mm;width:{span(12)}mm;top:{H-M_BOT-8}mm;display:flex;justify-content:space-between;font:500 8pt/4mm Montserrat;color:{LSTEEL}">
  <span>{tel()}</span><span>{mail()}</span><span>Ahmedabad, Gujarat</span></div>
 <div class="abs" style="left:{M_IN}mm;width:{span(12)}mm;top:{H-M_BOT}mm;border-top:.35mm solid {BLUE}"></div>""", dark_bg=NAVY)
@@ -321,7 +324,7 @@ def about_print(pagemap):
         f'<div class="abs ov" style="left:{M_IN}mm;top:{CONTENT_TOP+15.5*BASE}mm;color:{GREY}">Our range</div>' +
         range_grid(CONTENT_TOP+18*BASE-1, pagemap, 13) +
         f'<div class="abs ov" style="left:{M_IN}mm;top:{CONTENT_BOT-27}mm;color:{GREY}">Brands we supply</div>' +
-        logo_wall(CONTENT_BOT-23, 10, 9, 6, 15.5) + footer(2))
+        logo_wall(CONTENT_BOT-23, 10, 9, 6, 14.5, gap=1.6, bg='#fff', border=G100) + footer(2))
 
 # ---------- print product page ----------
 def cat_block(c, x, y):

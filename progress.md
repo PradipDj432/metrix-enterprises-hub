@@ -44,3 +44,4 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 - v3 update: 3-4 brand logos in every category (closest makers where no exact one; owner to confirm), website added, back-page QR now opens WhatsApp chat, photo/copyright line removed from last page.
 - Page 2 intro polished: lead sentence + short second paragraph, balanced lines, promises row and range grid re-spaced.
 - Cover now has 10 product icons and a 20-brand logo wall (same 20 as the visiting card); page 2 has a 20-logo strip instead of the industries line. Added Lovejoy and Diamond logos (taken from the visiting-card PDF).
+- Cover redone: redrawn two-tone product icons (catalog/source/scripts/icons48.py) and each of the 20 logos in its own separate tile; page 2 logo strip also in separate tiles.
