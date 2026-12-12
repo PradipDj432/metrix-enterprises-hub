@@ -11,8 +11,8 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 - **Decision:** Keep progress, decisions, business facts, backlog and the brand kit in `PradipDj432/metrix-enterprises-hub`, laid out like `aara-culture-hub`. It is storage only, not a site.
 
 ## D-002 — Work goes straight to `main`
-- **Date:** 2026-12-08 · **Status:** Proposed
-- **Decision:** Commit directly to `main` (no live site). Owner can switch to branches and pull requests any time.
+- **Date:** 2026-12-08 · **Status:** Accepted (owner confirmed 2026-12-12)
+- **Decision:** Commit and push directly to `main` only. No branches, pull requests or merges, because this repo is storage and not an app.
 
 ## D-003 — No secrets in the repo
 - **Date:** 2026-12-08 · **Status:** Accepted
