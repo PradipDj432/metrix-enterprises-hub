@@ -38,7 +38,17 @@ def logo2(kind, x, y, ink_w):
     iw = H2_VB[0]-2*H_PAD; ih = H2_VB[1]-2*H_PAD; k = ink_w/iw
     return (f'<img class="abs" alt="Metrix Enterprises" src="{B}/01-logos/horizontal-two-line/svg/metrix-horizontal-two-line-{kind}.svg" '
             f'style="left:{x-H_PAD*k}mm;top:{y-H_PAD*k}mm;width:{H2_VB[0]*k}mm">'), ih*k
-ICO = {'phone': '<path d="M7 2.5 H17 V21.5 H7 Z"/><path d="M11 18 H13"/>',
+ICO = {
+       'i_hose': '<path d="M2.5 6 V10 M2.5 8 H8 C12 8 12 16 16 16 H21.5 M21.5 13 V19"/>',
+       'i_valve': '<path d="M2.5 18 H8 M16 18 H21.5"/><path d="M8 13 L16 23 M8 23 L16 13"/><path d="M12 18 V6 M8 6 H16"/>',
+       'i_hyd': '<path d="M7 8 H19 V16 H7 Z"/><path d="M7 12 H2.5 M19 12 H21.5"/><path d="M12 8 V16"/>',
+       'i_pneu': '<path d="M6 5 H18 V19 H6 Z"/><path d="M2.5 12 H6 M18 12 H21.5"/><path d="M10 9 H14 M10 15 H14"/>',
+       'i_bear': '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4"/><path d="M12 2.5 V8 M12 16 V21.5"/>',
+       'i_fast': '<path d="M3 7.5 H9 V16.5 H3 Z"/><path d="M9 10 H21.5 V14 H9"/><path d="M13 10 V14 M16 10 V14 M19 10 V14"/>',
+       'i_power': '<circle cx="12" cy="12" r="5"/><path d="M12 2.5 V7 M12 17 V21.5 M2.5 12 H7 M17 12 H21.5 M5.3 5.3 L8.5 8.5 M15.5 15.5 L18.7 18.7 M18.7 5.3 L15.5 8.5 M8.5 15.5 L5.3 18.7"/>',
+       'i_lift': '<path d="M12 2.5 V9"/><path d="M12 9 C6 9 6 20 13 20 C17.5 20 18 15 14.5 14.5"/>',
+       'i_tool': '<path d="M4 21 L13 12"/><path d="M9.5 4 H19 V11 H13.5 Z"/>',
+       'i_safe': '<path d="M3 16 C3 8 7 5 12 5 C17 5 21 8 21 16 Z"/><path d="M2.5 16 H21.5 V19.5 H2.5 Z"/><path d="M12 5 V16"/>','phone': '<path d="M7 2.5 H17 V21.5 H7 Z"/><path d="M11 18 H13"/>',
        'contact': '<path d="M2.5 5 H21.5 V19 H2.5 Z"/><path d="M2.5 6 L12 13.5 L21.5 6"/>',
        'location': '<path d="M12 21.5 C12 21.5 5 15 5 9.5 A7 7 0 0 1 19 9.5 C19 15 12 21.5 12 21.5 Z"/><path d="M12 7 H14.5 V12 H9.5 V7 Z" />',
        'global': '<path d="M12 2.5 A9.5 9.5 0 1 0 12 21.5 A9.5 9.5 0 1 0 12 2.5 Z"/><path d="M2.5 12 H21.5"/><path d="M12 2.5 C8 7 8 17 12 21.5 C16 17 16 7 12 2.5"/>',
@@ -47,6 +57,7 @@ ICO = {'phone': '<path d="M7 2.5 H17 V21.5 H7 Z"/><path d="M11 18 H13"/>',
        'analytics': '<path d="M3 3 V21 H21"/><path d="M7 15 L11 11 L14 14 L20 7"/><path d="M17 7 H20 V10"/>',
        'precision': '<path d="M12 2.5 L21.5 12 L12 21.5 L2.5 12 Z"/><path d="M12 8 L16 12 L12 16 L8 12 Z"/><path d="M12 2.5 V6 M12 18 V21.5 M2.5 12 H6 M18 12 H21.5"/>'}
 def ico(n, c=BLUE, s=6):
+    ICO.setdefault('x','')
     return (f'<svg viewBox="0 0 24 24" style="width:{s}mm;height:{s}mm;display:block;flex:none" fill="none" stroke="{c}" stroke-width="2" '
             f'stroke-linecap="square" stroke-linejoin="miter">{ICO[n]}</svg>')
 def qr_svg(data, size, fg=NAVY):
@@ -180,12 +191,36 @@ def brands_row(c, label=True):
             '<div style="display:flex;gap:2mm;flex-wrap:wrap">' + ''.join(brand_tile(b) for b in c['brands']) + '</div>')
 
 # ---------- covers ----------
+COVER_BRANDS = ['Mitutoyo','SKF','Janatics','Festo','Baumer','Unbrako','Champion','Racer','Kranti','L&T Valves',
+                'Fenner','Lovejoy','Stanley','Finolex','Norton','Parker','Diamond','Bosch','Karam','SMC']
+def logo_img(b, mh, mw):
+    f = os.path.join(LOGO_DIR, b.lower().replace(' ','-').replace('&','and') + '.png')
+    d = base64.b64encode(open(f,'rb').read()).decode()
+    return f'<img alt="{b}" src="data:image/png;base64,{d}" style="max-height:{mh}mm;max-width:{mw}mm;display:block">'
+def logo_wall(top, cols, rows_h, mh, mw, brands=COVER_BRANDS, bg='#fff', border=G100):
+    cw = span(12) / cols; cells = ''
+    for k, b in enumerate(brands):
+        cells += (f'<div style="width:{cw}mm;height:{rows_h}mm;display:flex;align-items:center;justify-content:center;box-sizing:border-box;'
+                  f'border-top:.2mm solid {border}">{logo_img(b, mh, mw)}</div>')
+    return (f'<div class="abs" style="left:{M_IN}mm;top:{top}mm;width:{span(12)}mm;display:flex;flex-wrap:wrap;background:{bg}">{cells}</div>')
+COVER_ICONS = [('i_hose','Hoses and pipes'),('i_valve','Valves'),('i_hyd','Hydraulics'),('i_pneu','Pneumatics'),('i_bear','Bearings'),
+               ('i_fast','Fasteners'),('i_power','Power transmission'),('i_lift','Lifting'),('i_tool','Tools and welding'),('i_safe','Safety')]
 def cover():
     lg, lh = logo2('reversed-colour', M_IN, M_TOP, span(5))
-    return page(f"""{mark(col_x(3), M_TOP+14*BASE, 160, NAVY2, BLUE)}{lg}
-<div class="abs" style="left:{M_IN}mm;top:{M_TOP+52*BASE}mm;width:{span(11)}mm">
+    cw = span(12) / 5
+    icons = ''.join(f'<div style="width:{cw}mm;height:23mm;display:flex;flex-direction:column;align-items:center;gap:2.2mm">'
+                    f'<div style="width:14mm;height:14mm;border:.3mm solid {BLUE};display:flex;align-items:center;justify-content:center">{ico(k, "#fff", 9)}</div>'
+                    f'<div style="font:500 7pt/3.4mm Montserrat;color:{LSTEEL};text-align:center">{t}</div></div>' for k, t in COVER_ICONS)
+    return page(f"""{mark(col_x(5), M_TOP+30*BASE, 150, NAVY2, NAVY2)}{lg}
+<div class="abs" style="left:{M_IN}mm;top:66mm;width:{span(11)}mm">
  <div style="font:700 40pt/16mm Montserrat;color:#fff;letter-spacing:-.01em">Product<br>Catalogue</div>
  <div style="font:500 11pt/6mm Montserrat;color:{LSTEEL};margin-top:4mm">{CO['desc']}</div></div>
+<div class="abs" style="left:{M_IN}mm;top:121mm;width:{span(12)}mm"><div class="ov" style="color:{LSTEEL};margin-bottom:4mm">What we supply</div>
+ <div style="display:flex;flex-wrap:wrap;row-gap:3mm">{icons}</div></div>
+<div class="abs" style="left:{M_IN}mm;top:187mm;width:{span(12)}mm;height:12mm;background:#fff"></div>
+<div class="abs ov" style="left:{M_IN+4}mm;top:189.6mm;color:{NAVY}">Brands we supply</div>
+{logo_wall(199, 5, 13, 7.5, 26)}
+<div class="abs" style="left:{M_IN}mm;top:251mm;width:{span(12)}mm;height:3mm;background:#fff"></div>
 <div class="abs" style="left:{M_IN}mm;width:{span(12)}mm;top:{H-M_BOT-8}mm;display:flex;justify-content:space-between;font:500 8pt/4mm Montserrat;color:{LSTEEL}">
  <span>{tel()}</span><span>{mail()}</span><span>Ahmedabad, Gujarat</span></div>
 <div class="abs" style="left:{M_IN}mm;width:{span(12)}mm;top:{H-M_BOT}mm;border-top:.35mm solid {BLUE}"></div>""", dark_bg=NAVY)
@@ -284,8 +319,9 @@ def about_print(pagemap):
         about_text(CONTENT_TOP) +
         promises_row(CONTENT_TOP+9*BASE) +
         f'<div class="abs ov" style="left:{M_IN}mm;top:{CONTENT_TOP+15.5*BASE}mm;color:{GREY}">Our range</div>' +
-        range_grid(CONTENT_TOP+18*BASE-1, pagemap, 15) +
-        industries_line(CONTENT_BOT-14) + footer(2))
+        range_grid(CONTENT_TOP+18*BASE-1, pagemap, 13) +
+        f'<div class="abs ov" style="left:{M_IN}mm;top:{CONTENT_BOT-27}mm;color:{GREY}">Brands we supply</div>' +
+        logo_wall(CONTENT_BOT-23, 10, 9, 6, 15.5) + footer(2))
 
 # ---------- print product page ----------
 def cat_block(c, x, y):
