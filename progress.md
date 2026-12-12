@@ -41,3 +41,4 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 - Owner supplied DK Engineer's PPTX/DOCX as the photo source; saved in `references/dk-engineers/` (with all product pictures in `extracted-pictures/`).
 - 8-page print catalogue v3 built: 4 matching DK photos per category (2x2 labelled tile), v2 stock photos dropped. Files: `catalog/pdf/v3/` (CMYK print with 3 mm bleed, plus screen PDF). Mapping in `catalog/source/scripts/dk_photos.py`, cut-outs in `catalog/assets/dk-photos/`.
 - Detailed catalogue and website are on hold.
+- v3 update: 3-4 brand logos in every category (closest makers where no exact one; owner to confirm), website added, back-page QR now opens WhatsApp chat, photo/copyright line removed from last page.

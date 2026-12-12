@@ -20,7 +20,7 @@ G900, G700, G100, G50 = '#30333A', '#4B505A', '#E1E3E6', '#F3F4F5'
 CO = {'name': 'Metrix Enterprises', 'desc': 'Industrial Supplies and Engineering Solutions',
       'mob': '+91 63524 71043', 'mob_raw': '+916352471043', 'email': 'themetrixenterprises@gmail.com',
       'addr': ['201, 2nd Floor, G.R. Complex, Khatri Pole,', 'Gandhi Road, Ahmedabad – 380001,', 'Gujarat, India'],
-      'prop': 'Mahesh Jaliya', 'gstin': '24COGPJ9918E1ZU', 'web': None}
+      'prop': 'Mahesh Jaliya', 'gstin': '24COGPJ9918E1ZU', 'web': 'www.metrixenterprises.com'}
 CAT = {c['id']: c for c in CATS}
 for i, c in enumerate(CATS): c['no'] = f'{i+1:02d}'
 GNAME = dict(GROUPS)
@@ -55,6 +55,7 @@ def qr_svg(data, size, fg=NAVY):
     m = q.get_matrix(); n = len(m)
     d = ''.join(f'M{x} {y}h1v1h-1z' for y, r in enumerate(m) for x, v in enumerate(r) if v)
     return f'<svg viewBox="0 0 {n} {n}" style="width:{size}mm;height:{size}mm;display:block" shape-rendering="crispEdges"><path fill="{fg}" d="{d}"/></svg>'
+WA = 'https://wa.me/916352471043'
 VCARD = ("BEGIN:VCARD\nVERSION:3.0\nN:Jaliya;Mahesh;;;\nFN:Mahesh Jaliya\nORG:Metrix Enterprises\n"
          f"TEL;TYPE=CELL:{CO['mob_raw']}\nEMAIL:{CO['email']}\n"
          "ADR;TYPE=WORK:;;201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road;Ahmedabad;Gujarat;380001;India\nEND:VCARD")
@@ -226,7 +227,7 @@ def back(full_credits=False):
     st = ''.join(f"""<div style="width:{span(4)}mm"><div style="font:700 18pt/8mm Montserrat;color:{BLUE}">{n}</div>
       <div style="border-top:.35mm solid {NAVY};margin:2mm 0"></div>
       <div style="font:600 10pt/5mm Montserrat;color:{NAVY}">{t}</div><div style="font:400 8.5pt/4mm Montserrat;color:{G700};margin-top:1mm">{d}</div></div>""" for n, t, d in steps)
-    web = CO['web'] or ph('Website, coming soon')
+    web = f'<a href="https://{CO["web"]}">{CO["web"]}</a>'
     rows = [('phone', 'Mobile', tel()), ('contact', 'Email', mail()), ('location', 'Address', '<br>'.join(CO['addr'])), ('global', 'Web', web)]
     ct = ''.join(f"""<div style="display:flex;gap:4mm;margin-bottom:4mm">{ico(i)}<div><div class="ov" style="color:{GREY}">{l}</div>
       <div style="font:500 9.5pt/5mm Montserrat;color:{NAVY}">{v}</div></div></div>""" for i, l, v in rows)
@@ -239,9 +240,8 @@ def back(full_credits=False):
  <div class="ov" style="color:{GREY}">How to order</div><div style="display:flex;gap:{GUT}mm;margin-top:3mm">{st}</div></div>
 <div class="abs" style="left:{M_IN}mm;top:{M_TOP+24*BASE}mm;width:{span(8)}mm"><div class="ov" style="color:{GREY};margin-bottom:4mm">Contact</div>{ct}</div>
 <div class="abs" style="left:{col_x(9)}mm;top:{M_TOP+24*BASE}mm;width:{span(3)}mm">
- <div class="ov" style="color:{GREY};margin-bottom:4mm">Save our contact</div>{qr_svg(VCARD, span(3))}
- <div style="font:500 7pt/4mm Montserrat;color:{GREY};margin-top:2mm">Scan with your phone camera</div></div>
-<div class="abs" style="left:{M_IN}mm;top:{band-3}mm;transform:translateY(-100%);width:{span(12)}mm;font:400 5pt/2.4mm Montserrat;color:{GREY}">{credit}</div>
+ <div class="ov" style="color:{GREY};margin-bottom:4mm">Chat with us on WhatsApp</div>{qr_svg(WA, span(3))}
+ <div style="font:500 7pt/4mm Montserrat;color:{GREY};margin-top:2mm">Scan to open WhatsApp</div></div>
 <div class="abs dark" style="left:-6mm;top:{band}mm;width:{W+12}mm;height:{H-band+6}mm;background:{NAVY};overflow:hidden">{mark(col_x(7)+6, 3*BASE, 110, NAVY2, NAVY2)}</div>
 {lg}
 <div class="abs" style="left:{M_IN}mm;top:{band+3*BASE+lh+5}mm;font:500 10pt/5mm Montserrat;color:{LSTEEL}">{CO['desc']}</div>
