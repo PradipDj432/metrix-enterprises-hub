@@ -92,7 +92,7 @@ table.sp td:first-child{{font-weight:600;color:{NAVY}}}
 # ---------- shared page parts ----------
 def header(over, title, dark=False):
     c1 = LSTEEL if dark else BLUE; c2 = '#fff' if dark else NAVY
-    return (f'<div class="abs" style="left:{M_IN}mm;top:{M_TOP}mm;width:{span(10)}mm">'
+    return (f'<div class="abs" style="left:{M_IN}mm;top:{M_TOP}mm;width:{span(11)}mm">'
             f'<div class="ov" style="color:{c1}">{over}</div>'
             f'<div style="font:700 18pt/8mm Montserrat;color:{c2};margin-top:1mm;letter-spacing:-.005em">{title}</div></div>'
             + mark(W-M_OUT-10*MW/MH, M_TOP+1, 10, NAVY, BLUE)
@@ -183,7 +183,7 @@ def brands_row(c, label=True):
 def cover():
     lg, lh = logo2('reversed-colour', M_IN, M_TOP, span(5))
     return page(f"""{mark(col_x(3), M_TOP+14*BASE, 160, NAVY2, BLUE)}{lg}
-<div class="abs" style="left:{M_IN}mm;top:{M_TOP+52*BASE}mm;width:{span(10)}mm">
+<div class="abs" style="left:{M_IN}mm;top:{M_TOP+52*BASE}mm;width:{span(11)}mm">
  <div style="font:700 40pt/16mm Montserrat;color:#fff;letter-spacing:-.01em">Product<br>Catalogue</div>
  <div style="font:500 11pt/6mm Montserrat;color:{LSTEEL};margin-top:4mm">{CO['desc']}</div></div>
 <div class="abs" style="left:{M_IN}mm;width:{span(12)}mm;top:{H-M_BOT-8}mm;display:flex;justify-content:space-between;font:500 8pt/4mm Montserrat;color:{LSTEEL}">
@@ -255,9 +255,13 @@ def promises_row(top):
             ''.join(f'<div style="width:{span(3)}mm;border-top:.35mm solid {NAVY};padding-top:3mm">{ico(i, BLUE, 7)}'
                     f'<div style="font:600 9pt/4mm Montserrat;color:{NAVY};margin-top:2mm">{t}</div>'
                     f'<div style="font:400 7.5pt/4mm Montserrat;color:{G700}">{d}</div></div>' for i, t, d in PROMISES) + '</div>')
-ABOUT = ('Metrix Enterprises is an Ahmedabad-based supplier of industrial products, engineering components and maintenance supplies. '
-         'From a single hose fitting to a full project list, we source what plants, workshops and contractors need from established brands, '
-         'and supply it with clear quotes and quick replies.')
+ABOUT = ('Metrix Enterprises is an Ahmedabad-based supplier of industrial products, engineering components and maintenance supplies.')
+ABOUT2 = ('From a single hose fitting to a full project list, we source what plants, workshops and contractors need from established brands, '
+          'and supply it with clear quotes and quick replies.')
+def about_text(top):
+    return (f'<div class="abs" style="left:{M_IN}mm;top:{top}mm;width:{span(11)}mm">'
+            f'<div style="font:600 13pt/7mm Montserrat;color:{NAVY};text-wrap:balance">{ABOUT}</div>'
+            f'<div style="font:400 9pt/5mm Montserrat;color:{G700};margin-top:3mm;width:{span(10)}mm;text-wrap:pretty">{ABOUT2}</div></div>')
 def range_grid(top, pagemap, tile_h, cols=4, link=False):
     cw = span(12//cols); out = ''
     for i, c in enumerate(CATS):
@@ -277,10 +281,10 @@ def industries_line(top):
             ''.join(f'<span style="font:500 7pt/4mm Montserrat;color:{NAVY};background:{MIST};padding:1mm 2mm">{t}</span>' for t in INDUSTRIES) + '</div></div>')
 def about_print(pagemap):
     return page(header('About us', 'Your industrial supply partner') +
-        f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP}mm;width:{span(9)}mm;font:400 9pt/4mm Montserrat;color:{G900}">{ABOUT}</div>' +
-        promises_row(CONTENT_TOP+5*BASE) +
-        f'<div class="abs ov" style="left:{M_IN}mm;top:{CONTENT_TOP+13*BASE}mm;color:{GREY}">Our range</div>' +
-        range_grid(CONTENT_TOP+14*BASE+2, pagemap, 17) +
+        about_text(CONTENT_TOP) +
+        promises_row(CONTENT_TOP+9*BASE) +
+        f'<div class="abs ov" style="left:{M_IN}mm;top:{CONTENT_TOP+15.5*BASE}mm;color:{GREY}">Our range</div>' +
+        range_grid(CONTENT_TOP+18*BASE-1, pagemap, 15) +
         industries_line(CONTENT_BOT-14) + footer(2))
 
 # ---------- print product page ----------
@@ -315,7 +319,7 @@ def about_detail():
                      for i, (gid, g) in enumerate(GROUPS))
     return page(header('About us', 'Your industrial supply partner') +
         f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP}mm;width:{span(9)}mm;font:400 10pt/5mm Montserrat;color:{G900}">{ABOUT}</div>' +
-        promises_row(CONTENT_TOP+8*BASE) +
+        promises_row(CONTENT_TOP+9*BASE) +
         f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP+19*BASE}mm;width:{span(12)}mm"><div class="ov" style="color:{GREY};margin-bottom:2mm">What we supply</div>{groups}</div>' +
         industries_line(CONTENT_TOP+40*BASE) +
         f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP+48*BASE}mm;width:{span(12)}mm;background:{NAVY};padding:6mm;display:flex;justify-content:space-between;align-items:center">'

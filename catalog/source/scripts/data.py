@@ -246,4 +246,4 @@ INDUSTRIES = ['Chemical','Pharmaceutical','Food and dairy','Engineering','Manufa
 PROMISES = [('reliability','Genuine products','From established brands'),
             ('network','One supplier','A wide range from one source'),
             ('analytics','Quick quotes','Clear quotes, fast replies'),
-            ('precision','Right part, first time','Help choosing size and material')]
+            ('precision','Right part, first time','Help with size and material')]
