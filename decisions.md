@@ -72,3 +72,6 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 - **Date:** 2026-12-09 · **Status:** Accepted
 - **Context:** Owner reviewed v2 (real photos, logos, credits) and did not like the result.
 - **Decision:** Keep v2 files and sources in the hub for reference (`catalog/pdf/`, `catalog/assets/`). Do not build v3 until the owner says what to change.
+
+## D-016: Use the owner's DK Engineer's pictures in the 8-page catalogue (2026-12-12)
+Photos come from the PPTX/DOCX the owner supplied, closest picture per item, white background removed. v2 stock photos are kept in the repo for reference only. Pictures are low resolution (about 300 dpi at the sizes used); owner to send better originals if wanted.

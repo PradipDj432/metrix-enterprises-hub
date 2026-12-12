@@ -1,0 +1,23 @@
+"""Product photos taken from the owner's DK Engineer's PPTX (references/dk-engineers). Key = slide_index in assets/dk-photos/."""
+DK = {
+ 'hoses': [('Hydraulic hose assemblies','s03_02'),('SS braided hose','s03_06'),('PTFE hose','s03_05'),('Hose clamps','s03_07')],
+ 'pipes': [('SS 304 / 316 pipes','s03_11'),('Carbon steel pipes','s03_12'),('Elbow','s03_17'),('Flanges','s03_23')],
+ 'valves': [('Ball valve','s03_29'),('Gate valve','s03_31'),('Butterfly valve','s03_30'),('Check valve','s03_33')],
+ 'pneumatic': [('Air cylinder','s04_05'),('Push-in fittings','s04_02'),('FRL unit','s04_04'),('Solenoid valve','s04_06')],
+ 'hydraulic': [('Hose assemblies','s04_12'),('Quick couplings','s04_14'),('Gear pumps','s04_17'),('Hydraulic filters','s04_15')],
+ 'rubber': [('O-rings','s04_24'),('Oil seals','s04_25'),('Rubber sheets','s04_32'),('Nitrile rubber','s04_31')],
+ 'gaskets': [('Gasket sheets','s04_22'),('Rubber gaskets','s04_23'),('Gland packing','s04_34'),('Graphite sheet','s04_28')],
+ 'ptfe': [('PTFE sheet and rod','s04_27'),('PTFE tape','s04_35'),('PTFE hose','s03_05'),('Mechanical seals','s04_26')],
+ 'power': [('V-belts','s05_17'),('Industrial chains','s05_19'),('Pulleys','s05_21'),('Gear boxes','s05_25')],
+ 'bearings': [('Ball bearings','s05_27'),('Taper roller','s05_29'),('Pillow block','s05_32'),('Thrust bearings','s05_31')],
+ 'fasteners': [('Hex bolts','s05_02'),('Allen cap screws','s05_09'),('Threaded rods','s05_07'),('U-bolts','s05_10')],
+ 'lifting': [('Wire rope','s06_02'),('Shackles','s06_07'),('Chain block','s06_09'),('Turnbuckle','s06_17')],
+ 'castors': [('Castor, 2000 kg','s06_23'),('Castor, 1000 kg','s06_24'),('Castor, 800 kg','s06_25'),('Wheel, 800 kg','s06_27')],
+ 'handtools': [('Spanners','s07_02'),('Socket set','s07_06'),('Pliers','s07_07'),('Screwdrivers','s07_09')],
+ 'cutting': [('HSS drill bits','s07_51'),('Taps','s07_54'),('Dies','s07_55'),('End mills','s07_56')],
+ 'powertools': [('Angle grinder','s08_26'),('Electric drill','s08_27'),('Impact wrench','s08_28'),('Air impact wrench','s08_44')],
+ 'welding': [('Electrodes','s08_02'),('TIG torch','s08_10'),('Electrode holder','s08_05'),('Welding helmet','s08_25')],
+ 'safety': [('Safety helmet','s09_02'),('Safety shoes','s09_03'),('Gloves','s09_04'),('Safety goggles','s09_06')],
+ 'measuring': [('Vernier caliper','s09_61'),('Micrometer','s09_63'),('Pressure gauge','s09_69'),('Measuring tape','s09_65')],
+ 'lubricants': [('Lithium grease','s09_30'),('Lubricant oil','s09_31'),('Maintenance spray','s09_43'),('Grease gun','s09_53')],
+}

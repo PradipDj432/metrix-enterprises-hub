@@ -36,3 +36,8 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 - Built all variations, colour tokens, type scale, patterns, icons, illustrations, applications and 27-page guidelines. Zip in the claude.ai project; full kit copied into `brand/`.
 - Added the two-line horizontal logo (D-007).
 - Set up this hub repo in the `aara-culture-hub` layout.
+
+## 2026-12-12
+- Owner supplied DK Engineer's PPTX/DOCX as the photo source; saved in `references/dk-engineers/` (with all product pictures in `extracted-pictures/`).
+- 8-page print catalogue v3 built: 4 matching DK photos per category (2x2 labelled tile), v2 stock photos dropped. Files: `catalog/pdf/v3/` (CMYK print with 3 mm bleed, plus screen PDF). Mapping in `catalog/source/scripts/dk_photos.py`, cut-outs in `catalog/assets/dk-photos/`.
+- Detailed catalogue and website are on hold.

@@ -8,6 +8,9 @@ from grid import *
 from data import CATS, GROUPS, PRINT_PAGES, INDUSTRIES, PROMISES
 from illus import svg as illus
 from photos import PHOTOS
+from dk_photos import DK
+USE_DK = [False]
+DK_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'dk-photos')
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 B = '../../../brand'
@@ -138,7 +141,25 @@ def img_data(path, w_mm, h_mm, dpi=None):
     _IMG_CACHE[key] = uri
     return uri
 
+def dk_img(key, w, h, pad=2):
+    """DK photo (transparent PNG) contained and centred in a w x h mm box (relative to its parent)."""
+    p = os.path.join(DK_DIR, key + '.png'); im = _Image.open(p)
+    bw, bh = w - 2*pad, h - 2*pad
+    sc = min(bw / im.size[0], bh / im.size[1]); iw, ih = im.size[0]*sc, im.size[1]*sc
+    return (f'<img alt="" class="abs" style="left:{(w-iw)/2:.2f}mm;top:{(h-ih)/2:.2f}mm;width:{iw:.2f}mm;height:{ih:.2f}mm" '
+            f'src="{img_data(p, iw, ih)}">')
+
+def dk_grid(cat, w, h):
+    """2 x 2 labelled product photos inside a w x h mm tile."""
+    cw, chh = w / 2, h / 2; out = ''
+    for i, (lab, k) in enumerate(DK[cat]):
+        x, y = (i % 2) * cw, (i // 2) * chh
+        out += (f'<div class="abs" style="left:{x}mm;top:{y}mm;width:{cw}mm;height:{chh}mm">{dk_img(k, cw, chh-4.2, pad=2.2)}'
+                f'<div class="abs" style="left:0;top:{chh-4.4}mm;width:{cw}mm;text-align:center;font:500 5.5pt/3mm Montserrat;color:{G700}">{lab}</div></div>')
+    return out
+
 def photo(cat, w, h, pad=4):
+    if USE_DK[0] and cat in DK: return dk_img(DK[cat][0][1], w, h, pad)
     """Product cut-out inside a w x h mm tile: contained, centred, anchored to any edge the object touches."""
     if cat in PHOTOS and PHOTOS[cat] and PHOTOS[cat][0][1] in PHOTO_META: cat = PHOTOS[cat][0][1]
     m = PHOTO_META.get(cat)
@@ -197,8 +218,7 @@ def back(full_credits=False):
                   'Brand names and logos belong to their owners; we are a supplier, not the maker.')
     else:
         heroes = [PHOTOS[c['id']][0][1] for c in CATS if c['id'] in PHOTOS]
-        credit = ('Photos: ' + '; '.join(credit_txt(k, short=True) for k in heroes) +
-                  '. Product images are for illustration only. Brand names and logos belong to their owners; we are a supplier, not the maker.')
+        credit = ('Product images are for illustration only. Brand names and logos belong to their owners; we are a supplier, not the maker.')
     lg, lh = logo2('reversed-colour', M_IN, band+3*BASE, span(4))
     steps = [('01', 'Send your requirement', 'Item, size, material and quantity, by phone or email.'),
              ('02', 'Get a quote', 'We check availability and send you a clear quote.'),
@@ -265,14 +285,14 @@ def about_print(pagemap):
 
 # ---------- print product page ----------
 def cat_block(c, x, y):
-    tile_h = 40
+    tile_h = 46
     items = ''.join(f'<div class="li">{t}</div>' for t in c['items'])
     moc = '' if c['moc'] == '-' else (f'<div class="ov" style="color:{GREY};margin-top:3mm">Material</div>'
                                       f'<div style="font:500 7.5pt/4mm Montserrat;color:{G900}">{c["moc"]}</div>')
     br = f'<div style="margin-top:3mm">{brands_row(c)}</div>' if c['brands'] else ''
     return (f'<div class="abs" id="cat-{c["id"]}" style="left:{x}mm;top:{y}mm;width:{span(6)}mm">'
             f'<div style="background:{MIST};height:{tile_h}mm;position:relative;overflow:hidden">'
-            f'{photo(c["id"], span(6), tile_h)}<span class="ov abs" style="left:3mm;top:2.5mm;color:{BLUE}">{c["no"]}</span></div>'
+            f'{dk_grid(c["id"], span(6), tile_h)}<span class="ov abs" style="left:3mm;top:2.5mm;color:{BLUE}">{c["no"]}</span></div>'
             f'<div style="font:600 12pt/6mm Montserrat;color:{NAVY};margin-top:3mm">{c["name"]}</div>'
             f'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:{GUT}mm;margin-top:2mm">{items}</div>{moc}{br}</div>')
 def product_page(n, title, ids):
@@ -337,8 +357,10 @@ def doc(pages, bleed, title):
 
 def build():
     os.makedirs(HERE + '/../html', exist_ok=True)
+    USE_DK[0] = True
     pm_print = {i: 3+k for k, (_, ids) in enumerate(PRINT_PAGES) for i in ids}
     p8 = [cover(), about_print(pm_print)] + [product_page(3+k, t, ids) for k, (t, ids) in enumerate(PRINT_PAGES)] + [back()]
+    USE_DK[0] = False
     pm_det = {c['id']: 4+k for k, c in enumerate(CATS)}
     PHOTO_DPI[0] = 200  # detailed catalogue is screen only
     d = [cover(), contents_page(pm_det), about_detail()] + [detail_page(c, 4+k) for k, c in enumerate(CATS)] + [credits_page(4+len(CATS)), back(full_credits=True)]

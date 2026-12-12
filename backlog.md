@@ -32,3 +32,6 @@ Everything still to do. When work starts, note it in `progress.md`. When done, t
 - [x] Hub repo set up like `aara-culture-hub` (2026-12-08).
 
 - [ ] **Owner** Say what you did not like in catalogue v2 (photos, layout, colours, content?) and share 1-2 catalogues you like as examples.
+
+- [ ] Owner review of 8-page v3 (`catalog/pdf/v3/`); fix wrong or weak pictures (e.g. V-belts, hex bolts images are loose matches).
+- [ ] Better source photos from owner, if available.
