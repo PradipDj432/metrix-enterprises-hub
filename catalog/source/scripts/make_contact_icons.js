@@ -9,7 +9,7 @@ const P = {
 (async () => {
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 300, height: 300 }, deviceScaleFactor: 2 });
   for (const [col, hex] of [['blue', '#007BFF'], ['white', '#FFFFFF']]) for (const [n, d] of Object.entries(P)) {
-    await pg.setContent(`<body style="margin:0;background:transparent"><svg id=s viewBox="0 0 24 24" width=256 height=256 fill=none stroke="${hex}" stroke-width=1.9 stroke-linecap=round stroke-linejoin=round>${d}</svg>`);
+    await pg.setContent(`<body style="margin:0;background:transparent"><svg id=s viewBox="0 0 24 24" width=256 height=256 fill=none stroke="${hex}" stroke-width=1.9 stroke-linecap=square stroke-linejoin=miter>${d}</svg>`);
     await (await pg.$('#s')).screenshot({ path: `${n}-${col}.png`, omitBackground: true });
   }
   await b.close();

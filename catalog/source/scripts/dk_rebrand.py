@@ -180,11 +180,73 @@ def make_strip_png():
         if i: d.line([(i * cw - 6, cy - 55), (i * cw - 6, cy + 55)], fill=(201, 211, 230, 255), width=3)
     im.save(f'{TMP}/strip.png'); return f'{TMP}/strip.png'
 
+def tint_navy(im):
+    """shift DK's dark navy towards the Metrix Navy #0A2D6B (other colours untouched)."""
+    a = np.array(im.convert('RGBA')).astype(np.float32); r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    w = np.clip((b - r - 35) / 30, 0, 1) * (r < 90) * (b < 170)
+    for ch, d in ((0, 6), (1, 10), (2, 22)): a[..., ch] = np.clip(a[..., ch] + w * d, 0, 255)
+    out = Image.fromarray(a.astype(np.uint8), 'RGBA')
+    return out if im.mode == 'RGBA' else out.convert('RGB')
+
+INDUSTRY = ('Chemical', 'Pharmaceutical', 'Food & Dairy', 'Engineering', 'Manufacturing', 'Fabrication', 'Construction', 'Maintenance')
+def brand_pass(prs):
+    G900, G700 = RGBColor(0x30, 0x33, 0x3A), RGBColor(0x4B, 0x50, 0x5A)
+    def fmt(shape, size=None, bold=None, color=None, spc=None, keep_caps_bold=False):
+        frames = []
+        if shape.has_text_frame: frames.append(shape.text_frame)
+        for tf in frames:
+            for p in tf.paragraphs:
+                for r in p.runs:
+                    was = r.font.bold
+                    if size: r.font.size = Pt(size)
+                    if bold is not None: r.font.bold = True if (keep_caps_bold and r.text.strip().isupper() and was) else bold
+                    if color is not None: r.font.color.rgb = color
+                    if spc is not None: r._r.get_or_add_rPr().set('spc', str(spc))
+    for sl in prs.slides:
+        for el in sl._element.iter(qn('a:effectRef')): el.set('idx', '0')
+        for el in sl._element.iter(qn('a:buChar')): el.set('char', '\u25a0')
+        for el in sl._element.iter(qn('a:buClr')):
+            for c_ in list(el): el.remove(c_)
+            el.append(el.makeelement(qn('a:srgbClr'), {'val': '007BFF'}))
+        for el in list(sl._element.iter(qn('a:pPr'))):
+            bc = el.find(qn('a:buChar'))
+            if bc is not None and el.find(qn('a:buSzPct')) is None: bc.addprevious(el.makeelement(qn('a:buSzPct'), {'val': '70000'}))
+        for sh in sl.shapes:
+            n = sh.name
+            if n == 'Section title': fmt(sh, 12.5, True, spc=60)
+            elif n.startswith('Caption '): fmt(sh, 6.5, False, NAVY)
+            elif n in ('Bullets 1', 'Bullets 2'): fmt(sh, 8, False, G900, keep_caps_bold=True)
+            elif n.startswith('TextBox') or n == 'Info head text': fmt(sh, 7, True, spc=90)
+            elif n == 'Card title': fmt(sh, 7, True, spc=60)
+            elif n == 'Card text': fmt(sh, 7.5, False, G700)
+            elif n in ('About text', 'Intro'): fmt(sh, 9, False, G900)
+            elif n == 'Heading': fmt(sh, 16, True, NAVY)
+            elif n == 'Banner title': fmt(sh, 13, True)
+            elif n == 'Banner text': fmt(sh, 7.5, False)
+            elif n == 'Page number': fmt(sh, 14, True)
+            elif n.startswith('Label '): fmt(sh, 7, False, NAVY)
+            elif n == 'Chip text': fmt(sh, 7.5, True)
+            elif n == 'Note text': fmt(sh, 7, False, NAVY)
+            elif n == 'Material': fmt(sh, 8, False, NAVY)
+            elif sh.shape_type == 19:
+                for ri, row in enumerate(sh.table.rows):
+                    for c in row.cells:
+                        c.margin_left = c.margin_right = int(0.08 * CM)
+                        for p in c.text_frame.paragraphs:
+                            for r in p.runs:
+                                r.font.size = Pt(5.8); r.font.bold = (ri == 0)
+                                if ri: r.font.color.rgb = G900
+            elif sh.shape_type == 13 and n.startswith('Icon ') and n[5:] in INDUSTRY:
+                set_pic(sl, sh, tint_navy(Image.open(io.BytesIO(sh.image.blob))), (sh.left, sh.top, sh.width, sh.height), fit=False)
+    s0 = prs.slides[0]
+    for nm in ('Corner', 'Cover photo'):
+        sh = shape_by(s0, nm); set_pic(s0, sh, tint_navy(Image.open(io.BytesIO(sh.image.blob))), (sh.left, sh.top, sh.width, sh.height), fit=False)
+
 def build():
     prs = Presentation(SRC); S = prs.slides
     qr = make_qr_png(); strip = make_strip_png()
     # ---- colours: swap DK blues for brand colours across the XML tree
-    cmap = {'08295A': '0A2D6B', '1B2F5E': '0A2D6B', '2A4A9A': '007BFF', 'C9D2E3': 'C9D3E6', 'F2F6FC': 'EAF2FF', 'E3ECFA': 'EAF2FF', 'F6F9FE': 'F4F8FF'}
+    cmap = {'666677': '6B7280', '4A5B7D': '4B505A', '25804A': '007BFF', '08295A': '0A2D6B', '1B2F5E': '0A2D6B', '2A4A9A': '007BFF', 'C9D2E3': 'C9D3E6', 'F2F6FC': 'EAF2FF', 'E3ECFA': 'EAF2FF', 'F6F9FE': 'F4F8FF'}
     for s in S:
         for el in s._element.iter(qn('a:srgbClr')):
             v = el.get('val').upper()
@@ -348,6 +410,7 @@ def build():
                     if sh.auto_shape_type == 5:
                         m_ = min(sh.width, sh.height); sh.adjustments[0] = min(sh.adjustments[0], 0.14 * CM / m_)
                 except Exception: pass
+    brand_pass(prs)
     prs.save(OUT); print('saved', OUT)
 if __name__ == '__main__':
     build()

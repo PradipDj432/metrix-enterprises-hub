@@ -55,3 +55,4 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 - DK's filler spec tables ("Various") replaced with a Material line from our data. The v3 from-scratch files stay in `catalog/pdf/` for reference.
 - v4 round 2 (owner review): contact details with icons on cover and header, tagline removed from header, strip of 4 promises removed, contact page redesigned (no Proprietor, icons, smaller corner radius), more space under ENTERPRISES on cover. Footer replacement waiting on owner's choice.
 - Footer decided by owner: website left, page number centre, GSTIN right.
+- v4 brand pass: all colours mapped to brand tokens (Navy, Bright Blue, Steel Grey, Light Steel, Mist; DK navy in cover/corner/industry images tinted to brand Navy), flat style (no shadows), square blue bullets, Montserrat Regular body / Bold headings with brand-style tracking, brand-style square-cap icons.
