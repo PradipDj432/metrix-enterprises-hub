@@ -207,8 +207,15 @@ def build():
         lg = shape_by(s, 'Logo') if si != 10 else shape_by(s, 'Logo', 0)
         set_pic(s, lg, f'{TMP}/hlogo.png', (int(0.9 * CM), int(0.45 * CM), int(4.4 * CM), int(1.75 * CM)))
         rm(shape_by(s, 'Tagline')); header_contact(s)
-        set_text(shape_by(s, 'Footer address'), CO['addr'])
-        set_text(shape_by(s, 'Footer contact'), f"{CO['phone']}   |   {CO['email']}   |   {CO['web']}")
+        # footer: website left, page number centre, GSTIN right
+        fa, fc, pn = shape_by(s, 'Footer address'), shape_by(s, 'Footer contact'), shape_by(s, 'Page number')
+        rm(fa); rm(fc)
+        icon_pic(s, 'web', 'white', 1.0 * CM, 28.7 * CM, 0.5 * CM)
+        add_text(s, 1.7 * CM, 28.2 * CM, 8 * CM, 1.5 * CM, [(CO['web'], {'size': 9.5, 'color': RGBColor(255, 255, 255), 'bold': True})], anchor=MSO_ANCHOR.MIDDLE, name='Footer web')
+        add_text(s, 11.2 * CM, 28.2 * CM, 8.8 * CM, 1.5 * CM, [('GSTIN  ' + CO['gstin'], {'size': 9.5, 'color': RGBColor(255, 255, 255), 'bold': True})], align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE, name='Footer GSTIN')
+        pn.left, pn.width = int(8.5 * CM), int(4.0 * CM)
+        for p_ in pn.text_frame.paragraphs: p_.alignment = PP_ALIGN.CENTER
+        pn.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
         rm(shape_by(s, 'Value strip'))
         hr2 = shape_by(s, 'Header rule 2'); 
         for hr in (shape_by(s, 'Header rule 2'), shape_by(s, 'Top bar')):

@@ -54,3 +54,4 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 - Built `catalog/dk-based/` (v4 for review): same 10-page DK layout with Metrix logo, header, footer, contact, WhatsApp QR, brand logos in every section bar, 20-brand wall on page 2, cleaned and re-aligned product photos, Montserrat font, brand colours. Builder: `catalog/source/scripts/dk_rebrand.py`. Editable PPTX plus PDF.
 - DK's filler spec tables ("Various") replaced with a Material line from our data. The v3 from-scratch files stay in `catalog/pdf/` for reference.
 - v4 round 2 (owner review): contact details with icons on cover and header, tagline removed from header, strip of 4 promises removed, contact page redesigned (no Proprietor, icons, smaller corner radius), more space under ENTERPRISES on cover. Footer replacement waiting on owner's choice.
+- Footer decided by owner: website left, page number centre, GSTIN right.
