@@ -45,3 +45,6 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 - Page 2 intro polished: lead sentence + short second paragraph, balanced lines, promises row and range grid re-spaced.
 - Cover now has 10 product icons and a 20-brand logo wall (same 20 as the visiting card); page 2 has a 20-logo strip instead of the industries line. Added Lovejoy and Diamond logos (taken from the visiting-card PDF).
 - Cover redone: redrawn two-tone product icons (catalog/source/scripts/icons48.py) and each of the 20 logos in its own separate tile; page 2 logo strip also in separate tiles.
+
+## 2026-12-14
+- Owner approved the 8-page catalogue (v3 with icons, logo tiles, website, WhatsApp QR). Saved as the current approved copy in `catalog/pdf/final/` (print CMYK with bleed, and screen PDF).

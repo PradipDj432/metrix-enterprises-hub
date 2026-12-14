@@ -75,3 +75,6 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 
 ## D-016: Use the owner's DK Engineer's pictures in the 8-page catalogue (2026-12-12)
 Photos come from the PPTX/DOCX the owner supplied, closest picture per item, white background removed. v2 stock photos are kept in the repo for reference only. Pictures are low resolution (about 300 dpi at the sizes used); owner to send better originals if wanted.
+
+## D-017: 8-page catalogue v3 approved (2026-12-14)
+Owner said it "looks good". Approved files live in `catalog/pdf/final/`. Detailed catalogue and the website link stay on hold.
