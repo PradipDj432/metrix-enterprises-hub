@@ -128,6 +128,25 @@ def set_text(shape, text):
 def shape_by(slide, name, nth=0):
     m = [s for s in slide.shapes if s.name == name]; return m[nth] if m else None
 
+# ---------- contact lines with icons ----------
+from PIL import ImageFont
+ICON_DIR = ROOT + '/catalog/assets/icons/'
+_FM = ImageFont.truetype(os.path.expanduser('~/.fonts/Montserrat-Medium.ttf'), 100)
+_FB = ImageFont.truetype(os.path.expanduser('~/.fonts/Montserrat-Bold.ttf'), 100)
+def text_w(t, pt, bold=False):   # EMU
+    return int((_FB if bold else _FM).getlength(t) * pt / 100 * 12700 * 1.04)
+def icon_pic(slide, name, col, x, y, size):
+    p = slide.shapes.add_picture(ICON_DIR + f'{name}-{col}.png', int(x), int(y), int(size), int(size)); p.name = f'Icon {name}'; return p
+def contact_items():
+    return [('user', CO['owner'], True), ('phone', CO['phone'], False), ('mail', CO['email'], False), ('web', CO['web'], False)]
+def header_contact(slide):
+    items = [('phone', CO['phone']), ('mail', CO['email']), ('web', CO['web'])]
+    xr, y0, rh, pt = int(20.2 * CM), int(0.55 * CM), int(0.55 * CM), 8.5
+    for k, (ic, t) in enumerate(items):
+        y = y0 + k * rh; w = text_w(t, pt)
+        add_text(slide, xr - w - int(0.1 * CM), y, w + int(0.2 * CM), int(0.5 * CM), [(t, {'size': pt, 'color': NAVY, 'bold': True})], align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE, name='Header contact')
+        icon_pic(slide, ic, 'blue', xr - w - int(0.75 * CM), y + int(0.06 * CM), int(0.38 * CM))
+
 # ---------- assets ----------
 def trim_png(path):
     im = Image.open(path).convert('RGBA'); return im.crop(im.getbbox())
@@ -187,12 +206,10 @@ def build():
         # ---- header / footer
         lg = shape_by(s, 'Logo') if si != 10 else shape_by(s, 'Logo', 0)
         set_pic(s, lg, f'{TMP}/hlogo.png', (int(0.9 * CM), int(0.45 * CM), int(4.4 * CM), int(1.75 * CM)))
-        set_text(shape_by(s, 'Tagline'), CO['desc'])
-        tg = shape_by(s, 'Tagline'); tg.left, tg.width = int(9.2 * CM), int(11 * CM)
-        for p in tg.text_frame.paragraphs: p.alignment = PP_ALIGN.RIGHT
+        rm(shape_by(s, 'Tagline')); header_contact(s)
         set_text(shape_by(s, 'Footer address'), CO['addr'])
         set_text(shape_by(s, 'Footer contact'), f"{CO['phone']}   |   {CO['email']}   |   {CO['web']}")
-        vs = shape_by(s, 'Value strip'); set_pic(s, vs, strip, (vs.left, vs.top, vs.width, vs.height), fit=False)
+        rm(shape_by(s, 'Value strip'))
         hr2 = shape_by(s, 'Header rule 2'); 
         for hr in (shape_by(s, 'Header rule 2'), shape_by(s, 'Top bar')):
             hr.fill.solid(); hr.fill.fore_color.rgb = BLUE
@@ -269,10 +286,22 @@ def build():
     s = S[9]
     cl = [sh for sh in s.shapes if sh.name == 'Logo'][1]
     set_pic(s, cl, f'{TMP}/hlogo.png', (int(1.4 * CM), int(21.8 * CM), int(5.0 * CM), int(2.8 * CM)))
-    set_text(shape_by(s, 'Name'), CO['owner'])
-    set_text(shape_by(s, 'Phone'), 'Phone:  ' + CO['phone']); set_text(shape_by(s, 'Email'), 'Email:  ' + CO['email'])
-    set_text(shape_by(s, 'Web'), 'Web:  ' + CO['web']); set_text(shape_by(s, 'Address'), 'Address:  ' + CO['addr'])
-    q = shape_by(s, 'WhatsApp QR'); set_pic(s, q, qr, (q.left, q.top, q.width, q.height), fit=False)
+    box = shape_by(s, 'Contact box'); box.top, box.height = int(20.9 * CM), int(6.2 * CM)
+    for nm in ('Contact tab', 'Contact heading'): shape_by(s, nm).top = int(20.5 * CM)
+    rm(shape_by(s, 'Role'))
+    cl.left, cl.top = int(1.3 * CM), int(22.4 * CM); set_pic(s, cl, f'{TMP}/hlogo.png', (int(1.3 * CM), int(22.3 * CM), int(5.0 * CM), int(3.4 * CM)))
+    rows = [('Name', 'user', CO['owner'], 22.2, 0.7, 13), ('Phone', 'phone', CO['phone'], 23.35, 0.6, 10.5), ('Email', 'mail', CO['email'], 24.15, 0.6, 10.5),
+            ('Web', 'web', CO['web'], 24.95, 0.6, 10.5), ('Address', 'pin', CO['addr'], 25.75, 1.2, 8.5)]
+    for nm, ic, val, y, h, pt in rows:
+        sh = shape_by(s, nm); set_text(sh, val)
+        sh.left, sh.top, sh.width, sh.height = int(8.3 * CM), int(y * CM), int(7.0 * CM), int(h * CM)
+        for p_ in sh.text_frame.paragraphs:
+            for r_ in p_.runs: r_.font.size = Pt(pt); r_.font.bold = (nm == 'Name'); r_.font.color.rgb = NAVY
+        icon_pic(s, ic, 'blue', 7.35 * CM, (y + (0.05 if nm != 'Address' else 0.02)) * CM, 0.6 * CM if nm == 'Name' else 0.5 * CM)
+    for xdiv in (6.75, 15.45): add_tile(s, int(xdiv * CM), int(22.1 * CM), int(0.03 * CM), int(4.5 * CM), fill=RGBColor(0xC9, 0xD3, 0xE6))
+    q = shape_by(s, 'WhatsApp QR'); set_pic(s, q, qr, (int(16.4 * CM), int(22.9 * CM), int(3.1 * CM), int(3.1 * CM)), fit=False)
+    qh = shape_by(s, 'QR heading'); qh.top = int(22.2 * CM); qh.left, qh.width = int(15.7 * CM), int(4.5 * CM)
+    qc = shape_by(s, 'QR caption'); qc.top = int(26.1 * CM); qc.left, qc.width = int(15.7 * CM), int(4.5 * CM)
     # ---- cover
     s = S[0]
     cov = shape_by(s, 'Cover photo'); im = Image.open(io.BytesIO(cov.image.blob)).convert('RGB'); w, h = im.size
@@ -283,16 +312,35 @@ def build():
     mk = cv2.dilate(((med - reg) > 28).astype(np.uint8) * 255, np.ones((5, 5), np.uint8)); full = np.zeros(g.shape, np.uint8); full[y0_:y1_, x0_:x1_] = mk
     im = Image.fromarray(cv2.cvtColor(cv2.inpaint(bgr, full, 5, cv2.INPAINT_TELEA), cv2.COLOR_BGR2RGB))
     ImageDraw = __import__('PIL.ImageDraw', fromlist=['x']); d = ImageDraw.Draw(im)
-    y0 = int(h * 0.72 + 0.28 * h * 200 / 270); d.rectangle([int(w * .27), y0, int(w * .75), int(h * .985)], fill=(1, 33, 82))
+    d.rectangle([int(w * .03), int(h * .905), int(w * .97), int(h * .995)], fill=(1, 33, 82))
     set_pic(s, cov, im, (cov.left, cov.top, cov.width, cov.height), fit=False)
     lg = shape_by(s, 'Logo')
-    set_pic(s, lg, f'{TMP}/slogo.png', (int(4.6 * CM), int(0.9 * CM), int(11.8 * CM), int(6.6 * CM)))
-    pill = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, int(4.0 * CM), int(7.6 * CM), int(13.0 * CM), int(0.85 * CM)); pill.adjustments[0] = 0.5
+    set_pic(s, lg, f'{TMP}/slogo.png', (int(4.6 * CM), int(0.6 * CM), int(11.8 * CM), int(6.6 * CM)))
+    pill = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, int(4.0 * CM), int(8.2 * CM), int(13.0 * CM), int(0.85 * CM)); pill.adjustments[0] = 0.5
     pill.fill.solid(); pill.fill.fore_color.rgb = NAVY; pill.line.fill.background(); pill.shadow.inherit = False
     tf = pill.text_frame; tf.margin_top = tf.margin_bottom = 0; p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
     r = p.add_run(); r.text = CO['desc']; r.font.name = FONT; r.font.size = Pt(12); r.font.bold = True; r.font.color.rgb = RGBColor(255, 255, 255)
-    add_text(s, 3.0 * CM, 28.35 * CM, 15.0 * CM, 1.0 * CM, [('Ahmedabad, Gujarat, India', {'size': 15, 'bold': True, 'color': RGBColor(255, 255, 255)})],
-             align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, name='City')
+    def cover_row(items, y, pt):
+        gap, ic = int(0.9 * CM), int(0.5 * CM)
+        while True:
+            ws = [text_w(t, pt, b_) for _, t, b_ in items]; tot = sum(ws) + len(items) * (ic + int(0.2 * CM)) + (len(items) - 1) * gap
+            if tot < 19.2 * CM or pt < 7: break
+            pt -= 0.25
+        x = (prs.slide_width - tot) // 2
+        for (icn, t, b_), w_ in zip(items, ws):
+            icon_pic(s, icn, 'white', x, y + int(0.04 * CM), ic)
+            add_text(s, x + ic + int(0.2 * CM), y, w_ + int(0.1 * CM), int(0.6 * CM), [(t, {'size': pt, 'color': RGBColor(255, 255, 255), 'bold': b_})], anchor=MSO_ANCHOR.MIDDLE, name='Cover contact')
+            x += ic + int(0.2 * CM) + w_ + gap
+    cover_row([('user', CO['owner'], True), ('phone', CO['phone'], False), ('mail', CO['email'], False)], int(27.95 * CM), 10)
+    cover_row([('web', CO['web'], False), ('pin', CO['addr'], False)], int(28.8 * CM), 9)
+    # same small corner radius everywhere
+    for sl in S:
+        for sh in sl.shapes:
+            if sh.shape_type == 1:
+                try:
+                    if sh.auto_shape_type == 5:
+                        m_ = min(sh.width, sh.height); sh.adjustments[0] = min(sh.adjustments[0], 0.14 * CM / m_)
+                except Exception: pass
     prs.save(OUT); print('saved', OUT)
 if __name__ == '__main__':
     build()
