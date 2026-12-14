@@ -78,3 +78,6 @@ Photos come from the PPTX/DOCX the owner supplied, closest picture per item, whi
 
 ## D-017: 8-page catalogue v3 approved (2026-12-14)
 Owner said it "looks good". Approved files live in `catalog/pdf/final/`. Detailed catalogue and the website link stay on hold.
+
+## D-018: Base the catalogue on DK's own layout (2026-12-14)
+Owner (Mahesh) rejected the from-scratch v3. We now rebrand DK Engineer's editable PPTX (10 pages: cover, 8 content pages, contact page) with Metrix branding and details. Supersedes the 8-page from-scratch build for review purposes; v3 files are kept.

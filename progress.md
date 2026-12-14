@@ -48,3 +48,8 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 
 ## 2026-12-14
 - Owner approved the 8-page catalogue (v3 with icons, logo tiles, website, WhatsApp QR). Saved as the current approved copy in `catalog/pdf/final/` (print CMYK with bleed, and screen PDF).
+
+## 2026-12-14 (later)
+- Owner Mahesh did not like the from-scratch catalogue (v3). New direction: rebrand DK Engineer's own PPTX layout instead.
+- Built `catalog/dk-based/` (v4 for review): same 10-page DK layout with Metrix logo, header, footer, contact, WhatsApp QR, brand logos in every section bar, 20-brand wall on page 2, cleaned and re-aligned product photos, Montserrat font, brand colours. Builder: `catalog/source/scripts/dk_rebrand.py`. Editable PPTX plus PDF.
+- DK's filler spec tables ("Various") replaced with a Material line from our data. The v3 from-scratch files stay in `catalog/pdf/` for reference.
