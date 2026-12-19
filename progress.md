@@ -66,3 +66,4 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 - v5.3 revision: About page chips replaced by 3 icon cards (Established brands / Complete range / Reliable supply), plain intro paragraph again, product names bold in the old grey, cover photo at full source resolution. Images: product pictures are used at their original size (no downscaling below source), logos untouched.
 - v5.3 round 3: website shown as metrixenterprises.com (no www) everywhere; footer web+GSTIN bold; header = name, phone, email; new About intro; 'How we work' 4 steps (replaces the 3 cards; step wording is a proposal, owner to confirm); promise items now Quality Products / Established Brands / Reliable Supply / Customer Satisfaction.
 - v5.3 round 4: cover contact rows use one size (10 pt) for labels and values, values bold; all contact icons redrawn bolder (stroke 2.8); header/footer icon-to-text gaps made equal (1.4 mm).
+- v5.3: cover contact labels bold.

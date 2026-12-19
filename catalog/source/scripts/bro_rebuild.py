@@ -182,7 +182,7 @@ def cover(prs):
     y = 245.5
     for ic, lab, val in rows:
         lines = val.count('\n') + 1
-        icon_pic(s, ic, 'white', mm(MX), mm(y + 0.2), mm(4.8)); txt(s, MX + 7.5, y, 24, 5.5, lab, 10, STEEL, False, name=lab.title() + ' label'); txt(s, MX + 32, y, 150, 5.5 * lines, val, 10, WHITE, True, name=lab.title())
+        icon_pic(s, ic, 'white', mm(MX), mm(y + 0.2), mm(4.8)); txt(s, MX + 7.5, y, 24, 5.5, lab, 10, STEEL, True, name=lab.title() + ' label'); txt(s, MX + 32, y, 150, 5.5 * lines, val, 10, WHITE, True, name=lab.title())
         y += 7.0 if lines == 1 else 12
     return s
 
