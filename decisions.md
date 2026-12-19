@@ -81,3 +81,6 @@ Owner said it "looks good". Approved files live in `catalog/pdf/final/`. Detaile
 
 ## D-018: Base the catalogue on DK's own layout (2026-12-14)
 Owner (Mahesh) rejected the from-scratch v3. We now rebrand DK Engineer's editable PPTX (10 pages: cover, 8 content pages, contact page) with Metrix branding and details. Supersedes the 8-page from-scratch build for review purposes; v3 files are kept.
+
+## D-019: Brother's catalogue rebuilt as v5 in the brand kit (2026-12-19)
+Rebuilt, not patched: his Word file is flattened and cannot be edited cleanly. v5 keeps his structure, pictures and text. Margin is 12 mm on every page (kit says 20 mm for print; his product pages need the density, so we use one tighter margin throughout). Smallest text is 6.5 pt.

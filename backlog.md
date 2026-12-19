@@ -35,3 +35,6 @@ Everything still to do. When work starts, note it in `progress.md`. When done, t
 
 - [ ] Owner review of 8-page v3 (`catalog/pdf/v3/`); fix wrong or weak pictures (e.g. V-belts, hex bolts images are loose matches).
 - [ ] Better source photos from owner, if available.
+
+- [ ] Review v5 (brother's catalogue in brand kit) with Prdp/Mahesh; decide v4 (DK-based) vs v5.
+- [ ] Optional: fill the ~1.6 cm gap above the footer on v4 pages.

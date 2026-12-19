@@ -56,3 +56,7 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 - v4 round 2 (owner review): contact details with icons on cover and header, tagline removed from header, strip of 4 promises removed, contact page redesigned (no Proprietor, icons, smaller corner radius), more space under ENTERPRISES on cover. Footer replacement waiting on owner's choice.
 - Footer decided by owner: website left, page number centre, GSTIN right.
 - v4 brand pass: all colours mapped to brand tokens (Navy, Bright Blue, Steel Grey, Light Steel, Mist; DK navy in cover/corner/industry images tinted to brand Navy), flat style (no shadows), square blue bullets, Montserrat Regular body / Bold headings with brand-style tracking, brand-style square-cap icons.
+
+## 2026-12-19
+- Prdp shared a catalogue built by his brother (Word, 8 pages). It is a flattened PDF-to-Word file (one text box per line, picture backgrounds, 7.6 mm margins, small and mixed text sizes), so it cannot be edited properly.
+- Rebuilt it as a clean editable PPTX + PDF in the brand kit: `catalog/brother-based/metrix-catalogue-v5.{pptx,pdf}` (8 A4 pages: cover, about, 5 product pages, contact). Same structure, images and wording as his. One 12 mm margin, Montserrat (Bold headings, Regular body, labels 6.5 pt and up), brand colours, 8 mm header and footer system, logos from the brand kit, brand logos per section. Builder: `catalog/source/scripts/bro_rebuild.py`. His original and the extracted content are in `references/brother-catalogue/`.

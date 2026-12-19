@@ -1,0 +1,225 @@
+"""Rebuild the brother's flattened Word catalogue as a clean, editable, brand-kit PPTX (A4, Montserrat, brand grid).
+Needs /tmp/bro/model.json, items.json, texts.json and /tmp/bro/x (unzipped docx) -- see references/brother-catalogue/.
+Run: python3 bro_rebuild.py  -> /tmp/bro/out/metrix-catalogue-v5.pptx"""
+import os, sys, json
+from PIL import Image
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import dk_rebrand as D
+from dk_rebrand import *
+SRCD = os.environ.get('BRO', '/tmp/bro'); OUTF = SRCD + '/out/metrix-catalogue-v5.pptx'; os.makedirs(SRCD + '/out', exist_ok=True)
+M = 36000
+def mm(v): return int(v * M)
+MODEL = json.load(open(SRCD + '/model.json')); I = json.load(open(SRCD + '/items.json')); T = json.load(open(SRCD + '/texts.json'))
+G7 = RGBColor(0x4B, 0x50, 0x5A); STEEL = RGBColor(0xC9, 0xD3, 0xE6); MIST = RGBColor(0xEA, 0xF2, 0xFF); WHITE = RGBColor(255, 255, 255)
+MX = 12; CW = 186; PW = 210; PH = 297
+def L(o): return ''.join(r['t'] for r in o['runs'])
+
+_cache = {}
+def img(f, mx=560):
+    p = f'{SRCD}/img/{f.replace("/", "_")}'
+    if not os.path.exists(p):
+        im = Image.open(f'{SRCD}/x/word/{f}'); im.thumbnail((mx, mx)); im.save(p)
+    return p
+
+def fit(s, path, x, y, w, h):
+    im = Image.open(path); sc = min(w / im.size[0], h / im.size[1]); iw, ih = im.size[0] * sc, im.size[1] * sc
+    return s.shapes.add_picture(path, mm(x + (w - iw) / 2), mm(y + (h - ih) / 2), mm(iw), mm(ih))
+
+def rect(s, x, y, w, h, fill=WHITE, line=None, r=0, name=None):
+    sh = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE if r else MSO_SHAPE.RECTANGLE, mm(x), mm(y), mm(w), mm(h))
+    if r: sh.adjustments[0] = min(0.5, r / min(w, h))
+    if fill is None: sh.fill.background()
+    else: sh.fill.solid(); sh.fill.fore_color.rgb = fill
+    if line is not None: sh.line.color.rgb = line; sh.line.width = Pt(0.5)
+    else: sh.line.fill.background()
+    sh.shadow.inherit = False
+    st = sh._element.find(qn('p:style'))
+    if st is not None: sh._element.remove(st)
+    if name: sh.name = name
+    return sh
+
+def poly(s, pts, fill):
+    fb = s.shapes.build_freeform(mm(pts[0][0]), mm(pts[0][1]))
+    fb.add_line_segments([(mm(a), mm(b)) for a, b in pts[1:]], close=True)
+    sh = fb.convert_to_shape(); sh.fill.solid(); sh.fill.fore_color.rgb = fill; sh.line.fill.background(); sh.shadow.inherit = False; return sh
+
+def txt(s, x, y, w, h, t, size=7, color=G7, bold=False, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, name=None, ls=None):
+    tb = add_text(s, mm(x), mm(y), mm(w), mm(h), [(t, {})], size=size, color=color, bold=bold, align=align, anchor=anchor, name=name)
+    if ls: tb.text_frame.paragraphs[0].line_spacing = ls
+    return tb
+
+def over(s, x, y, w, t, color=BLUE, align=PP_ALIGN.LEFT):
+    tb = txt(s, x, y, w, 3, t.upper(), 6.5, color, True, align)
+    for r in tb.text_frame.paragraphs[0].runs: r._r.get_or_add_rPr().set('spc', '90')
+    return tb
+
+def new_slide(prs): return prs.slides.add_slide(prs.slide_layouts[6])
+
+def header(s, n):
+    s.shapes.add_picture(f'{D.TMP}/hlogo.png', mm(MX), mm(8), height=mm(12.5)).name = 'Logo'
+    items = [('phone', CO['phone']), ('mail', CO['email']), ('web', CO['web'])]
+    xr = PW - MX
+    for k, (ic, t) in enumerate(items):
+        y = 7.5 + k * 5; w = text_w(t, 8) / M
+        txt(s, xr - w - 1, y, w + 2, 4.4, t, 8, NAVY, True, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, 'Header contact')
+        icon_pic(s, ic, 'blue', mm(xr - w - 6.2), mm(y + 0.5), mm(3.4))
+    rect(s, MX, 23.5, CW, 0.3, STEEL, name='Header rule')
+    footer(s, n)
+
+def footer(s, n):
+    rect(s, 0, 289, PW, 8, NAVY, name='Footer band')
+    txt(s, MX, 289, 70, 8, CO['web'], 7.5, WHITE, False, PP_ALIGN.LEFT, MSO_ANCHOR.MIDDLE, 'Footer web')
+    txt(s, PW / 2 - 10, 289, 20, 8, f'{n:02d}', 8, WHITE, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, 'Page number')
+    txt(s, PW - MX - 70, 289, 70, 8, 'GSTIN ' + CO['gstin'], 7.5, WHITE, False, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, 'Footer GSTIN')
+
+def h1(s, t, y=29, size=20):
+    txt(s, MX, y, CW, 9, t, size, NAVY, True, name='Page title')
+    rect(s, MX, y + 9.2, 14, 0.8, BLUE, name='Title accent')
+
+def logos_row(s, brands, x, y, h=7, w=16, gap=2, right=False):
+    n = len(brands); x0 = x - (n * w + (n - 1) * gap) if right else x
+    for i, b in enumerate(brands):
+        add_logo(s, b, mm(x0 + i * (w + gap)), mm(y), mm(w), mm(h), pad=mm(0.8), fill=WHITE, line=STEEL)
+
+def tiles(s, tl, x, y, cw, cols, th, gap, lab_h, lsize):
+    """tl = list of dict(label,file). returns y after."""
+    tw = (cw - gap * (cols - 1)) / cols
+    for i, t in enumerate(tl):
+        c, r = i % cols, i // cols; tx = x + c * (tw + gap); ty = y + r * (th + lab_h + gap)
+        rect(s, tx, ty, tw, th, WHITE, STEEL, r=1.2, name='Tile')
+        if t.get('file'): fit(s, img(t['file']), tx + 1, ty + 1, tw - 2, th - 2).name = 'Product ' + t['label']
+        txt(s, tx - 0.5, ty + th + 0.8, tw + 1, lab_h, t['label'], lsize, G7, False, PP_ALIGN.CENTER, name='Label')
+    rows = (len(tl) + cols - 1) // cols
+    return y + rows * (th + lab_h + gap) - gap
+
+BR = {'hoses': ['Parker', 'Dunlop', 'RealOn', 'Polyhose'], 'pipes': ['Astral', 'APL Apollo', 'Finolex'], 'valves': ['Kranti', 'Racer', 'L&T Valves'],
+      'pneumatic': ['Festo', 'Janatics', 'SMC', 'Indfos'], 'hydraulic': ['Parker', 'Polyhose', 'Janatics', 'Indfos'], 'rubber': ['Parker', 'Dunlop', 'Champion', 'SKF'],
+      'gaskets': ['Champion', 'Parker', 'Fenner'], 'ptfe': ['Parker', 'Polyhose', 'Champion', 'Fenner'], 'fasteners': ['Unbrako', 'Stanley', 'Bosch'],
+      'bearings': ['SKF', 'Rathi', 'Fenner'], 'power': ['SKF', 'Rathi', 'Fenner'], 'lifting': ['Usha Martin', 'Indef', 'Karam'], 'castors': ['Dunlop', 'Fenner', 'Rathi'],
+      'hand': ['Stanley', 'Norton', 'CUMI'], 'powert': ['Bosch', 'Hitachi', 'Chicago Pneumatic'], 'air': ['Chicago Pneumatic', 'Bosch', 'Hitachi'], 'cutting': ['Addison', 'JK Files', 'Totem'],
+      'abr': ['Norton', 'CUMI', 'Bosch'], 'welding': ['Ador', 'Superon', 'ESAB', 'Mangalam'], 'safety': ['Karam', 'ESAB', 'Stanley'], 'measuring': ['Mitutoyo', 'Baumer', 'Stanley', 'Bosch'],
+      'lube': ['SKF', 'Parker', 'Chicago Pneumatic']}
+KEY = [('hose', 'hoses'), ('pipes', 'pipes'), ('valves', 'valves'), ('pneumatic', 'pneumatic'), ('hydraulic', 'hydraulic'), ('rubber', 'rubber'), ('gasket', 'gaskets'), ('ptfe', 'ptfe'),
+       ('fasteners', 'fasteners'), ('bearings', 'bearings'), ('power transmission', 'power'), ('lifting', 'lifting'), ('castor', 'castors'), ('hand tools', 'hand'), ('power tools', 'powert'),
+       ('air tools', 'air'), ('cutting', 'cutting'), ('abrasives', 'abr'), ('welding', 'welding'), ('safety', 'safety'), ('measuring', 'measuring'), ('lubricants', 'lube')]
+def brands_for(title):
+    t = title.lower()
+    for k, v in KEY:
+        if k in t: return BR[v]
+    return []
+
+def page_two_col(prs, pg, n):
+    s = new_slide(prs); d = MODEL[str(pg)]; header(s, n); h1(s, d['title'])
+    y0 = 43; colw = 90; gx = CW - 2 * colw; secs = d['secs']
+    SH = 116
+    for k, sc in enumerate(secs):
+        x = MX + (k % 2) * (colw + gx); y = y0 + (k // 2) * (SH + 6)
+        txt(s, x, y, colw, 6, sc['title'], 10.5, NAVY, True, name='Section title'); rect(s, x, y + 6.3, colw, 0.25, STEEL)
+        yt = tiles(s, sc["tiles"], x, y + 9, colw, 6, 13.6, 1.6, 8.8, 6.5)
+        ya = yt + 4
+        over(s, x, ya, colw, 'Additional products')
+        add = sc['add']; half = (len(add) + 1) // 2
+        for j, a in enumerate(add):
+            c, r = divmod(j, half) if half else (0, 0)
+            txt(s, x + c * 45, ya + 4.2 + r * 3.4, 44, 3.4, '• ' + a, 6.5, G7, name='Additional product')
+        ym = ya + 4.2 + 5 * 3.4 + 3
+        over(s, x, ym, colw, 'Materials'); txt(s, x, ym + 4, colw, 6.5, sc['mat'], 6.5, G7, name='Materials')
+        yb = ym + 12; over(s, x, yb, colw, 'Brands we supply'); logos_row(s, brands_for(sc['title']), x, yb + 4, 7.2, 17, 2)
+    txt(s, MX, 281, CW, 4, 'Available in various sizes, materials and specifications as per requirement.', 7, G7, name='Note')
+    return s
+
+def page_full(prs, pg, n):
+    s = new_slide(prs); d = MODEL[str(pg)]; header(s, n); h1(s, d['title'])
+    secs = d['secs']; y0 = 43; avail = 282 - y0; k = len(secs); pitch = avail / k
+    lab = 6.4 if k == 4 else 3.8
+    th = min((pitch - 9.2 - 2 * lab - 1.8 - 3.5) / 2, 19)
+    for i, sc in enumerate(secs):
+        y = y0 + i * pitch
+        txt(s, MX, y, 110, 6, sc['title'], 10.5, NAVY, True, name='Section title')
+        bl = brands_for(sc['title'])
+        if bl: logos_row(s, bl, PW - MX, y - 0.3, 6.4, 15, 2, right=True)
+        rect(s, MX, y + 6.8, CW, 0.25, STEEL)
+        tiles(s, sc['tiles'], MX, y + 9.2, CW, 6, th, 1.8, lab, 6.5)
+    txt(s, MX, 284, CW, 4, 'Available in various sizes, materials and specifications as per requirement.', 7, G7, name='Note')
+    return s
+
+def cover(prs):
+    s = new_slide(prs)
+    poly(s, [(150, 0), (210, 0), (210, 46)], NAVY); poly(s, [(188, 0), (210, 0), (210, 24)], BLUE)
+    s.shapes.add_picture(f'{D.TMP}/hlogo.png', mm(MX), mm(15), height=mm(26)).name = 'Logo'
+    over(s, MX, 50, 100, 'Product catalogue')
+    txt(s, MX, 57, 150, 28, 'Industrial Hardware &\nEngineering Supplies', 27, NAVY, True, name='Cover title', ls=1.1)
+    txt(s, MX, 87, 150, 6, 'Precision in Supply. Excellence in Service.', 12, G7, name='Tagline')
+    f = [i for i in I if i['page'] == 0 and i['file'] and 'image2' in i['file']][0]
+    fit(s, img(f['file'], 1800), 0, 97, PW, 130).name = 'Cover products'
+    rect(s, 0, 229, PW, 68, NAVY, name='Contact band')
+    rows = [('user', 'CONTACT', CO['owner']), ('phone', 'PHONE', CO['phone']), ('mail', 'EMAIL', CO['email']), ('web', 'WEB', CO['web']), ('pin', 'GSTIN', CO['gstin']),
+            ('pin', 'ADDRESS', '201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road,\nAhmedabad – 380001, Gujarat, India.')]
+    y = 236
+    for ic, lab, val in rows:
+        lines = val.count('\n') + 1
+        over(s, MX, y + 0.8, 24, lab, STEEL); txt(s, MX + 26, y, 150, 5.5 * lines, val, 10, WHITE, False, name=lab.title())
+        y += 7.4 if lines == 1 else 12
+    return s
+
+def about(prs, n):
+    s = new_slide(prs); header(s, n)
+    txt(s, MX, 29, 90, 10, 'ABOUT US', 20, NAVY, True, name='Page title'); rect(s, MX, 38.2, 14, 0.8, BLUE)
+    txt(s, MX, 43, 88, 40, ABOUT, 9, G7, name='About text', ls=1.35)
+    over(s, 108, 29.5, 90, 'Brands we supply', NAVY)
+    for i, b in enumerate(WALL):
+        c, r = i % 5, i // 5; add_logo(s, b, mm(108 + c * 18.1), mm(35 + r * 10.2), mm(16.4), mm(8.6), pad=mm(0.8), fill=WHITE, line=STEEL)
+    for i, t in enumerate(['Industrial supplies', 'Engineering solutions', 'Maintenance supplies']):
+        x = MX + i * 63; rect(s, x, 87, 60, 8, MIST, r=2); txt(s, x, 87, 60, 8, t, 8, NAVY, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, 'Chip')
+    txt(s, MX, 101, CW, 8, 'OUR PRODUCT RANGE', 14, NAVY, True, name='Section title')
+    txt(s, MX, 109, CW, 4, 'Available in various sizes, materials and specifications as per requirement.', 7, G7)
+    labs = ['Industrial hoses & accessories', 'Pipes & pipe fittings', 'Valves & flow control', 'Pneumatic fittings', 'Fasteners & fixings', 'Gaskets & sealing', 'Bearings & linear motion', 'Lifting products',
+            'Hand tools & sets', 'Welding consumables', 'Power tools', 'Air tools', 'Castor wheels', 'Safety products & PPE', 'Lubricants & maintenance', 'Measuring instruments',
+            'Power transmission', 'Hydraulic components', 'Cutting tools', 'Rubber & PTFE products']
+    ims = sorted([i for i in I if i['page'] == 1 and 110 < i['y'] < 230 and i['name'].startswith('Product')], key=lambda i: (round(i['y'] / 25), i['x']))
+    assert len(ims) == 20, len(ims)
+    tl = [dict(label=l, file=i['file']) for l, i in zip(labs, ims)]
+    yb = tiles(s, tl, MX, 115, CW, 5, 23, 3.6, 6.5, 7)
+    txt(s, MX, 250, CW, 8, 'INDUSTRIES WE SERVE', 14, NAVY, True, name='Section title')
+    inds = ['Chemical', 'Pharmaceutical', 'Food & Dairy', 'Engineering', 'Manufacturing', 'Fabrication', 'Construction', 'Maintenance']
+    for i, t in enumerate(inds):
+        c, r = i % 4, i // 4; x = MX + c * 47; y = 261 + r * 9
+        rect(s, x, y + 1.2, 2.2, 2.2, BLUE, name='Marker'); txt(s, x + 4, y, 40, 4.6, t, 8, NAVY, True, anchor=MSO_ANCHOR.MIDDLE, name='Industry')
+    return s
+
+def contact(prs, n):
+    s = new_slide(prs); header(s, n)
+    txt(s, MX, 29, CW, 18, 'OTHER INDUSTRIAL PRODUCTS\nAVAILABLE ON REQUEST', 20, NAVY, True, name='Page title', ls=1.05); rect(s, MX, 49.2, 14, 0.8, BLUE)
+    txt(s, MX, 53, CW, 5, 'Specialised, customised and hard-to-find products as per your requirements.', 9, G7)
+    ims = sorted([i for i in I if i['page'] == 7 and i['name'].startswith('Product') and i['w'] < 43], key=lambda i: (round(i['y'] / 30), i['x']))
+    cards = [('Custom engineering', 'Machined components'), ('Special fasteners', 'Non-standard hardware'), ('Pipe fittings & flanges', 'Special sizes and fittings'), ('Gaskets & sealing', 'Custom sealing solutions'),
+             ('Special hoses', 'Custom hose assemblies'), ('Industrial spare parts', 'Pump and machine spares'), ('Machine components', 'Linear motion and accessories'), ('MRO consumables', 'Maintenance supplies')]
+    cw = (CW - 3 * 4) / 4
+    for i, ((a, b), im) in enumerate(zip(cards, ims)):
+        c, r = i % 4, i // 4; x = MX + c * (cw + 4); y = 63 + r * 44
+        rect(s, x, y, cw, 40, WHITE, STEEL, r=2, name='Card'); fit(s, img(im['file']), x + 1.5, y + 1.5, cw - 3, 24).name = 'Card image'
+        txt(s, x + 2.5, y + 27.5, cw - 5, 4, a, 8.5, NAVY, True); txt(s, x + 2.5, y + 32.5, cw - 5, 4, b, 7, G7)
+    rect(s, MX, 153, CW, 26, NAVY, r=2, name='Banner')
+    txt(s, MX + 6, 157, CW - 12, 8, 'Can’t find what you need?', 16, WHITE, True)
+    txt(s, MX + 6, 166, CW - 12, 10, 'Share your drawing, sample or technical requirement with us.\nWe can source industrial products according to your needs.', 9, WHITE, ls=1.3)
+    txt(s, MX, 184, 80, 8, 'CONTACT US', 14, NAVY, True, name='Section title')
+    rows = [('CONTACT PERSON', CO['owner']), ('PHONE / WHATSAPP', CO['phone']), ('EMAIL', CO['email']), ('WEBSITE', CO['web']), ('GSTIN', CO['gstin']),
+            ('ADDRESS', '201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road,\nAhmedabad – 380001, Gujarat, India.')]
+    y = 194
+    for lab, v in rows:
+        over(s, MX, y, 90, lab, BLUE); lines = v.count('\n') + 1
+        txt(s, MX, y + 3.6, 112, 5 * lines, v, 10, NAVY, True); rect(s, MX, y + 3.6 + 5.2 * lines + 0.4, 112, 0.2, STEEL)
+        y += 5.2 * lines + 7
+    qr = make_qr_png(); s.shapes.add_picture(qr, mm(148), mm(196), mm(44), mm(44)).name = 'WhatsApp QR'
+    txt(s, 148, 241.5, 44, 4, 'Scan to chat on WhatsApp', 7.5, G7, False, PP_ALIGN.CENTER)
+    txt(s, MX, 276, CW, 5, 'Precision in Supply. Excellence in Service.', 9, BLUE, True)
+    return s
+
+def build():
+    prs = Presentation(); prs.slide_width = mm(PW); prs.slide_height = mm(PH)
+    cover(prs); about(prs, 2)
+    page_two_col(prs, 2, 3); page_two_col(prs, 3, 4)
+    for k, pg in enumerate((4, 5, 6)): page_full(prs, pg, 5 + k)
+    contact(prs, 8)
+    prs.save(OUTF); print('saved', OUTF)
+if __name__ == '__main__': build()
