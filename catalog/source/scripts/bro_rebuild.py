@@ -55,25 +55,27 @@ def over(s, x, y, w, t, color=BLUE, align=PP_ALIGN.LEFT):
 
 def new_slide(prs): return prs.slides.add_slide(prs.slide_layouts[6])
 
+def tw(t, pt): return D._FB.getlength(t) * pt / 100 * 0.3528
+
 def header(s, n):
     s.shapes.add_picture(f'{D.TMP}/hlogo.png', mm(MX), mm(8), height=mm(12.5)).name = 'Logo'
     items = [('user', CO['owner']), ('phone', CO['phone']), ('mail', CO['email'])]
     xr = PW - MX
     for k, (ic, t) in enumerate(items):
-        y = 7.5 + k * 5; w = text_w(t, 8, True) / M
-        txt(s, xr - w - 1, y, w + 2, 4.4, t, 8, NAVY, True, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, 'Header contact')
-        icon_pic(s, ic, 'blue', mm(xr - w - 6.2), mm(y + 0.5), mm(3.4))
+        y = 7.5 + k * 5; w = tw(t, 8)
+        txt(s, xr - w - 2, y, w + 2, 4.4, t, 8, NAVY, True, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, 'Header contact')
+        icon_pic(s, ic, 'blue', mm(xr - w - 1.4 - 4), mm(y + 0.2), mm(4))
     rect(s, MX, 23.5, CW, 0.3, STEEL, name='Header rule')
     footer(s, n)
 
 def footer(s, n):
     rect(s, 0, 289, PW, 8, NAVY, name='Footer band')
-    icon_pic(s, 'web', 'white', mm(MX), mm(290.8), mm(4.4))
-    txt(s, MX + 6, 289, 70, 8, CO['web'], 8, WHITE, True, PP_ALIGN.LEFT, MSO_ANCHOR.MIDDLE, 'Footer web')
+    icon_pic(s, 'web', 'white', mm(MX), mm(291), mm(4))
+    txt(s, MX + 5.4, 289, 70, 8, CO['web'], 8, WHITE, True, PP_ALIGN.LEFT, MSO_ANCHOR.MIDDLE, 'Footer web')
     txt(s, PW / 2 - 10, 289, 20, 8, f'{n:02d}', 8, WHITE, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, 'Page number')
-    g = 'GSTIN ' + CO['gstin']; gw = text_w(g, 8, True) / M + 2
-    txt(s, PW - MX - gw, 289, gw, 8, g, 8, WHITE, True, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, 'Footer GSTIN')
-    icon_pic(s, 'gst', 'white', mm(PW - MX - gw - 6), mm(290.8), mm(4.4))
+    g = 'GSTIN ' + CO['gstin']; gw = tw(g, 8)
+    txt(s, PW - MX - gw - 2, 289, gw + 2, 8, g, 8, WHITE, True, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, 'Footer GSTIN')
+    icon_pic(s, 'gst', 'white', mm(PW - MX - gw - 1.4 - 4), mm(291), mm(4))
 
 def h1(s, t, y=29, size=20):
     txt(s, MX, y, CW, 9, t, size, NAVY, True, name='Page title')
@@ -180,7 +182,7 @@ def cover(prs):
     y = 245.5
     for ic, lab, val in rows:
         lines = val.count('\n') + 1
-        icon_pic(s, ic, 'white', mm(MX), mm(y + 0.3), mm(4.6)); over(s, MX + 8, y + 0.8, 24, lab, STEEL); txt(s, MX + 34, y, 150, 5.5 * lines, val, 10, WHITE, False, name=lab.title())
+        icon_pic(s, ic, 'white', mm(MX), mm(y + 0.2), mm(4.8)); txt(s, MX + 7.5, y, 24, 5.5, lab, 10, STEEL, False, name=lab.title() + ' label'); txt(s, MX + 32, y, 150, 5.5 * lines, val, 10, WHITE, True, name=lab.title())
         y += 7.0 if lines == 1 else 12
     return s
 
