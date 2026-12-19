@@ -10,7 +10,7 @@ SRCD = os.environ.get('BRO', '/tmp/bro'); OUTF = SRCD + '/out/metrix-catalogue-v
 M = 36000
 def mm(v): return int(v * M)
 MODEL = json.load(open(SRCD + '/model.json')); I = json.load(open(SRCD + '/items.json')); T = json.load(open(SRCD + '/texts.json'))
-G7 = RGBColor(0x30, 0x33, 0x3A); STEEL = RGBColor(0xC9, 0xD3, 0xE6); MIST = RGBColor(0xEA, 0xF2, 0xFF); WHITE = RGBColor(255, 255, 255)
+G7 = RGBColor(0x30, 0x33, 0x3A); STEEL = RGBColor(0xC9, 0xD3, 0xE6); LABEL = RGBColor(0x4B, 0x50, 0x5A); MIST = RGBColor(0xEA, 0xF2, 0xFF); WHITE = RGBColor(255, 255, 255)
 MX = 12; CW = 186; PW = 210; PH = 297
 def L(o): return ''.join(r['t'] for r in o['runs'])
 
@@ -91,7 +91,7 @@ def tiles(s, tl, x, y, cw, cols, th, gap, lab_h, lsize):
         c, r = i % cols, i // cols; tx = x + c * (tw + gap); ty = y + r * (th + lab_h + gap)
         rect(s, tx, ty, tw, th, WHITE, STEEL, r=1.2, name='Tile')
         if t.get('file'): fit(s, img(t['file']), tx + 1, ty + 1, tw - 2, th - 2).name = 'Product ' + t['label']
-        txt(s, tx - 0.5, ty + th + 0.8, tw + 1, lab_h, t['label'], lsize, NAVY, True, PP_ALIGN.CENTER, name='Label')
+        txt(s, tx - 0.5, ty + th + 0.8, tw + 1, lab_h, t['label'], lsize, LABEL, True, PP_ALIGN.CENTER, name='Label')
     rows = (len(tl) + cols - 1) // cols
     return y + rows * (th + lab_h + gap) - gap
 
@@ -172,7 +172,7 @@ def cover(prs):
     pc = txt(s, MX, 72, 170, 7, 'PRODUCT CATALOGUE', 14, BLUE, True, name='Product catalogue')
     for r_ in pc.text_frame.paragraphs[0].runs: r_._r.get_or_add_rPr().set('spc', '200')
     f = [i for i in I if i['page'] == 0 and i['file'] and 'image2' in i['file']][0]
-    s.shapes.add_picture(img(f['file'], 1800), 0, mm(88), mm(PW), mm(132)).name = 'Cover products'
+    s.shapes.add_picture(img(f['file'], 2400), 0, mm(88), mm(PW), mm(132)).name = 'Cover products'
     strip(s, 223)
     rect(s, 0, 240, PW, 57, NAVY, name='Contact band')
     rows = [('user', 'CONTACT', CO['owner']), ('phone', 'PHONE', CO['phone']), ('mail', 'EMAIL', CO['email']), ('web', 'WEB', CO['web']), ('gst', 'GSTIN', CO['gstin']),
@@ -187,24 +187,24 @@ def cover(prs):
 def about(prs, n):
     s = new_slide(prs); header(s, n)
     txt(s, MX, 29, 90, 10, 'ABOUT US', 20, NAVY, True, name='Page title'); rect(s, MX, 38.2, 14, 0.8, BLUE)
-    rect(s, MX, 43, 0.9, 38, BLUE, name='About accent')
-    tb = add_text(s, mm(MX + 4), mm(43), mm(84), mm(38), [('Metrix Enterprises supplies industrial products, engineering components and maintenance supplies from Ahmedabad. ', {'bold': True, 'color': NAVY}),
-        ('From a single hose fitting to a full project list, we source what plants, workshops and contractors need from trusted brands, and back it with clear quotes and quick replies.', {})], size=10, color=G7, name='About text')
-    tb.text_frame.paragraphs[0].line_spacing = 1.35
+    txt(s, MX, 43, 88, 40, 'We are an Ahmedabad-based supplier of industrial products, engineering components and maintenance supplies. From a single hose fitting to a full project list, we source what plants, workshops and contractors need from established brands, with clear quotes and quick replies.', 9.5, G7, name='About text', ls=1.3)
     over(s, 108, 29.5, 90, 'Brands we supply', NAVY)
     for i, b in enumerate(WALL):
         c, r = i % 5, i // 5; add_logo(s, b, mm(108 + c * 18.1), mm(35 + r * 10.2), mm(16.4), mm(8.6), pad=mm(0.8), fill=WHITE, line=STEEL)
-    for i, t in enumerate(['Trusted brands', '20 product categories', 'Clear quotes, quick replies']):
-        x = MX + i * 63; rect(s, x, 87, 60, 9, NAVY, r=2); txt(s, x, 87, 60, 9, t, 9, WHITE, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, 'Chip')
-    txt(s, MX, 101, CW, 8, 'OUR PRODUCT RANGE', 14, NAVY, True, name='Section title')
-    txt(s, MX, 109, CW, 4, 'Available in various sizes, materials and specifications as per requirement.', 7, G7)
+    cards = [('award', 'Established brands', 'Parker, SKF, Festo and more'), ('gear', 'Complete range', '20 categories from one supplier'), ('truck', 'Reliable supply', 'Clear quotes, quick replies')]
+    for i, (ic, t, sub) in enumerate(cards):
+        x = MX + i * 63; rect(s, x, 86.5, 60, 13, MIST, r=2, name='Card')
+        s.shapes.add_picture(ROOT + f'/catalog/assets/icons/promises/{ic}-navy.png', mm(x + 3), mm(89), mm(8), mm(8)).name = 'Icon'
+        txt(s, x + 14, 88.5, 44, 4.5, t, 8.5, NAVY, True); txt(s, x + 14, 93.3, 44, 4, sub, 7, G7)
+    txt(s, MX, 103, CW, 8, 'OUR PRODUCT RANGE', 14, NAVY, True, name='Section title')
+    txt(s, MX, 111, CW, 4, 'Available in various sizes, materials and specifications as per requirement.', 7, G7)
     labs = ['Industrial hoses & accessories', 'Pipes & pipe fittings', 'Valves & flow control', 'Pneumatic fittings', 'Fasteners & fixings', 'Gaskets & sealing', 'Bearings & linear motion', 'Lifting products',
             'Hand tools & sets', 'Welding consumables', 'Power tools', 'Air tools', 'Castor wheels', 'Safety products & PPE', 'Lubricants & maintenance', 'Measuring instruments',
             'Power transmission', 'Hydraulic components', 'Cutting tools', 'Rubber & PTFE products']
     ims = sorted([i for i in I if i['page'] == 1 and 110 < i['y'] < 230 and i['name'].startswith('Product')], key=lambda i: (round(i['y'] / 25), i['x']))
     assert len(ims) == 20, len(ims)
     tl = [dict(label=l, file=i['file']) for l, i in zip(labs, ims)]
-    yb = tiles(s, tl, MX, 115, CW, 5, 23, 3.6, 6.5, 7)
+    yb = tiles(s, tl, MX, 116.5, CW, 5, 22.5, 3.6, 6.5, 7)
     txt(s, MX, 250, CW, 8, 'INDUSTRIES WE SERVE', 14, NAVY, True, name='Section title')
     inds = ['Chemical', 'Pharmaceutical', 'Food & Dairy', 'Engineering', 'Manufacturing', 'Fabrication', 'Construction', 'Maintenance']
     for i, t in enumerate(inds):
