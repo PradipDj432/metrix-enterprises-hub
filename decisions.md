@@ -84,3 +84,5 @@ Owner (Mahesh) rejected the from-scratch v3. We now rebrand DK Engineer's editab
 
 ## D-019: Brother's catalogue rebuilt as v5 in the brand kit (2026-12-19)
 Rebuilt, not patched: his Word file is flattened and cannot be edited cleanly. v5 keeps his structure, pictures and text. Margin is 12 mm on every page (kit says 20 mm for print; his product pages need the density, so we use one tighter margin throughout). Smallest text is 6.5 pt.
+## D-020: v5.4 is the final catalogue candidate (2026-12-19)
+Type scale: 20 / 14 / 11 / 9-10 / 7 / 6.5 pt, Montserrat Bold for headings, labels and contact values, Regular for body. Case: page and big section titles ALL CAPS; product section titles Title Case; labels sentence case; overlines caps. Website shown without www.

@@ -1,12 +1,12 @@
 """Rebuild the brother's flattened Word catalogue as a clean, editable, brand-kit PPTX (A4, Montserrat, brand grid).
 Needs /tmp/bro/model.json, items.json, texts.json and /tmp/bro/x (unzipped docx) -- see references/brother-catalogue/.
-Run: python3 bro_rebuild.py  -> /tmp/bro/out/metrix-catalogue-v5-3.pptx"""
+Run: python3 bro_rebuild.py  -> /tmp/bro/out/metrix-catalogue-v5-4.pptx"""
 import os, sys, json
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import dk_rebrand as D
 from dk_rebrand import *
-SRCD = os.environ.get('BRO', '/tmp/bro'); OUTF = SRCD + '/out/metrix-catalogue-v5-3.pptx'; os.makedirs(SRCD + '/out', exist_ok=True)
+SRCD = os.environ.get('BRO', '/tmp/bro'); OUTF = SRCD + '/out/metrix-catalogue-v5-4.pptx'; os.makedirs(SRCD + '/out', exist_ok=True)
 M = 36000
 def mm(v): return int(v * M)
 MODEL = json.load(open(SRCD + '/model.json')); I = json.load(open(SRCD + '/items.json')); T = json.load(open(SRCD + '/texts.json'))
@@ -119,7 +119,7 @@ def page_two_col(prs, pg, n):
     SH = 116
     for k, sc in enumerate(secs):
         x = MX + (k % 2) * (colw + gx); y = y0 + (k // 2) * (SH + 6)
-        txt(s, x, y, colw, 6, sc['title'], 10.5, NAVY, True, name='Section title'); rect(s, x, y + 6.3, colw, 0.25, STEEL)
+        txt(s, x, y, colw, 6, sc['title'], 11, NAVY, True, name='Section title'); rect(s, x, y + 6.3, colw, 0.25, STEEL)
         yt = tiles(s, sc["tiles"], x, y + 9, colw, 6, 13.6, 1.6, 8.8, 6.5)
         ya = yt + 4
         over(s, x, ya, colw, 'Additional products')
@@ -140,7 +140,7 @@ def page_full(prs, pg, n):
     th = min((pitch - 9.2 - 2 * lab - 1.8 - 3.5) / 2, 19)
     for i, sc in enumerate(secs):
         y = y0 + i * pitch
-        txt(s, MX, y, 110, 6, sc['title'], 10.5, NAVY, True, name='Section title')
+        txt(s, MX, y, 110, 6, sc['title'], 11, NAVY, True, name='Section title')
         bl = brands_for(sc['title'])
         if bl: logos_row(s, bl, PW - MX, y - 0.3, 6.4, 15, 2, right=True)
         rect(s, MX, y + 6.8, CW, 0.25, STEEL)
@@ -170,7 +170,7 @@ def cover(prs):
     s = new_slide(prs)
     poly(s, [(150, 0), (210, 0), (210, 46)], NAVY); poly(s, [(188, 0), (210, 0), (210, 24)], BLUE)
     s.shapes.add_picture(f'{D.TMP}/hlogo.png', mm(MX), mm(15), height=mm(26)).name = 'Logo'
-    txt(s, MX, 49, 170, 20, 'Industrial Hardware Supplies &\nEngineering Solutions', 21, NAVY, True, name='Cover title', ls=1.1)
+    txt(s, MX, 49, 170, 20, 'Industrial Hardware Supplies &\nEngineering Solutions', 20, NAVY, True, name='Cover title', ls=1.1)
     pc = txt(s, MX, 72, 170, 7, 'PRODUCT CATALOGUE', 14, BLUE, True, name='Product catalogue')
     for r_ in pc.text_frame.paragraphs[0].runs: r_._r.get_or_add_rPr().set('spc', '200')
     f = [i for i in I if i['page'] == 0 and i['file'] and 'image2' in i['file']][0]
@@ -189,7 +189,7 @@ def cover(prs):
 def about(prs, n):
     s = new_slide(prs); header(s, n)
     txt(s, MX, 29, 90, 10, 'ABOUT US', 20, NAVY, True, name='Page title'); rect(s, MX, 38.2, 14, 0.8, BLUE)
-    txt(s, MX, 43, 88, 40, 'Metrix Enterprises is an Ahmedabad-based supplier of industrial products. We source hoses, pipes, valves, fasteners, bearings, tools, safety and maintenance supplies from established brands for factories, workshops and contractors. Tell us what you need, and we reply with a clear quote for the right product, size and material.', 9.5, G7, name='About text', ls=1.3)
+    txt(s, MX, 43, 88, 40, 'Metrix Enterprises is an Ahmedabad-based supplier of industrial products. We source hoses, pipes, valves, fasteners, bearings, tools, safety and maintenance supplies from established brands for factories, workshops and contractors. Tell us what you need, and we reply with a clear quote for the right product, size and material.', 9, G7, name='About text', ls=1.3)
     over(s, 108, 29.5, 90, 'Brands we supply', NAVY)
     for i, b in enumerate(WALL):
         c, r = i % 5, i // 5; add_logo(s, b, mm(108 + c * 18.1), mm(35 + r * 10.2), mm(16.4), mm(8.6), pad=mm(0.8), fill=WHITE, line=STEEL)
@@ -209,10 +209,10 @@ def about(prs, n):
     assert len(ims) == 20, len(ims)
     tl = [dict(label=l, file=i['file']) for l, i in zip(labs, ims)]
     yb = tiles(s, tl, MX, 119.5, CW, 5, 21.5, 3.6, 6.5, 7)
-    txt(s, MX, 250, CW, 8, 'INDUSTRIES WE SERVE', 14, NAVY, True, name='Section title')
+    txt(s, MX, 252, CW, 8, 'INDUSTRIES WE SERVE', 14, NAVY, True, name='Section title')
     inds = ['Chemical', 'Pharmaceutical', 'Food & Dairy', 'Engineering', 'Manufacturing', 'Fabrication', 'Construction', 'Maintenance']
     for i, t in enumerate(inds):
-        c, r = i % 4, i // 4; x = MX + c * 47; y = 261 + r * 9
+        c, r = i % 4, i // 4; x = MX + c * 47; y = 264 + r * 10
         rect(s, x, y + 1.2, 2.2, 2.2, BLUE, name='Marker'); txt(s, x + 4, y, 40, 4.6, t, 8, NAVY, True, anchor=MSO_ANCHOR.MIDDLE, name='Industry')
     return s
 
@@ -227,9 +227,9 @@ def contact(prs, n):
     for i, ((a, b), im) in enumerate(zip(cards, ims)):
         c, r = i % 4, i // 4; x = MX + c * (cw + 4); y = 63 + r * 44
         rect(s, x, y, cw, 40, WHITE, STEEL, r=2, name='Card'); fit(s, img(im['file']), x + 1.5, y + 1.5, cw - 3, 24).name = 'Card image'
-        txt(s, x + 2.5, y + 27.5, cw - 5, 4, a, 8.5, NAVY, True); txt(s, x + 2.5, y + 32.5, cw - 5, 4, b, 7, G7)
+        txt(s, x + 2.5, y + 27.5, cw - 5, 4, a, 9, NAVY, True); txt(s, x + 2.5, y + 32.5, cw - 5, 4, b, 7, G7)
     rect(s, MX, 153, CW, 26, NAVY, r=2, name='Banner')
-    txt(s, MX + 6, 157, CW - 12, 8, 'Can’t find what you need?', 16, WHITE, True)
+    txt(s, MX + 6, 157, CW - 12, 8, 'Can’t find what you need?', 14, WHITE, True)
     txt(s, MX + 6, 166, CW - 12, 10, 'Share your drawing, sample or technical requirement with us.\nWe can source industrial products according to your needs.', 9, WHITE, ls=1.3)
     txt(s, MX, 184, 80, 8, 'CONTACT US', 14, NAVY, True, name='Section title')
     rows = [('user', 'CONTACT PERSON', CO['owner']), ('phone', 'PHONE / WHATSAPP', CO['phone']), ('mail', 'EMAIL', CO['email']), ('web', 'WEBSITE', CO['web']), ('gst', 'GSTIN', CO['gstin']),
@@ -241,7 +241,7 @@ def contact(prs, n):
         txt(s, MX + 7, y + 3.6, 135, 5 * lines, v, 10, NAVY, True); rect(s, MX + 7, y + 3.6 + 5.2 * lines + 0.4, 122, 0.2, STEEL)
         y += 5.2 * lines + 7
     qr = make_qr_png(); s.shapes.add_picture(qr, mm(148), mm(196), mm(44), mm(44)).name = 'WhatsApp QR'
-    txt(s, 148, 241.5, 44, 4, 'Scan to chat on WhatsApp', 7.5, G7, False, PP_ALIGN.CENTER)
+    txt(s, 148, 241.5, 44, 4, 'Scan to chat on WhatsApp', 7, G7, False, PP_ALIGN.CENTER)
     strip(s, 272)
     return s
 
@@ -251,5 +251,6 @@ def build():
     page_two_col(prs, 2, 3); page_two_col(prs, 3, 4)
     for k, pg in enumerate((4, 5, 6)): page_full(prs, pg, 5 + k)
     contact(prs, 8)
+    cp = prs.core_properties; cp.title = 'Metrix Enterprises – Product Catalogue'; cp.author = 'Metrix Enterprises'; cp.subject = 'Industrial Hardware Supplies & Engineering Solutions'
     prs.save(OUTF); print('saved', OUTF)
 if __name__ == '__main__': build()
