@@ -1,12 +1,12 @@
 """Rebuild the brother's flattened Word catalogue as a clean, editable, brand-kit PPTX (A4, Montserrat, brand grid).
 Needs /tmp/bro/model.json, items.json, texts.json and /tmp/bro/x (unzipped docx) -- see references/brother-catalogue/.
-Run: python3 bro_rebuild.py  -> /tmp/bro/out/metrix-catalogue-v5.pptx"""
+Run: python3 bro_rebuild.py  -> /tmp/bro/out/metrix-catalogue-v5-2.pptx"""
 import os, sys, json
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import dk_rebrand as D
 from dk_rebrand import *
-SRCD = os.environ.get('BRO', '/tmp/bro'); OUTF = SRCD + '/out/metrix-catalogue-v5.pptx'; os.makedirs(SRCD + '/out', exist_ok=True)
+SRCD = os.environ.get('BRO', '/tmp/bro'); OUTF = SRCD + '/out/metrix-catalogue-v5-2.pptx'; os.makedirs(SRCD + '/out', exist_ok=True)
 M = 36000
 def mm(v): return int(v * M)
 MODEL = json.load(open(SRCD + '/model.json')); I = json.load(open(SRCD + '/items.json')); T = json.load(open(SRCD + '/texts.json'))
@@ -68,9 +68,12 @@ def header(s, n):
 
 def footer(s, n):
     rect(s, 0, 289, PW, 8, NAVY, name='Footer band')
-    txt(s, MX, 289, 70, 8, CO['web'], 7.5, WHITE, False, PP_ALIGN.LEFT, MSO_ANCHOR.MIDDLE, 'Footer web')
+    icon_pic(s, 'web', 'white', mm(MX), mm(290.8), mm(4.4))
+    txt(s, MX + 6, 289, 70, 8, CO['web'], 7.5, WHITE, False, PP_ALIGN.LEFT, MSO_ANCHOR.MIDDLE, 'Footer web')
     txt(s, PW / 2 - 10, 289, 20, 8, f'{n:02d}', 8, WHITE, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, 'Page number')
-    txt(s, PW - MX - 70, 289, 70, 8, 'GSTIN ' + CO['gstin'], 7.5, WHITE, False, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, 'Footer GSTIN')
+    g = 'GSTIN ' + CO['gstin']; gw = text_w(g, 7.5) / M + 2
+    txt(s, PW - MX - gw, 289, gw, 8, g, 7.5, WHITE, False, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, 'Footer GSTIN')
+    icon_pic(s, 'gst', 'white', mm(PW - MX - gw - 6), mm(290.8), mm(4.4))
 
 def h1(s, t, y=29, size=20):
     txt(s, MX, y, CW, 9, t, size, NAVY, True, name='Page title')
@@ -143,22 +146,26 @@ def page_full(prs, pg, n):
     txt(s, MX, 284, CW, 4, 'Available in various sizes, materials and specifications as per requirement.', 7, G7, name='Note')
     return s
 
+def strip(s, y):
+    s.shapes.add_picture(make_strip_png(), mm(MX), mm(y), mm(CW), mm(CW * 189 / 2362)).name = 'Four promises'
+
 def cover(prs):
     s = new_slide(prs)
     poly(s, [(150, 0), (210, 0), (210, 46)], NAVY); poly(s, [(188, 0), (210, 0), (210, 24)], BLUE)
     s.shapes.add_picture(f'{D.TMP}/hlogo.png', mm(MX), mm(15), height=mm(26)).name = 'Logo'
     over(s, MX, 50, 100, 'Product catalogue')
     txt(s, MX, 57, 150, 28, 'Industrial Hardware &\nEngineering Supplies', 27, NAVY, True, name='Cover title', ls=1.1)
-    txt(s, MX, 87, 150, 6, 'Precision in Supply. Excellence in Service.', 12, G7, name='Tagline')
+    txt(s, MX, 87, 150, 6, CO['desc'], 12, G7, name='Tagline')
     f = [i for i in I if i['page'] == 0 and i['file'] and 'image2' in i['file']][0]
-    fit(s, img(f['file'], 1800), 0, 97, PW, 130).name = 'Cover products'
+    hp = s.shapes.add_picture(img(f['file'], 1800), 0, mm(95), mm(PW), mm(112)); hp.name = 'Cover products'; hp.crop_top = 0.04; hp.crop_bottom = 0.1136
+    strip(s, 211)
     rect(s, 0, 229, PW, 68, NAVY, name='Contact band')
-    rows = [('user', 'CONTACT', CO['owner']), ('phone', 'PHONE', CO['phone']), ('mail', 'EMAIL', CO['email']), ('web', 'WEB', CO['web']), ('pin', 'GSTIN', CO['gstin']),
+    rows = [('user', 'CONTACT', CO['owner']), ('phone', 'PHONE', CO['phone']), ('mail', 'EMAIL', CO['email']), ('web', 'WEB', CO['web']), ('gst', 'GSTIN', CO['gstin']),
             ('pin', 'ADDRESS', '201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road,\nAhmedabad – 380001, Gujarat, India.')]
     y = 236
     for ic, lab, val in rows:
         lines = val.count('\n') + 1
-        over(s, MX, y + 0.8, 24, lab, STEEL); txt(s, MX + 26, y, 150, 5.5 * lines, val, 10, WHITE, False, name=lab.title())
+        icon_pic(s, ic, 'white', mm(MX), mm(y + 0.3), mm(4.6)); over(s, MX + 8, y + 0.8, 24, lab, STEEL); txt(s, MX + 34, y, 150, 5.5 * lines, val, 10, WHITE, False, name=lab.title())
         y += 7.4 if lines == 1 else 12
     return s
 
@@ -203,16 +210,17 @@ def contact(prs, n):
     txt(s, MX + 6, 157, CW - 12, 8, 'Can’t find what you need?', 16, WHITE, True)
     txt(s, MX + 6, 166, CW - 12, 10, 'Share your drawing, sample or technical requirement with us.\nWe can source industrial products according to your needs.', 9, WHITE, ls=1.3)
     txt(s, MX, 184, 80, 8, 'CONTACT US', 14, NAVY, True, name='Section title')
-    rows = [('CONTACT PERSON', CO['owner']), ('PHONE / WHATSAPP', CO['phone']), ('EMAIL', CO['email']), ('WEBSITE', CO['web']), ('GSTIN', CO['gstin']),
-            ('ADDRESS', '201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road,\nAhmedabad – 380001, Gujarat, India.')]
-    y = 194
-    for lab, v in rows:
-        over(s, MX, y, 90, lab, BLUE); lines = v.count('\n') + 1
-        txt(s, MX, y + 3.6, 112, 5 * lines, v, 10, NAVY, True); rect(s, MX, y + 3.6 + 5.2 * lines + 0.4, 112, 0.2, STEEL)
+    rows = [('user', 'CONTACT PERSON', CO['owner']), ('phone', 'PHONE / WHATSAPP', CO['phone']), ('mail', 'EMAIL', CO['email']), ('web', 'WEBSITE', CO['web']), ('gst', 'GSTIN', CO['gstin']),
+            ('pin', 'ADDRESS', '201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road,\nAhmedabad – 380001, Gujarat, India.')]
+    y = 192
+    for ic, lab, v in rows:
+        over(s, MX + 7, y, 90, lab, BLUE); lines = v.count('\n') + 1
+        icon_pic(s, ic, 'blue', mm(MX), mm(y + 3.8), mm(4.6))
+        txt(s, MX + 7, y + 3.6, 105, 5 * lines, v, 10, NAVY, True); rect(s, MX + 7, y + 3.6 + 5.2 * lines + 0.4, 105, 0.2, STEEL)
         y += 5.2 * lines + 7
     qr = make_qr_png(); s.shapes.add_picture(qr, mm(148), mm(196), mm(44), mm(44)).name = 'WhatsApp QR'
     txt(s, 148, 241.5, 44, 4, 'Scan to chat on WhatsApp', 7.5, G7, False, PP_ALIGN.CENTER)
-    txt(s, MX, 276, CW, 5, 'Precision in Supply. Excellence in Service.', 9, BLUE, True)
+    strip(s, 272)
     return s
 
 def build():

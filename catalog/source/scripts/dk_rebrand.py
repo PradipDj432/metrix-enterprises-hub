@@ -164,7 +164,7 @@ def make_strip_png():
     """promise strip (20 x 1.6 cm) in brand colours, 4 items."""
     from PIL import ImageDraw, ImageFont
     W, H = 2362, 189; im = Image.new('RGBA', (W, H), (255, 255, 255, 0)); d = ImageDraw.Draw(im)
-    fb = ImageFont.truetype(os.path.expanduser('~/.fonts/Montserrat-Bold.ttf'), 33); fr = ImageFont.truetype(os.path.expanduser('~/.fonts/Montserrat-Medium.ttf'), 23)
+    fb = ImageFont.truetype(os.path.expanduser('~/.fonts/Montserrat-Bold.ttf'), 38); fr = ImageFont.truetype(os.path.expanduser('~/.fonts/Montserrat-Medium.ttf'), 27)
     items = [('Genuine products', 'From established brands', 'shield'), ('One supplier', 'A wide range from one source', 'net'),
              ('Quick quotes', 'Clear quotes, fast replies', 'chart'), ('Right part, first time', 'Help with size and material', 'dia')]
     cw = W / 4
@@ -176,7 +176,7 @@ def make_strip_png():
         if ic == 'net': d.rectangle([cx - 36, cyy - 38, cx - 12, cyy - 14], outline=(10, 45, 107, 255), width=5); d.rectangle([cx + 12, cyy - 38, cx + 36, cyy - 14], outline=(10, 45, 107, 255), width=5); d.rectangle([cx - 12, cyy + 14, cx + 12, cyy + 38], outline=(0, 123, 255, 255), width=5); d.line([(cx - 24, cyy - 14), (cx, cyy + 14), (cx + 24, cyy - 14)], fill=(10, 45, 107, 255), width=5)
         if ic == 'chart': d.line([(cx - 36, cyy - 38), (cx - 36, cyy + 36), (cx + 38, cyy + 36)], fill=(10, 45, 107, 255), width=6); d.line([(cx - 24, cyy + 18), (cx - 6, cyy), (cx + 8, cyy + 12), (cx + 34, cyy - 22)], fill=(0, 123, 255, 255), width=6)
         if ic == 'dia': d.polygon([(cx, cyy - 42), (cx + 42, cyy), (cx, cyy + 42), (cx - 42, cyy)], outline=(10, 45, 107, 255)); d.polygon([(cx, cyy - 42), (cx + 42, cyy), (cx, cyy + 42), (cx - 42, cyy)], outline=(10, 45, 107, 255), width=6); d.polygon([(cx, cyy - 18), (cx + 18, cyy), (cx, cyy + 18), (cx - 18, cyy)], outline=(0, 123, 255, 255), width=5)
-        d.text((x0 + 136, cy - 36), t, font=fb, fill=(10, 45, 107, 255)); d.text((x0 + 136, cy + 6), s, font=fr, fill=(107, 114, 128, 255))
+        d.text((x0 + 136, cy - 42), t, font=fb, fill=(10, 45, 107, 255)); d.text((x0 + 136, cy + 8), s, font=fr, fill=(107, 114, 128, 255))
         if i: d.line([(i * cw - 6, cy - 55), (i * cw - 6, cy + 55)], fill=(201, 211, 230, 255), width=3)
     im.save(f'{TMP}/strip.png'); return f'{TMP}/strip.png'
 
