@@ -146,27 +146,41 @@ def page_full(prs, pg, n):
     txt(s, MX, 284, CW, 4, 'Available in various sizes, materials and specifications as per requirement.', 7, G7, name='Note')
     return s
 
+def make_promises_png():
+    from PIL import ImageDraw, ImageFont
+    W, H = 2362, 189; im = Image.new('RGBA', (W, H), (255, 255, 255, 0)); d = ImageDraw.Draw(im)
+    fb = ImageFont.truetype(os.path.expanduser('~/.fonts/Montserrat-Bold.ttf'), 31)
+    items = [('Quality Products', 'award'), ('Reliable Supply', 'truck'), ('Competitive Solutions', 'gear'), ('Customer Satisfaction', 'hand')]
+    cw = W / 4
+    for i, (t, ic) in enumerate(items):
+        x0 = i * cw + 16; cy = H // 2; r = 54
+        d.ellipse([x0, cy - r, x0 + 2 * r, cy + r], outline=(0, 123, 255, 255), width=6)
+        g = Image.open(ROOT + f'/catalog/assets/icons/promises/{ic}-navy.png').convert('RGBA').resize((70, 70), Image.LANCZOS)
+        im.paste(g, (int(x0 + r - 35), int(cy - 35)), g)
+        d.text((x0 + 2 * r + 16, cy - 19), t, font=fb, fill=(10, 45, 107, 255))
+        if i: d.line([(i * cw - 6, cy - 55), (i * cw - 6, cy + 55)], fill=(201, 211, 230, 255), width=3)
+    p = f'{D.TMP}/promises.png'; im.save(p); return p
+
 def strip(s, y):
-    s.shapes.add_picture(make_strip_png(), mm(MX), mm(y), mm(CW), mm(CW * 189 / 2362)).name = 'Four promises'
+    s.shapes.add_picture(make_promises_png(), mm(MX), mm(y), mm(CW), mm(CW * 189 / 2362)).name = 'Four promises'
 
 def cover(prs):
     s = new_slide(prs)
     poly(s, [(150, 0), (210, 0), (210, 46)], NAVY); poly(s, [(188, 0), (210, 0), (210, 24)], BLUE)
     s.shapes.add_picture(f'{D.TMP}/hlogo.png', mm(MX), mm(15), height=mm(26)).name = 'Logo'
     over(s, MX, 50, 100, 'Product catalogue')
-    txt(s, MX, 57, 150, 28, 'Industrial Hardware &\nEngineering Supplies', 27, NAVY, True, name='Cover title', ls=1.1)
-    txt(s, MX, 87, 150, 6, CO['desc'], 12, G7, name='Tagline')
+    txt(s, MX, 57, 150, 28, 'Industrial Hardware Supplies &\nEngineering Solutions', 24, NAVY, True, name='Cover title', ls=1.1)
     f = [i for i in I if i['page'] == 0 and i['file'] and 'image2' in i['file']][0]
-    hp = s.shapes.add_picture(img(f['file'], 1800), 0, mm(95), mm(PW), mm(112)); hp.name = 'Cover products'; hp.crop_top = 0.04; hp.crop_bottom = 0.1136
-    strip(s, 211)
-    rect(s, 0, 229, PW, 68, NAVY, name='Contact band')
+    s.shapes.add_picture(img(f['file'], 1800), 0, mm(88), mm(PW), mm(132)).name = 'Cover products'
+    strip(s, 223)
+    rect(s, 0, 240, PW, 57, NAVY, name='Contact band')
     rows = [('user', 'CONTACT', CO['owner']), ('phone', 'PHONE', CO['phone']), ('mail', 'EMAIL', CO['email']), ('web', 'WEB', CO['web']), ('gst', 'GSTIN', CO['gstin']),
             ('pin', 'ADDRESS', '201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road,\nAhmedabad – 380001, Gujarat, India.')]
-    y = 236
+    y = 245.5
     for ic, lab, val in rows:
         lines = val.count('\n') + 1
         icon_pic(s, ic, 'white', mm(MX), mm(y + 0.3), mm(4.6)); over(s, MX + 8, y + 0.8, 24, lab, STEEL); txt(s, MX + 34, y, 150, 5.5 * lines, val, 10, WHITE, False, name=lab.title())
-        y += 7.4 if lines == 1 else 12
+        y += 7.0 if lines == 1 else 12
     return s
 
 def about(prs, n):
