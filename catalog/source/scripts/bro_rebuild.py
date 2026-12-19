@@ -57,10 +57,10 @@ def new_slide(prs): return prs.slides.add_slide(prs.slide_layouts[6])
 
 def header(s, n):
     s.shapes.add_picture(f'{D.TMP}/hlogo.png', mm(MX), mm(8), height=mm(12.5)).name = 'Logo'
-    items = [('phone', CO['phone']), ('mail', CO['email']), ('web', CO['web'])]
+    items = [('user', CO['owner']), ('phone', CO['phone']), ('mail', CO['email'])]
     xr = PW - MX
     for k, (ic, t) in enumerate(items):
-        y = 7.5 + k * 5; w = text_w(t, 8) / M
+        y = 7.5 + k * 5; w = text_w(t, 8, True) / M
         txt(s, xr - w - 1, y, w + 2, 4.4, t, 8, NAVY, True, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, 'Header contact')
         icon_pic(s, ic, 'blue', mm(xr - w - 6.2), mm(y + 0.5), mm(3.4))
     rect(s, MX, 23.5, CW, 0.3, STEEL, name='Header rule')
@@ -69,10 +69,10 @@ def header(s, n):
 def footer(s, n):
     rect(s, 0, 289, PW, 8, NAVY, name='Footer band')
     icon_pic(s, 'web', 'white', mm(MX), mm(290.8), mm(4.4))
-    txt(s, MX + 6, 289, 70, 8, CO['web'], 7.5, WHITE, False, PP_ALIGN.LEFT, MSO_ANCHOR.MIDDLE, 'Footer web')
+    txt(s, MX + 6, 289, 70, 8, CO['web'], 8, WHITE, True, PP_ALIGN.LEFT, MSO_ANCHOR.MIDDLE, 'Footer web')
     txt(s, PW / 2 - 10, 289, 20, 8, f'{n:02d}', 8, WHITE, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, 'Page number')
-    g = 'GSTIN ' + CO['gstin']; gw = text_w(g, 7.5) / M + 2
-    txt(s, PW - MX - gw, 289, gw, 8, g, 7.5, WHITE, False, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, 'Footer GSTIN')
+    g = 'GSTIN ' + CO['gstin']; gw = text_w(g, 8, True) / M + 2
+    txt(s, PW - MX - gw, 289, gw, 8, g, 8, WHITE, True, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, 'Footer GSTIN')
     icon_pic(s, 'gst', 'white', mm(PW - MX - gw - 6), mm(290.8), mm(4.4))
 
 def h1(s, t, y=29, size=20):
@@ -150,7 +150,7 @@ def make_promises_png():
     from PIL import ImageDraw, ImageFont
     W, H = 2362, 189; im = Image.new('RGBA', (W, H), (255, 255, 255, 0)); d = ImageDraw.Draw(im)
     fb = ImageFont.truetype(os.path.expanduser('~/.fonts/Montserrat-Bold.ttf'), 40)
-    items = [('Quality\nProducts', 'award'), ('Reliable\nSupply', 'truck'), ('Competitive\nSolutions', 'gear'), ('Customer\nSatisfaction', 'hand')]
+    items = [('Quality\nProducts', 'award'), ('Established\nBrands', 'star'), ('Reliable\nSupply', 'truck'), ('Customer\nSatisfaction', 'hand')]
     cw = W / 4
     for i, (t, ic) in enumerate(items):
         x0 = i * cw + 16; cy = H // 2; r = 54
@@ -187,24 +187,26 @@ def cover(prs):
 def about(prs, n):
     s = new_slide(prs); header(s, n)
     txt(s, MX, 29, 90, 10, 'ABOUT US', 20, NAVY, True, name='Page title'); rect(s, MX, 38.2, 14, 0.8, BLUE)
-    txt(s, MX, 43, 88, 40, 'We are an Ahmedabad-based supplier of industrial products, engineering components and maintenance supplies. From a single hose fitting to a full project list, we source what plants, workshops and contractors need from established brands, with clear quotes and quick replies.', 9.5, G7, name='About text', ls=1.3)
+    txt(s, MX, 43, 88, 40, 'Metrix Enterprises is an Ahmedabad-based supplier of industrial products. We source hoses, pipes, valves, fasteners, bearings, tools, safety and maintenance supplies from established brands for factories, workshops and contractors. Tell us what you need, and we reply with a clear quote for the right product, size and material.', 9.5, G7, name='About text', ls=1.3)
     over(s, 108, 29.5, 90, 'Brands we supply', NAVY)
     for i, b in enumerate(WALL):
         c, r = i % 5, i // 5; add_logo(s, b, mm(108 + c * 18.1), mm(35 + r * 10.2), mm(16.4), mm(8.6), pad=mm(0.8), fill=WHITE, line=STEEL)
-    cards = [('award', 'Established brands', 'Parker, SKF, Festo and more'), ('gear', 'Complete range', '20 categories from one supplier'), ('truck', 'Reliable supply', 'Clear quotes, quick replies')]
-    for i, (ic, t, sub) in enumerate(cards):
-        x = MX + i * 63; rect(s, x, 86.5, 60, 13, MIST, r=2, name='Card')
-        s.shapes.add_picture(ROOT + f'/catalog/assets/icons/promises/{ic}-navy.png', mm(x + 3), mm(89), mm(8), mm(8)).name = 'Icon'
-        txt(s, x + 14, 88.5, 44, 4.5, t, 8.5, NAVY, True); txt(s, x + 14, 93.3, 44, 4, sub, 7, G7)
-    txt(s, MX, 103, CW, 8, 'OUR PRODUCT RANGE', 14, NAVY, True, name='Section title')
-    txt(s, MX, 111, CW, 4, 'Available in various sizes, materials and specifications as per requirement.', 7, G7)
+    over(s, MX, 84.5, 90, 'How we work', NAVY)
+    steps = [('Share your need', 'Send a list, drawing or sample'), ('Get a clear quote', 'Brand, size and price in writing'), ('Confirm your order', 'We source the exact product'), ('Receive supply', 'Delivered to your site')]
+    sw = (CW - 3 * 4) / 4
+    for i, (t, sub) in enumerate(steps):
+        x = MX + i * (sw + 4); rect(s, x, 89, sw, 14, MIST, r=2, name='Step card')
+        c = rect(s, x + 3, 92, 8, 8, NAVY, r=4, name='Step number'); txt(s, x + 3, 92, 8, 8, str(i + 1), 9, WHITE, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, 'Step no.')
+        txt(s, x + 13.5, 90.8, sw - 14.5, 4.5, t, 8, NAVY, True); txt(s, x + 13.5, 95.6, sw - 14.5, 6, sub, 6.5, G7, ls=1.1)
+    txt(s, MX, 106, CW, 8, 'OUR PRODUCT RANGE', 14, NAVY, True, name='Section title')
+    txt(s, MX, 114, CW, 4, 'Available in various sizes, materials and specifications as per requirement.', 7, G7)
     labs = ['Industrial hoses & accessories', 'Pipes & pipe fittings', 'Valves & flow control', 'Pneumatic fittings', 'Fasteners & fixings', 'Gaskets & sealing', 'Bearings & linear motion', 'Lifting products',
             'Hand tools & sets', 'Welding consumables', 'Power tools', 'Air tools', 'Castor wheels', 'Safety products & PPE', 'Lubricants & maintenance', 'Measuring instruments',
             'Power transmission', 'Hydraulic components', 'Cutting tools', 'Rubber & PTFE products']
     ims = sorted([i for i in I if i['page'] == 1 and 110 < i['y'] < 230 and i['name'].startswith('Product')], key=lambda i: (round(i['y'] / 25), i['x']))
     assert len(ims) == 20, len(ims)
     tl = [dict(label=l, file=i['file']) for l, i in zip(labs, ims)]
-    yb = tiles(s, tl, MX, 116.5, CW, 5, 22.5, 3.6, 6.5, 7)
+    yb = tiles(s, tl, MX, 119.5, CW, 5, 21.5, 3.6, 6.5, 7)
     txt(s, MX, 250, CW, 8, 'INDUSTRIES WE SERVE', 14, NAVY, True, name='Section title')
     inds = ['Chemical', 'Pharmaceutical', 'Food & Dairy', 'Engineering', 'Manufacturing', 'Fabrication', 'Construction', 'Maintenance']
     for i, t in enumerate(inds):
