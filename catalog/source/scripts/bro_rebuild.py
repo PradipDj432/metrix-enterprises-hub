@@ -1,12 +1,12 @@
 """Rebuild the brother's flattened Word catalogue as a clean, editable, brand-kit PPTX (A4, Montserrat, brand grid).
 Needs /tmp/bro/model.json, items.json, texts.json and /tmp/bro/x (unzipped docx) -- see references/brother-catalogue/.
-Run: python3 bro_rebuild.py  -> /tmp/bro/out/metrix-catalogue-v5-4.pptx"""
+Run: python3 bro_rebuild.py  -> /tmp/bro/out/metrix-catalogue-v5-5.pptx"""
 import os, sys, json
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import dk_rebrand as D
 from dk_rebrand import *
-SRCD = os.environ.get('BRO', '/tmp/bro'); OUTF = SRCD + '/out/metrix-catalogue-v5-4.pptx'; os.makedirs(SRCD + '/out', exist_ok=True)
+SRCD = os.environ.get('BRO', '/tmp/bro'); OUTF = SRCD + '/out/metrix-catalogue-v5-5.pptx'; os.makedirs(SRCD + '/out', exist_ok=True)
 M = 36000
 def mm(v): return int(v * M)
 MODEL = json.load(open(SRCD + '/model.json')); I = json.load(open(SRCD + '/items.json')); T = json.load(open(SRCD + '/texts.json'))
@@ -43,15 +43,21 @@ def poly(s, pts, fill):
     fb.add_line_segments([(mm(a), mm(b)) for a, b in pts[1:]], close=True)
     sh = fb.convert_to_shape(); sh.fill.solid(); sh.fill.fore_color.rgb = fill; sh.line.fill.background(); sh.shadow.inherit = False; return sh
 
-def txt(s, x, y, w, h, t, size=7, color=G7, bold=False, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, name=None, ls=None):
+def txt(s, x, y, w, h, t, size=7, color=G7, bold=False, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, name=None, ls=None, link=None):
     tb = add_text(s, mm(x), mm(y), mm(w), mm(h), [(t, {})], size=size, color=color, bold=bold, align=align, anchor=anchor, name=name)
     if ls: tb.text_frame.paragraphs[0].line_spacing = ls
+    if link: tb.click_action.hyperlink.address = link
     return tb
 
 def over(s, x, y, w, t, color=BLUE, align=PP_ALIGN.LEFT):
     tb = txt(s, x, y, w, 3, t.upper(), 6.5, color, True, align)
     for r in tb.text_frame.paragraphs[0].runs: r._r.get_or_add_rPr().set('spc', '90')
     return tb
+
+WEB = 'https://' + CO['web']; TEL = 'tel:+916352471043'; MAIL = 'mailto:' + CO['email']
+WA = 'https://wa.me/916352471043'
+def link_for(ic):
+    return {'phone': WA, 'mail': MAIL, 'web': WEB}.get(ic)
 
 def new_slide(prs): return prs.slides.add_slide(prs.slide_layouts[6])
 
@@ -63,7 +69,7 @@ def header(s, n):
     xr = PW - MX
     for k, (ic, t) in enumerate(items):
         y = 7.5 + k * 5; w = tw(t, 8)
-        txt(s, xr - w - 2, y, w + 2, 4.4, t, 8, NAVY, True, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, 'Header contact')
+        txt(s, xr - w - 2, y, w + 2, 4.4, t, 8, NAVY, True, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, 'Header contact', link=link_for(ic))
         icon_pic(s, ic, 'blue', mm(xr - w - 1.4 - 4), mm(y + 0.2), mm(4))
     rect(s, MX, 23.5, CW, 0.3, STEEL, name='Header rule')
     footer(s, n)
@@ -71,7 +77,7 @@ def header(s, n):
 def footer(s, n):
     rect(s, 0, 289, PW, 8, NAVY, name='Footer band')
     icon_pic(s, 'web', 'white', mm(MX), mm(291), mm(4))
-    txt(s, MX + 5.4, 289, 70, 8, CO['web'], 8, WHITE, True, PP_ALIGN.LEFT, MSO_ANCHOR.MIDDLE, 'Footer web')
+    txt(s, MX + 5.4, 289, 70, 8, CO['web'], 8, WHITE, True, PP_ALIGN.LEFT, MSO_ANCHOR.MIDDLE, 'Footer web', link=WEB)
     txt(s, PW / 2 - 10, 289, 20, 8, f'{n:02d}', 8, WHITE, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, 'Page number')
     g = 'GSTIN ' + CO['gstin']; gw = tw(g, 8)
     txt(s, PW - MX - gw - 2, 289, gw + 2, 8, g, 8, WHITE, True, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, 'Footer GSTIN')
@@ -93,7 +99,7 @@ def tiles(s, tl, x, y, cw, cols, th, gap, lab_h, lsize):
         c, r = i % cols, i // cols; tx = x + c * (tw + gap); ty = y + r * (th + lab_h + gap)
         rect(s, tx, ty, tw, th, WHITE, STEEL, r=1.2, name='Tile')
         if t.get('file'): fit(s, img(t['file']), tx + 1, ty + 1, tw - 2, th - 2).name = 'Product ' + t['label']
-        txt(s, tx - 0.5, ty + th + 0.8, tw + 1, lab_h, t['label'], lsize, LABEL, True, PP_ALIGN.CENTER, name='Label')
+        txt(s, tx - 0.5, ty + th + 0.8, tw + 1, lab_h, fixname(t['label']), lsize, LABEL, True, PP_ALIGN.CENTER, name='Label')
     rows = (len(tl) + cols - 1) // cols
     return y + rows * (th + lab_h + gap) - gap
 
@@ -113,6 +119,10 @@ def brands_for(title):
         if k in t: return BR[v]
     return []
 
+def fixname(t):
+    return t.replace('arrestor', 'arrester')
+TITLE_FIX = {'Castor & Industrial Wheels': 'Castors, Wheels & Material Handling', 'Lifting & Rigging': 'Lifting & Rigging Equipment'}
+
 def page_two_col(prs, pg, n):
     s = new_slide(prs); d = MODEL[str(pg)]; header(s, n); h1(s, d['title'])
     y0 = 43; colw = 90; gx = CW - 2 * colw; secs = d['secs']
@@ -129,8 +139,8 @@ def page_two_col(prs, pg, n):
             txt(s, x + c * 45, ya + 4.2 + r * 3.4, 44, 3.4, '• ' + a, 7, G7, name='Additional product')
         ym = ya + 4.2 + 5 * 3.4 + 3
         over(s, x, ym, colw, 'Materials'); txt(s, x, ym + 4, colw, 6.5, sc['mat'], 7, G7, name='Materials')
-        yb = ym + 12; over(s, x, yb, colw, 'Brands we supply'); logos_row(s, brands_for(sc['title']), x, yb + 4, 7.2, 17, 2)
-    txt(s, MX, 281, CW, 4, 'Available in various sizes, materials and specifications as per requirement.', 7, G7, name='Note')
+        yb = ym + 12; over(s, x, yb, colw, 'Brands we supply'); logos_row(s, brands_for(sc['title']), x, yb + 4, 8.4, 19.5, 2)
+    txt(s, MX, 281, CW, 4, 'Product images are for illustration. Actual products, specifications, brands and models may vary with requirement and availability.', 6.5, G7, name='Note')
     return s
 
 def page_full(prs, pg, n):
@@ -140,12 +150,12 @@ def page_full(prs, pg, n):
     th = min((pitch - 9.2 - 2 * lab - 1.8 - 3.5) / 2, 19)
     for i, sc in enumerate(secs):
         y = y0 + i * pitch
-        txt(s, MX, y, 110, 6, sc['title'], 11, NAVY, True, name='Section title')
+        txt(s, MX, y, 110, 6, TITLE_FIX.get(sc['title'], sc['title']), 11, NAVY, True, name='Section title')
         bl = brands_for(sc['title'])
         if bl: logos_row(s, bl, PW - MX, y - 0.3, 6.4, 15, 2, right=True)
         rect(s, MX, y + 6.8, CW, 0.25, STEEL)
         tiles(s, sc['tiles'], MX, y + 9.2, CW, 6, th, 1.8, lab, 6.5)
-    txt(s, MX, 284, CW, 4, 'Available in various sizes, materials and specifications as per requirement.', 7, G7, name='Note')
+    txt(s, MX, 284, CW, 4, 'Product images are for illustration. Actual products, specifications, brands and models may vary with requirement and availability.', 6.5, G7, name='Note')
     return s
 
 def make_promises_png():
@@ -182,19 +192,20 @@ def cover(prs):
     y = 245.5
     for ic, lab, val in rows:
         lines = val.count('\n') + 1
-        icon_pic(s, ic, 'white', mm(MX), mm(y + 0.2), mm(4.8)); txt(s, MX + 7.5, y, 24, 5.5, lab, 10, STEEL, True, name=lab.title() + ' label'); txt(s, MX + 32, y, 150, 5.5 * lines, val, 10, WHITE, True, name=lab.title())
+        icon_pic(s, ic, 'white', mm(MX), mm(y + 0.2), mm(4.8)); txt(s, MX + 7.5, y, 24, 5.5, lab, 10, STEEL, True, name=lab.title() + ' label'); txt(s, MX + 32, y, 150, 5.5 * lines, val, 10, WHITE, True, name=lab.title(), link=link_for(ic))
         y += 7.0 if lines == 1 else 12
     return s
 
 def about(prs, n):
     s = new_slide(prs); header(s, n)
     txt(s, MX, 29, 90, 10, 'ABOUT US', 20, NAVY, True, name='Page title'); rect(s, MX, 38.2, 14, 0.8, BLUE)
-    txt(s, MX, 43, 88, 40, 'Metrix Enterprises is an Ahmedabad-based supplier of industrial products. We source hoses, pipes, valves, fasteners, bearings, tools, safety and maintenance supplies from established brands for factories, workshops and contractors. Tell us what you need, and we reply with a clear quote for the right product, size and material.', 9, G7, name='About text', ls=1.3)
+    txt(s, MX, 43, 88, 40, 'Metrix Enterprises is an Ahmedabad-based supplier of industrial products. We serve factories, manufacturing units, workshops and contractors, sourcing hoses, pipes, valves, fasteners, bearings, tools, safety and maintenance supplies from established manufacturers and suppliers. Share your BOQ, drawing, sample or specification, and we reply with a clear quotation.', 9, G7, name='About text', ls=1.3)
     over(s, 108, 29.5, 90, 'Brands we supply', NAVY)
+    txt(s, 108, 76.5, 90, 7, 'Products sourced from established manufacturers and suppliers, subject to availability.', 6.5, G7, name='Brand note')
     for i, b in enumerate(WALL):
         c, r = i % 5, i // 5; add_logo(s, b, mm(108 + c * 18.1), mm(35 + r * 10.2), mm(16.4), mm(8.6), pad=mm(0.8), fill=WHITE, line=STEEL)
     over(s, MX, 84.5, 90, 'How we work', NAVY)
-    steps = [('Share your need', 'Send a list, drawing or sample'), ('Get a clear quote', 'Brand, size and price in writing'), ('Confirm your order', 'We source the exact product'), ('Receive supply', 'Delivered to your site')]
+    steps = [('Share your BOQ', 'Purchase list, drawing or sample'), ('Get a clear quote', 'Brand, size and price in writing'), ('Confirm your order', 'We source the exact product'), ('Receive supply', 'We arrange the supply')]
     sw = (CW - 3 * 4) / 4
     for i, (t, sub) in enumerate(steps):
         x = MX + i * (sw + 4); rect(s, x, 89, sw, 14, MIST, r=2, name='Step card')
@@ -202,8 +213,8 @@ def about(prs, n):
         txt(s, x + 13.5, 90.8, sw - 14.5, 4.5, t, 8, NAVY, True); txt(s, x + 13.5, 95.6, sw - 14.5, 6, sub, 6.5, G7, ls=1.1)
     txt(s, MX, 106, CW, 8, 'OUR PRODUCT RANGE', 14, NAVY, True, name='Section title')
     txt(s, MX, 114, CW, 4, 'Available in various sizes, materials and specifications as per requirement.', 7, G7)
-    labs = ['Industrial hoses & accessories', 'Pipes & pipe fittings', 'Valves & flow control', 'Pneumatic fittings', 'Fasteners & fixings', 'Gaskets & sealing', 'Bearings & linear motion', 'Lifting products',
-            'Hand tools & sets', 'Welding consumables', 'Power tools', 'Air tools', 'Castor wheels', 'Safety products & PPE', 'Lubricants & maintenance', 'Measuring instruments',
+    labs = ['Industrial hoses & accessories', 'Pipes & pipe fittings', 'Valves & flow control', 'Pneumatic products & components', 'Fasteners & fixings', 'Gaskets, seals & jointing solutions', 'Bearings & linear motion', 'Lifting & rigging equipment',
+            'Hand tools & sets', 'Welding products & consumables', 'Power tools', 'Air tools', 'Castors, wheels & material handling', 'Safety products & PPE', 'Lubricants & maintenance products', 'Measuring instruments & gauges',
             'Power transmission', 'Hydraulic components', 'Cutting tools', 'Rubber & PTFE products']
     ims = sorted([i for i in I if i['page'] == 1 and 110 < i['y'] < 230 and i['name'].startswith('Product')], key=lambda i: (round(i['y'] / 25), i['x']))
     assert len(ims) == 20, len(ims)
@@ -229,8 +240,8 @@ def contact(prs, n):
         rect(s, x, y, cw, 40, WHITE, STEEL, r=2, name='Card'); fit(s, img(im['file']), x + 1.5, y + 1.5, cw - 3, 24).name = 'Card image'
         txt(s, x + 2.5, y + 27.5, cw - 5, 4, a, 9, NAVY, True); txt(s, x + 2.5, y + 32.5, cw - 5, 4, b, 7, G7)
     rect(s, MX, 153, CW, 26, NAVY, r=2, name='Banner')
-    txt(s, MX + 6, 157, CW - 12, 8, 'Can’t find what you need?', 14, WHITE, True)
-    txt(s, MX + 6, 166, CW - 12, 10, 'Share your drawing, sample or technical requirement with us.\nWe can source industrial products according to your needs.', 9, WHITE, ls=1.3)
+    txt(s, MX + 6, 157, CW - 12, 8, 'Need an industrial product quotation?', 14, WHITE, True)
+    txt(s, MX + 6, 166, CW - 12, 10, 'Share your BOQ, purchase list, drawing, sample or technical specification with us.\nWe review your requirement and send a quotation based on specification, brand and availability.', 9, WHITE, ls=1.3)
     txt(s, MX, 184, 80, 8, 'CONTACT US', 14, NAVY, True, name='Section title')
     rows = [('user', 'CONTACT PERSON', CO['owner']), ('phone', 'PHONE / WHATSAPP', CO['phone']), ('mail', 'EMAIL', CO['email']), ('web', 'WEBSITE', CO['web']), ('gst', 'GSTIN', CO['gstin']),
             ('pin', 'ADDRESS', 'Shop No. 202, 2nd Floor, R.B. House, Khatri Pole,\nOpp. Pada Pole, Gandhi Road, Ahmedabad – 380001, Gujarat, India.')]
@@ -238,10 +249,15 @@ def contact(prs, n):
     for ic, lab, v in rows:
         over(s, MX + 7, y, 90, lab, BLUE); lines = v.count('\n') + 1
         icon_pic(s, ic, 'blue', mm(MX), mm(y + 3.8), mm(4.6))
-        txt(s, MX + 7, y + 3.6, 135, 5 * lines, v, 10, NAVY, True); rect(s, MX + 7, y + 3.6 + 5.2 * lines + 0.4, 122, 0.2, STEEL)
+        txt(s, MX + 7, y + 3.6, 135, 5 * lines, v, 10, NAVY, True, link=link_for(ic)); rect(s, MX + 7, y + 3.6 + 5.2 * lines + 0.4, 122, 0.2, STEEL)
         y += 5.2 * lines + 7
-    qr = make_qr_png(); s.shapes.add_picture(qr, mm(148), mm(196), mm(44), mm(44)).name = 'WhatsApp QR'
-    txt(s, 148, 241.5, 44, 4, 'Scan to chat on WhatsApp', 7, G7, False, PP_ALIGN.CENTER)
+    import qrcode
+    from urllib.parse import quote
+    q = qrcode.QRCode(border=1, box_size=20, error_correction=qrcode.constants.ERROR_CORRECT_M)
+    q.add_data(WA + '?text=' + quote('Hello Metrix Enterprises, I would like a quotation for the following products:')); q.make(fit=True)
+    q.make_image(fill_color='#0A2D6B', back_color='white').save(f'{D.TMP}/qr2.png')
+    qp = s.shapes.add_picture(f'{D.TMP}/qr2.png', mm(148), mm(196), mm(44), mm(44)); qp.name = 'WhatsApp QR'; qp.click_action.hyperlink.address = WA
+    txt(s, 148, 241.5, 44, 4, 'Scan to send your BOQ on WhatsApp', 7, G7, False, PP_ALIGN.CENTER)
     strip(s, 272)
     return s
 
