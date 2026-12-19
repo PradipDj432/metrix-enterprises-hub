@@ -1,16 +1,16 @@
 """Rebuild the brother's flattened Word catalogue as a clean, editable, brand-kit PPTX (A4, Montserrat, brand grid).
 Needs /tmp/bro/model.json, items.json, texts.json and /tmp/bro/x (unzipped docx) -- see references/brother-catalogue/.
-Run: python3 bro_rebuild.py  -> /tmp/bro/out/metrix-catalogue-v5-2.pptx"""
+Run: python3 bro_rebuild.py  -> /tmp/bro/out/metrix-catalogue-v5-3.pptx"""
 import os, sys, json
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import dk_rebrand as D
 from dk_rebrand import *
-SRCD = os.environ.get('BRO', '/tmp/bro'); OUTF = SRCD + '/out/metrix-catalogue-v5-2.pptx'; os.makedirs(SRCD + '/out', exist_ok=True)
+SRCD = os.environ.get('BRO', '/tmp/bro'); OUTF = SRCD + '/out/metrix-catalogue-v5-3.pptx'; os.makedirs(SRCD + '/out', exist_ok=True)
 M = 36000
 def mm(v): return int(v * M)
 MODEL = json.load(open(SRCD + '/model.json')); I = json.load(open(SRCD + '/items.json')); T = json.load(open(SRCD + '/texts.json'))
-G7 = RGBColor(0x4B, 0x50, 0x5A); STEEL = RGBColor(0xC9, 0xD3, 0xE6); MIST = RGBColor(0xEA, 0xF2, 0xFF); WHITE = RGBColor(255, 255, 255)
+G7 = RGBColor(0x30, 0x33, 0x3A); STEEL = RGBColor(0xC9, 0xD3, 0xE6); MIST = RGBColor(0xEA, 0xF2, 0xFF); WHITE = RGBColor(255, 255, 255)
 MX = 12; CW = 186; PW = 210; PH = 297
 def L(o): return ''.join(r['t'] for r in o['runs'])
 
@@ -91,7 +91,7 @@ def tiles(s, tl, x, y, cw, cols, th, gap, lab_h, lsize):
         c, r = i % cols, i // cols; tx = x + c * (tw + gap); ty = y + r * (th + lab_h + gap)
         rect(s, tx, ty, tw, th, WHITE, STEEL, r=1.2, name='Tile')
         if t.get('file'): fit(s, img(t['file']), tx + 1, ty + 1, tw - 2, th - 2).name = 'Product ' + t['label']
-        txt(s, tx - 0.5, ty + th + 0.8, tw + 1, lab_h, t['label'], lsize, G7, False, PP_ALIGN.CENTER, name='Label')
+        txt(s, tx - 0.5, ty + th + 0.8, tw + 1, lab_h, t['label'], lsize, NAVY, True, PP_ALIGN.CENTER, name='Label')
     rows = (len(tl) + cols - 1) // cols
     return y + rows * (th + lab_h + gap) - gap
 
@@ -124,9 +124,9 @@ def page_two_col(prs, pg, n):
         add = sc['add']; half = (len(add) + 1) // 2
         for j, a in enumerate(add):
             c, r = divmod(j, half) if half else (0, 0)
-            txt(s, x + c * 45, ya + 4.2 + r * 3.4, 44, 3.4, '• ' + a, 6.5, G7, name='Additional product')
+            txt(s, x + c * 45, ya + 4.2 + r * 3.4, 44, 3.4, '• ' + a, 7, G7, name='Additional product')
         ym = ya + 4.2 + 5 * 3.4 + 3
-        over(s, x, ym, colw, 'Materials'); txt(s, x, ym + 4, colw, 6.5, sc['mat'], 6.5, G7, name='Materials')
+        over(s, x, ym, colw, 'Materials'); txt(s, x, ym + 4, colw, 6.5, sc['mat'], 7, G7, name='Materials')
         yb = ym + 12; over(s, x, yb, colw, 'Brands we supply'); logos_row(s, brands_for(sc['title']), x, yb + 4, 7.2, 17, 2)
     txt(s, MX, 281, CW, 4, 'Available in various sizes, materials and specifications as per requirement.', 7, G7, name='Note')
     return s
@@ -149,15 +149,15 @@ def page_full(prs, pg, n):
 def make_promises_png():
     from PIL import ImageDraw, ImageFont
     W, H = 2362, 189; im = Image.new('RGBA', (W, H), (255, 255, 255, 0)); d = ImageDraw.Draw(im)
-    fb = ImageFont.truetype(os.path.expanduser('~/.fonts/Montserrat-Bold.ttf'), 31)
-    items = [('Quality Products', 'award'), ('Reliable Supply', 'truck'), ('Competitive Solutions', 'gear'), ('Customer Satisfaction', 'hand')]
+    fb = ImageFont.truetype(os.path.expanduser('~/.fonts/Montserrat-Bold.ttf'), 40)
+    items = [('Quality\nProducts', 'award'), ('Reliable\nSupply', 'truck'), ('Competitive\nSolutions', 'gear'), ('Customer\nSatisfaction', 'hand')]
     cw = W / 4
     for i, (t, ic) in enumerate(items):
         x0 = i * cw + 16; cy = H // 2; r = 54
         d.ellipse([x0, cy - r, x0 + 2 * r, cy + r], outline=(0, 123, 255, 255), width=6)
         g = Image.open(ROOT + f'/catalog/assets/icons/promises/{ic}-navy.png').convert('RGBA').resize((70, 70), Image.LANCZOS)
         im.paste(g, (int(x0 + r - 35), int(cy - 35)), g)
-        d.text((x0 + 2 * r + 16, cy - 19), t, font=fb, fill=(10, 45, 107, 255))
+        d.multiline_text((x0 + 2 * r + 16, cy - 47), t, font=fb, fill=(10, 45, 107, 255), spacing=6)
         if i: d.line([(i * cw - 6, cy - 55), (i * cw - 6, cy + 55)], fill=(201, 211, 230, 255), width=3)
     p = f'{D.TMP}/promises.png'; im.save(p); return p
 
@@ -168,14 +168,15 @@ def cover(prs):
     s = new_slide(prs)
     poly(s, [(150, 0), (210, 0), (210, 46)], NAVY); poly(s, [(188, 0), (210, 0), (210, 24)], BLUE)
     s.shapes.add_picture(f'{D.TMP}/hlogo.png', mm(MX), mm(15), height=mm(26)).name = 'Logo'
-    over(s, MX, 50, 100, 'Product catalogue')
-    txt(s, MX, 57, 150, 28, 'Industrial Hardware Supplies &\nEngineering Solutions', 24, NAVY, True, name='Cover title', ls=1.1)
+    txt(s, MX, 49, 170, 20, 'Industrial Hardware Supplies &\nEngineering Solutions', 21, NAVY, True, name='Cover title', ls=1.1)
+    pc = txt(s, MX, 72, 170, 7, 'PRODUCT CATALOGUE', 14, BLUE, True, name='Product catalogue')
+    for r_ in pc.text_frame.paragraphs[0].runs: r_._r.get_or_add_rPr().set('spc', '200')
     f = [i for i in I if i['page'] == 0 and i['file'] and 'image2' in i['file']][0]
     s.shapes.add_picture(img(f['file'], 1800), 0, mm(88), mm(PW), mm(132)).name = 'Cover products'
     strip(s, 223)
     rect(s, 0, 240, PW, 57, NAVY, name='Contact band')
     rows = [('user', 'CONTACT', CO['owner']), ('phone', 'PHONE', CO['phone']), ('mail', 'EMAIL', CO['email']), ('web', 'WEB', CO['web']), ('gst', 'GSTIN', CO['gstin']),
-            ('pin', 'ADDRESS', '201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road,\nAhmedabad – 380001, Gujarat, India.')]
+            ('pin', 'ADDRESS', 'Shop No. 202, 2nd Floor, R.B. House, Khatri Pole,\nOpp. Pada Pole, Gandhi Road, Ahmedabad – 380001, Gujarat, India.')]
     y = 245.5
     for ic, lab, val in rows:
         lines = val.count('\n') + 1
@@ -186,12 +187,15 @@ def cover(prs):
 def about(prs, n):
     s = new_slide(prs); header(s, n)
     txt(s, MX, 29, 90, 10, 'ABOUT US', 20, NAVY, True, name='Page title'); rect(s, MX, 38.2, 14, 0.8, BLUE)
-    txt(s, MX, 43, 88, 40, ABOUT, 9, G7, name='About text', ls=1.35)
+    rect(s, MX, 43, 0.9, 38, BLUE, name='About accent')
+    tb = add_text(s, mm(MX + 4), mm(43), mm(84), mm(38), [('Metrix Enterprises supplies industrial products, engineering components and maintenance supplies from Ahmedabad. ', {'bold': True, 'color': NAVY}),
+        ('From a single hose fitting to a full project list, we source what plants, workshops and contractors need from trusted brands, and back it with clear quotes and quick replies.', {})], size=10, color=G7, name='About text')
+    tb.text_frame.paragraphs[0].line_spacing = 1.35
     over(s, 108, 29.5, 90, 'Brands we supply', NAVY)
     for i, b in enumerate(WALL):
         c, r = i % 5, i // 5; add_logo(s, b, mm(108 + c * 18.1), mm(35 + r * 10.2), mm(16.4), mm(8.6), pad=mm(0.8), fill=WHITE, line=STEEL)
-    for i, t in enumerate(['Industrial supplies', 'Engineering solutions', 'Maintenance supplies']):
-        x = MX + i * 63; rect(s, x, 87, 60, 8, MIST, r=2); txt(s, x, 87, 60, 8, t, 8, NAVY, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, 'Chip')
+    for i, t in enumerate(['Trusted brands', '20 product categories', 'Clear quotes, quick replies']):
+        x = MX + i * 63; rect(s, x, 87, 60, 9, NAVY, r=2); txt(s, x, 87, 60, 9, t, 9, WHITE, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, 'Chip')
     txt(s, MX, 101, CW, 8, 'OUR PRODUCT RANGE', 14, NAVY, True, name='Section title')
     txt(s, MX, 109, CW, 4, 'Available in various sizes, materials and specifications as per requirement.', 7, G7)
     labs = ['Industrial hoses & accessories', 'Pipes & pipe fittings', 'Valves & flow control', 'Pneumatic fittings', 'Fasteners & fixings', 'Gaskets & sealing', 'Bearings & linear motion', 'Lifting products',
@@ -225,12 +229,12 @@ def contact(prs, n):
     txt(s, MX + 6, 166, CW - 12, 10, 'Share your drawing, sample or technical requirement with us.\nWe can source industrial products according to your needs.', 9, WHITE, ls=1.3)
     txt(s, MX, 184, 80, 8, 'CONTACT US', 14, NAVY, True, name='Section title')
     rows = [('user', 'CONTACT PERSON', CO['owner']), ('phone', 'PHONE / WHATSAPP', CO['phone']), ('mail', 'EMAIL', CO['email']), ('web', 'WEBSITE', CO['web']), ('gst', 'GSTIN', CO['gstin']),
-            ('pin', 'ADDRESS', '201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road,\nAhmedabad – 380001, Gujarat, India.')]
+            ('pin', 'ADDRESS', 'Shop No. 202, 2nd Floor, R.B. House, Khatri Pole,\nOpp. Pada Pole, Gandhi Road, Ahmedabad – 380001, Gujarat, India.')]
     y = 192
     for ic, lab, v in rows:
         over(s, MX + 7, y, 90, lab, BLUE); lines = v.count('\n') + 1
         icon_pic(s, ic, 'blue', mm(MX), mm(y + 3.8), mm(4.6))
-        txt(s, MX + 7, y + 3.6, 105, 5 * lines, v, 10, NAVY, True); rect(s, MX + 7, y + 3.6 + 5.2 * lines + 0.4, 105, 0.2, STEEL)
+        txt(s, MX + 7, y + 3.6, 135, 5 * lines, v, 10, NAVY, True); rect(s, MX + 7, y + 3.6 + 5.2 * lines + 0.4, 122, 0.2, STEEL)
         y += 5.2 * lines + 7
     qr = make_qr_png(); s.shapes.add_picture(qr, mm(148), mm(196), mm(44), mm(44)).name = 'WhatsApp QR'
     txt(s, 148, 241.5, 44, 4, 'Scan to chat on WhatsApp', 7.5, G7, False, PP_ALIGN.CENTER)

@@ -91,7 +91,7 @@ pages['00-grid']=gridspec()
 # ================= REAL CONTENT (business.md, D-010) =================
 CO={'name':'Metrix Enterprises','desc':'Industrial Supplies and Engineering Solutions',
     'mob':'+91 63524 71043','mob_raw':'+916352471043','email':'themetrixenterprises@gmail.com',
-    'addr':['201, 2nd Floor, G.R. Complex, Khatri Pole,','Gandhi Road, Ahmedabad – 380001,','Gujarat, India'],
+    'addr':['Shop No. 202, 2nd Floor, R.B. House, Khatri Pole,','Opp. Pada Pole, Gandhi Road, Ahmedabad – 380001,','Gujarat, India'],
     'prop':'Mahesh Jaliya','gstin':'24COGPJ9918E1ZU','web':None}
 H2_VB=(1309.488,512.431)
 def logo2(kind,x,y,ink_w):
@@ -109,7 +109,7 @@ def qr_svg(data,size,fg=NAVY):
     m=q.get_matrix(); n=len(m)
     d=''.join(f'M{x} {y}h1v1h-1z' for y,r in enumerate(m) for x,v in enumerate(r) if v)
     return f'<svg viewBox="0 0 {n} {n}" style="width:{size}mm;height:{size}mm;display:block" shape-rendering="crispEdges"><path fill="{fg}" d="{d}"/></svg>'
-VCARD=f"BEGIN:VCARD\nVERSION:3.0\nN:Jaliya;Mahesh;;;\nFN:Mahesh Jaliya\nORG:Metrix Enterprises\nTEL;TYPE=CELL:{CO['mob_raw']}\nEMAIL:{CO['email']}\nADR;TYPE=WORK:;;201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road;Ahmedabad;Gujarat;380001;India\nEND:VCARD"
+VCARD=f"BEGIN:VCARD\nVERSION:3.0\nN:Jaliya;Mahesh;;;\nFN:Mahesh Jaliya\nORG:Metrix Enterprises\nTEL;TYPE=CELL:{CO['mob_raw']}\nEMAIL:{CO['email']}\nADR;TYPE=WORK:;;Shop No. 202, 2nd Floor, R.B. House, Khatri Pole, Opp. Pada Pole, Gandhi Road;Ahmedabad;Gujarat;380001;India\nEND:VCARD"
 
 def cover2(overlay=False):
     lg,lh=logo2('reversed-colour',M_IN,M_TOP,span(5))

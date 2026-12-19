@@ -19,7 +19,7 @@ NAVY2 = '#16418F'
 G900, G700, G100, G50 = '#30333A', '#4B505A', '#E1E3E6', '#F3F4F5'
 CO = {'name': 'Metrix Enterprises', 'desc': 'Industrial Supplies and Engineering Solutions',
       'mob': '+91 63524 71043', 'mob_raw': '+916352471043', 'email': 'themetrixenterprises@gmail.com',
-      'addr': ['201, 2nd Floor, G.R. Complex, Khatri Pole,', 'Gandhi Road, Ahmedabad – 380001,', 'Gujarat, India'],
+      'addr': ['Shop No. 202, 2nd Floor, R.B. House, Khatri Pole,', 'Opp. Pada Pole, Gandhi Road, Ahmedabad – 380001,', 'Gujarat, India'],
       'prop': 'Mahesh Jaliya', 'gstin': '24COGPJ9918E1ZU', 'web': 'www.metrixenterprises.com'}
 CAT = {c['id']: c for c in CATS}
 for i, c in enumerate(CATS): c['no'] = f'{i+1:02d}'
@@ -69,7 +69,7 @@ def qr_svg(data, size, fg=NAVY):
 WA = 'https://wa.me/916352471043'
 VCARD = ("BEGIN:VCARD\nVERSION:3.0\nN:Jaliya;Mahesh;;;\nFN:Mahesh Jaliya\nORG:Metrix Enterprises\n"
          f"TEL;TYPE=CELL:{CO['mob_raw']}\nEMAIL:{CO['email']}\n"
-         "ADR;TYPE=WORK:;;201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road;Ahmedabad;Gujarat;380001;India\nEND:VCARD")
+         "ADR;TYPE=WORK:;;Shop No. 202, 2nd Floor, R.B. House, Khatri Pole, Opp. Pada Pole, Gandhi Road;Ahmedabad;Gujarat;380001;India\nEND:VCARD")
 def ph(t): return f'<span class="ph">[{t}]</span>'
 def tel(t=None): return f'<a href="tel:{CO["mob_raw"]}">{t or CO["mob"]}</a>'
 def mail(t=None): return f'<a href="mailto:{CO["email"]}">{t or CO["email"]}</a>'
