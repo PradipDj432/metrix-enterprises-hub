@@ -11,8 +11,8 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 - **Decision:** Keep progress, decisions, business facts, backlog and the brand kit in `PradipDj432/metrix-enterprises-hub`, laid out like `aara-culture-hub`. It is storage only, not a site.
 
 ## D-002 — Work goes straight to `main`
-- **Date:** 2026-12-08 · **Status:** Proposed
-- **Decision:** Commit directly to `main` (no live site). Owner can switch to branches and pull requests any time.
+- **Date:** 2026-12-08 · **Status:** Accepted (owner confirmed 2026-12-12)
+- **Decision:** Commit and push directly to `main` only. No branches, pull requests or merges, because this repo is storage and not an app.
 
 ## D-003 — No secrets in the repo
 - **Date:** 2026-12-08 · **Status:** Accepted
@@ -73,29 +73,43 @@ A log of choices and why. Add new decisions at the bottom with the next number. 
 - **Context:** Owner reviewed v2 (real photos, logos, credits) and did not like the result.
 - **Decision:** Keep v2 files and sources in the hub for reference (`catalog/pdf/`, `catalog/assets/`). Do not build v3 until the owner says what to change.
 
-## D-016 — Visiting card format and content
+## D-016: Use the owner's DK Engineer's pictures in the 8-page catalogue (2026-12-12)
+Photos come from the PPTX/DOCX the owner supplied, closest picture per item, white background removed. v2 stock photos are kept in the repo for reference only. Pictures are low resolution (about 300 dpi at the sizes used); owner to send better originals if wanted.
+
+## D-017: 8-page catalogue v3 approved (2026-12-14)
+Owner said it "looks good". Approved files live in `catalog/pdf/final/`. Detailed catalogue and the website link stay on hold.
+
+## D-018: Base the catalogue on DK's own layout (2026-12-14)
+Owner (Mahesh) rejected the from-scratch v3. We now rebrand DK Engineer's editable PPTX (10 pages: cover, 8 content pages, contact page) with Metrix branding and details. Supersedes the 8-page from-scratch build for review purposes; v3 files are kept.
+
+## D-019: Brother's catalogue rebuilt as v5 in the brand kit (2026-12-19)
+Rebuilt, not patched: his Word file is flattened and cannot be edited cleanly. v5 keeps his structure, pictures and text. Margin is 12 mm on every page (kit says 20 mm for print; his product pages need the density, so we use one tighter margin throughout). Smallest text is 6.5 pt.
+## D-020: v5.4 is the final catalogue candidate (2026-12-19)
+Type scale: 20 / 14 / 11 / 9-10 / 7 / 6.5 pt, Montserrat Bold for headings, labels and contact values, Regular for body. Case: page and big section titles ALL CAPS; product section titles Title Case; labels sentence case; overlines caps. Website shown without www.
+
+## D-021 — Visiting card format and content
 - **Date:** 2026-12-09 · **Status:** Proposed
 - **Decision:** Indian standard 90 × 55 mm, 3 mm bleed, 5 mm safe area, CMYK by the brand formula, double sided. Front: two-line logo, owner name and title, descriptor, phone, email, website, GSTIN, Gandhi Road address. Back: "Brands we deal in" with 20 logos from the catalogue set (D-013) plus website and phone. Email stays Gmail until the domain email works; a domain-email version is ready. Wording "deal in", never "authorised".
 
-## D-017 — Visiting card front: layout B (split)
-- **Date:** 2026-12-09 · **Status:** Replaced by D-018
+## D-022 — Visiting card front: layout B (split)
+- **Date:** 2026-12-09 · **Status:** Replaced by D-023
 - **Context:** Owner did not like the first front (logo on white, contacts on a Navy bottom panel). Three layouts offered.
-- **Decision:** Layout B: white left side with two-line logo, name, title and a contact QR (vCard); Navy right panel with phone, email, website, address, GSTIN and descriptor. Back unchanged (D-016).
+- **Decision:** Layout B: white left side with two-line logo, name, title and a contact QR (vCard); Navy right panel with phone, email, website, address, GSTIN and descriptor. Back unchanged (D-021).
 
-## D-018 — Visiting card v3 from the owner's reference
-- **Date:** 2026-12-09 · **Status:** Replaced by D-019
+## D-023 — Visiting card v3 from the owner's reference
+- **Date:** 2026-12-09 · **Status:** Replaced by D-024
 - **Context:** Owner sent a reference card and 8 changes.
 - **Decision:** Stacked (3-line) logo; no "Proprietor"; reference-style background (diagonal split, plant skyline, gears) in brand colours only (Bright Blue replaces the reference's orange); QR opens WhatsApp (wa.me/916352471043); back keeps brand logos only, with a Navy band (slogan + GSTIN); Polyhose replaces CUMI, Champion replaces Indef. Website printed without "www" (`metrixenterprises.in`); the site should answer on both and redirect www to the bare domain. Slogan: owner picks from 4 options (default "Right Parts. Right Brands. Right Time." until chosen).
 
-## D-019 — Visiting card: keep layout B, apply only the owner's changes
-- **Date:** 2026-12-09 · **Status:** Replaced by D-020
+## D-024 — Visiting card: keep layout B, apply only the owner's changes
+- **Date:** 2026-12-09 · **Status:** Replaced by D-025
 - **Context:** Owner: "keep our one, only change what I give", not the rest of the reference.
-- **Decision:** Layout B (D-017) stays. Changes: stacked logo, no "Proprietor", background art only where the reference has it (plant skyline on white, gears on Navy, diagonal stripe in the back band), QR opens WhatsApp, website without www, Polyhose for CUMI, Champion for Indef, slogan from the owner's pick. Back band shows website and phone as before.
+- **Decision:** Layout B (D-022) stays. Changes: stacked logo, no "Proprietor", background art only where the reference has it (plant skyline on white, gears on Navy, diagonal stripe in the back band), QR opens WhatsApp, website without www, Polyhose for CUMI, Champion for Indef, slogan from the owner's pick. Back band shows website and phone as before.
 
-## D-020 — Visiting card layout F
-- **Date:** 2026-12-09 · **Status:** Replaced by D-021
-- **Decision:** Name moves to the Navy panel above the phone; no "Scan to WhatsApp" label; website printed with www; no slogan for now; background = line-art industrial hardware (not skyline or gears alone); strict alignment (5 mm top and 50 mm bottom lines, one left edge per column). Replaces the no-www part of D-018.
+## D-025 — Visiting card layout F
+- **Date:** 2026-12-09 · **Status:** Replaced by D-026
+- **Decision:** Name moves to the Navy panel above the phone; no "Scan to WhatsApp" label; website printed with www; no slogan for now; background = line-art industrial hardware (not skyline or gears alone); strict alignment (5 mm top and 50 mm bottom lines, one left edge per column). Replaces the no-www part of D-023.
 
-## D-021 — Visiting card layout G (final grid) and descriptor
+## D-026 — Visiting card layout G (final grid) and descriptor
 - **Date:** 2026-12-10 · **Status:** Accepted
 - **Decision:** Descriptor under the logo (owner then rejected "Automation"; now "INDUSTRIAL SUPPLIES & ENGINEERING SOLUTIONS", as D-010), above the QR. Navy panel on a strict grid: 6 pt text, 4.2 mm line pitch, 4.4 mm icon column, single text edge, GSTIN label on that edge. Back: owner's brand order with Lovejoy India (rathicouplings.com) and Norton in place of Yuri.

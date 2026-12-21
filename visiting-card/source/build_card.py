@@ -15,7 +15,7 @@ TMP = '/tmp/vcard'; os.makedirs(TMP, exist_ok=True)
 
 EMAIL_MODE = 'gmail'
 if '--email' in sys.argv: EMAIL_MODE = sys.argv[sys.argv.index('--email') + 1]
-FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'g'   # a..g (see fronts()); g = current (D-021)
+FRONT = sys.argv[sys.argv.index('--front') + 1] if '--front' in sys.argv else 'g'   # a..g (see fronts()); g = current (D-026)
 SLOGANS = {1: 'Right Parts. Right Brands. Right Time.', 2: 'Your Trusted Industrial Supply Partner',
            3: 'Quality Brands. Reliable Supply.', 4: 'Industrial Supplies and Engineering Solutions'}
 BACK = sys.argv[sys.argv.index('--back') + 1] if '--back' in sys.argv else 'a'   # a = logos + web/phone band; b, c = with products and industries
@@ -318,7 +318,7 @@ def fronts(o, logo, la):
 <div class="a" style="left:{o+pe+4.2}mm;top:{o+41.2}mm"><div class="ln" style="color:#fff"><span class="lb">GSTIN&nbsp;&nbsp;</span><span style="letter-spacing:.03em">{C['gstin']}</span></div></div>
 <div class="a" style="left:{o+pe+4.2}mm;top:{o+46.4}mm;font:600 4.6pt/1.5 M;color:{LIGHT};letter-spacing:.08em;width:{90-pe-9.2}mm">{sl}</div>
 </div>'''
-    # F (D-020): layout B grid; name on the Navy panel above the phone; QR without label; no slogan;
+    # F (D-025): layout B grid; name on the Navy panel above the phone; QR without label; no slogan;
     # industrial hardware line art as background
     pe = 38; cx = o + pe / 2; rx = o + pe + 5
     sw2 = 22; sh2 = sw2 / sa; q = 13
@@ -340,7 +340,7 @@ def fronts(o, logo, la):
 <div class="a" style="left:{rx}mm;top:{o+43.1}mm;width:{85-pe-5}mm;height:.1mm;background:#3B5687"></div>
 <div class="a" style="left:{rx}mm;top:{o+46.5}mm"><div class="ln" style="color:#fff"><span style="width:2.6mm;margin-right:1.8mm"></span><span class="lb">GSTIN&nbsp;&nbsp;</span><span style="letter-spacing:.03em">{C['gstin']}</span></div></div>
 </div>'''
-    # G (D-021): F with a strict grid on the Navy panel and the descriptor under the logo.
+    # G (D-026): F with a strict grid on the Navy panel and the descriptor under the logo.
     # Navy panel grid: icon column 4.4 mm, one text size (6 pt), rows 3.6 mm tall, 1.2 mm between rows,
     # 3 mm between groups. Top line 5 mm, bottom line 50 mm (trim).
     TXT = 'font:500 6pt/1 M;color:#fff;white-space:nowrap'

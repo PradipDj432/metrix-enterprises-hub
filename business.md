@@ -11,7 +11,7 @@ Business facts only. Choices go in `decisions.md`, needs go in `requirements.md`
 | Legal name (GST) | MAHESHKUMAR KALYANBHAI JALIYA, proprietorship. Trade name METRIX ENTERPRISES |
 | Owner / proprietor | Mahesh Jaliya |
 | GSTIN | 24COGPJ9918E1ZU (Gujarat, Regular, valid from 08/12/2026). Certificate: `business-docs/metrix-gst-registration-certificate-2026-12-08.pdf` |
-| Business address (print this one) | 201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road, Ahmedabad – 380001, Gujarat, India |
+| Business address (print this one) | Shop No. 202, 2nd Floor, R.B. House, Khatri Pole, Opp. Pada Pole, Gandhi Road, Ahmedabad – 380001, Gujarat, India |
 | GST principal place of business | Flat A/703, 7th Floor, Solitaire Vista-1, Nr Koushlam Residency, Gota, Ahmedabad – 382481, Gujarat. Not printed in the catalogue (owner, 2026-12-08) |
 | Mobile | 6352471043 (print as +91 63524 71043) |
 | Email | themetrixenterprises@gmail.com |
@@ -23,3 +23,5 @@ Business facts only. Choices go in `decisions.md`, needs go in `requirements.md`
 | Descriptor line | Industrial Supplies and Engineering Solutions |
 | Brands supplied | Same brands DK Engineer's shows for each product category (see `references/dk-engineers/`) |
 | Product photos | None. Owner will not supply photos; Claude makes all product images and brand marks |
+
+- Website (owner, 2026-12-12): metrixenterprises.com. WhatsApp chat: wa.me/916352471043 (the catalogue QR opens it).

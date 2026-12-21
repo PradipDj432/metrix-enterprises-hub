@@ -29,9 +29,12 @@ def main(src, dst):
         page.contents_coalesce()
         page.Contents.write(convert(page, pdf))
         if '/Group' in page.obj: page.obj.Group.CS = pikepdf.Name.DeviceCMYK
+        seen = set()
         def forms(res):
             for _, x in (res.get('/XObject', {}) or {}).items():
                 if x.get('/Subtype') == '/Form':
+                    if x.objgen in seen: continue
+                    seen.add(x.objgen)
                     x.write(convert(x, pdf));
                     if '/Group' in x: x.Group.CS = pikepdf.Name.DeviceCMYK
                     forms(x.get('/Resources', {}))

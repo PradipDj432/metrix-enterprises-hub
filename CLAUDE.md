@@ -11,7 +11,7 @@ These rules apply to anyone working on this repo, people or AI. This repo is the
 - Before publishing, sending or paying for anything outside this repo, show the owner and wait for "go".
 
 ## Git workflow
-- No live site, so work goes straight to `main` (D-002). Commit small and often, with a clear message.
+- This repo is storage, not an app. Work only on `main`: commit and push straight to `main`. No other branches, no pull requests, no merges (D-002, confirmed by the owner 2026-12-12). Commit small and often, with a clear message.
 - Never commit passwords, OTPs, bank or card numbers, API keys or account logins (D-003).
 
 ## Keep the docs up to date

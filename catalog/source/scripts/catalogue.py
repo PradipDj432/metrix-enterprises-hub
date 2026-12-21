@@ -8,6 +8,9 @@ from grid import *
 from data import CATS, GROUPS, PRINT_PAGES, INDUSTRIES, PROMISES
 from illus import svg as illus
 from photos import PHOTOS
+from dk_photos import DK
+USE_DK = [False]
+DK_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'dk-photos')
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 B = '../../../brand'
@@ -16,8 +19,8 @@ NAVY2 = '#16418F'
 G900, G700, G100, G50 = '#30333A', '#4B505A', '#E1E3E6', '#F3F4F5'
 CO = {'name': 'Metrix Enterprises', 'desc': 'Industrial Supplies and Engineering Solutions',
       'mob': '+91 63524 71043', 'mob_raw': '+916352471043', 'email': 'themetrixenterprises@gmail.com',
-      'addr': ['201, 2nd Floor, G.R. Complex, Khatri Pole,', 'Gandhi Road, Ahmedabad – 380001,', 'Gujarat, India'],
-      'prop': 'Mahesh Jaliya', 'gstin': '24COGPJ9918E1ZU', 'web': None}
+      'addr': ['Shop No. 202, 2nd Floor, R.B. House, Khatri Pole,', 'Opp. Pada Pole, Gandhi Road, Ahmedabad – 380001,', 'Gujarat, India'],
+      'prop': 'Mahesh Jaliya', 'gstin': '24COGPJ9918E1ZU', 'web': 'www.metrixenterprises.com'}
 CAT = {c['id']: c for c in CATS}
 for i, c in enumerate(CATS): c['no'] = f'{i+1:02d}'
 GNAME = dict(GROUPS)
@@ -35,7 +38,17 @@ def logo2(kind, x, y, ink_w):
     iw = H2_VB[0]-2*H_PAD; ih = H2_VB[1]-2*H_PAD; k = ink_w/iw
     return (f'<img class="abs" alt="Metrix Enterprises" src="{B}/01-logos/horizontal-two-line/svg/metrix-horizontal-two-line-{kind}.svg" '
             f'style="left:{x-H_PAD*k}mm;top:{y-H_PAD*k}mm;width:{H2_VB[0]*k}mm">'), ih*k
-ICO = {'phone': '<path d="M7 2.5 H17 V21.5 H7 Z"/><path d="M11 18 H13"/>',
+ICO = {
+       'i_hose': '<path d="M2.5 6 V10 M2.5 8 H8 C12 8 12 16 16 16 H21.5 M21.5 13 V19"/>',
+       'i_valve': '<path d="M2.5 18 H8 M16 18 H21.5"/><path d="M8 13 L16 23 M8 23 L16 13"/><path d="M12 18 V6 M8 6 H16"/>',
+       'i_hyd': '<path d="M7 8 H19 V16 H7 Z"/><path d="M7 12 H2.5 M19 12 H21.5"/><path d="M12 8 V16"/>',
+       'i_pneu': '<path d="M6 5 H18 V19 H6 Z"/><path d="M2.5 12 H6 M18 12 H21.5"/><path d="M10 9 H14 M10 15 H14"/>',
+       'i_bear': '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4"/><path d="M12 2.5 V8 M12 16 V21.5"/>',
+       'i_fast': '<path d="M3 7.5 H9 V16.5 H3 Z"/><path d="M9 10 H21.5 V14 H9"/><path d="M13 10 V14 M16 10 V14 M19 10 V14"/>',
+       'i_power': '<circle cx="12" cy="12" r="5"/><path d="M12 2.5 V7 M12 17 V21.5 M2.5 12 H7 M17 12 H21.5 M5.3 5.3 L8.5 8.5 M15.5 15.5 L18.7 18.7 M18.7 5.3 L15.5 8.5 M8.5 15.5 L5.3 18.7"/>',
+       'i_lift': '<path d="M12 2.5 V9"/><path d="M12 9 C6 9 6 20 13 20 C17.5 20 18 15 14.5 14.5"/>',
+       'i_tool': '<path d="M4 21 L13 12"/><path d="M9.5 4 H19 V11 H13.5 Z"/>',
+       'i_safe': '<path d="M3 16 C3 8 7 5 12 5 C17 5 21 8 21 16 Z"/><path d="M2.5 16 H21.5 V19.5 H2.5 Z"/><path d="M12 5 V16"/>','phone': '<path d="M7 2.5 H17 V21.5 H7 Z"/><path d="M11 18 H13"/>',
        'contact': '<path d="M2.5 5 H21.5 V19 H2.5 Z"/><path d="M2.5 6 L12 13.5 L21.5 6"/>',
        'location': '<path d="M12 21.5 C12 21.5 5 15 5 9.5 A7 7 0 0 1 19 9.5 C19 15 12 21.5 12 21.5 Z"/><path d="M12 7 H14.5 V12 H9.5 V7 Z" />',
        'global': '<path d="M12 2.5 A9.5 9.5 0 1 0 12 21.5 A9.5 9.5 0 1 0 12 2.5 Z"/><path d="M2.5 12 H21.5"/><path d="M12 2.5 C8 7 8 17 12 21.5 C16 17 16 7 12 2.5"/>',
@@ -44,6 +57,7 @@ ICO = {'phone': '<path d="M7 2.5 H17 V21.5 H7 Z"/><path d="M11 18 H13"/>',
        'analytics': '<path d="M3 3 V21 H21"/><path d="M7 15 L11 11 L14 14 L20 7"/><path d="M17 7 H20 V10"/>',
        'precision': '<path d="M12 2.5 L21.5 12 L12 21.5 L2.5 12 Z"/><path d="M12 8 L16 12 L12 16 L8 12 Z"/><path d="M12 2.5 V6 M12 18 V21.5 M2.5 12 H6 M18 12 H21.5"/>'}
 def ico(n, c=BLUE, s=6):
+    ICO.setdefault('x','')
     return (f'<svg viewBox="0 0 24 24" style="width:{s}mm;height:{s}mm;display:block;flex:none" fill="none" stroke="{c}" stroke-width="2" '
             f'stroke-linecap="square" stroke-linejoin="miter">{ICO[n]}</svg>')
 def qr_svg(data, size, fg=NAVY):
@@ -52,9 +66,10 @@ def qr_svg(data, size, fg=NAVY):
     m = q.get_matrix(); n = len(m)
     d = ''.join(f'M{x} {y}h1v1h-1z' for y, r in enumerate(m) for x, v in enumerate(r) if v)
     return f'<svg viewBox="0 0 {n} {n}" style="width:{size}mm;height:{size}mm;display:block" shape-rendering="crispEdges"><path fill="{fg}" d="{d}"/></svg>'
+WA = 'https://wa.me/916352471043'
 VCARD = ("BEGIN:VCARD\nVERSION:3.0\nN:Jaliya;Mahesh;;;\nFN:Mahesh Jaliya\nORG:Metrix Enterprises\n"
          f"TEL;TYPE=CELL:{CO['mob_raw']}\nEMAIL:{CO['email']}\n"
-         "ADR;TYPE=WORK:;;201, 2nd Floor, G.R. Complex, Khatri Pole, Gandhi Road;Ahmedabad;Gujarat;380001;India\nEND:VCARD")
+         "ADR;TYPE=WORK:;;Shop No. 202, 2nd Floor, R.B. House, Khatri Pole, Opp. Pada Pole, Gandhi Road;Ahmedabad;Gujarat;380001;India\nEND:VCARD")
 def ph(t): return f'<span class="ph">[{t}]</span>'
 def tel(t=None): return f'<a href="tel:{CO["mob_raw"]}">{t or CO["mob"]}</a>'
 def mail(t=None): return f'<a href="mailto:{CO["email"]}">{t or CO["email"]}</a>'
@@ -88,7 +103,7 @@ table.sp td:first-child{{font-weight:600;color:{NAVY}}}
 # ---------- shared page parts ----------
 def header(over, title, dark=False):
     c1 = LSTEEL if dark else BLUE; c2 = '#fff' if dark else NAVY
-    return (f'<div class="abs" style="left:{M_IN}mm;top:{M_TOP}mm;width:{span(10)}mm">'
+    return (f'<div class="abs" style="left:{M_IN}mm;top:{M_TOP}mm;width:{span(11)}mm">'
             f'<div class="ov" style="color:{c1}">{over}</div>'
             f'<div style="font:700 18pt/8mm Montserrat;color:{c2};margin-top:1mm;letter-spacing:-.005em">{title}</div></div>'
             + mark(W-M_OUT-10*MW/MH, M_TOP+1, 10, NAVY, BLUE)
@@ -138,7 +153,25 @@ def img_data(path, w_mm, h_mm, dpi=None):
     _IMG_CACHE[key] = uri
     return uri
 
+def dk_img(key, w, h, pad=2):
+    """DK photo (transparent PNG) contained and centred in a w x h mm box (relative to its parent)."""
+    p = os.path.join(DK_DIR, key + '.png'); im = _Image.open(p)
+    bw, bh = w - 2*pad, h - 2*pad
+    sc = min(bw / im.size[0], bh / im.size[1]); iw, ih = im.size[0]*sc, im.size[1]*sc
+    return (f'<img alt="" class="abs" style="left:{(w-iw)/2:.2f}mm;top:{(h-ih)/2:.2f}mm;width:{iw:.2f}mm;height:{ih:.2f}mm" '
+            f'src="{img_data(p, iw, ih)}">')
+
+def dk_grid(cat, w, h):
+    """2 x 2 labelled product photos inside a w x h mm tile."""
+    cw, chh = w / 2, h / 2; out = ''
+    for i, (lab, k) in enumerate(DK[cat]):
+        x, y = (i % 2) * cw, (i // 2) * chh
+        out += (f'<div class="abs" style="left:{x}mm;top:{y}mm;width:{cw}mm;height:{chh}mm">{dk_img(k, cw, chh-4.2, pad=2.2)}'
+                f'<div class="abs" style="left:0;top:{chh-4.4}mm;width:{cw}mm;text-align:center;font:500 5.5pt/3mm Montserrat;color:{G700}">{lab}</div></div>')
+    return out
+
 def photo(cat, w, h, pad=4):
+    if USE_DK[0] and cat in DK: return dk_img(DK[cat][0][1], w, h, pad)
     """Product cut-out inside a w x h mm tile: contained, centred, anchored to any edge the object touches."""
     if cat in PHOTOS and PHOTOS[cat] and PHOTOS[cat][0][1] in PHOTO_META: cat = PHOTOS[cat][0][1]
     m = PHOTO_META.get(cat)
@@ -158,12 +191,39 @@ def brands_row(c, label=True):
             '<div style="display:flex;gap:2mm;flex-wrap:wrap">' + ''.join(brand_tile(b) for b in c['brands']) + '</div>')
 
 # ---------- covers ----------
+from icons48 import ICONS48
+def icon48(k, s, w='#fff', b=BLUE):
+    return (f'<svg viewBox="0 0 48 48" style="width:{s}mm;height:{s}mm;display:block" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+            f'<style>.b{{stroke:{b}}}.bf{{stroke:{b};fill:{b}}}</style><g stroke="{w}" stroke-width="1.8">{ICONS48[k]}</g></svg>')
+COVER_BRANDS = ['Mitutoyo','SKF','Janatics','Festo','Baumer','Unbrako','Champion','Racer','Kranti','L&T Valves',
+                'Fenner','Lovejoy','Stanley','Finolex','Norton','Parker','Diamond','Bosch','Karam','SMC']
+def logo_img(b, mh, mw):
+    f = os.path.join(LOGO_DIR, b.lower().replace(' ','-').replace('&','and') + '.png')
+    d = base64.b64encode(open(f,'rb').read()).decode()
+    return f'<img alt="{b}" src="data:image/png;base64,{d}" style="max-height:{mh}mm;max-width:{mw}mm;display:block">'
+def logo_wall(top, cols, rows_h, mh, mw, brands=COVER_BRANDS, bg='#fff', border=None, gap=3):
+    cw = (span(12) - gap*(cols-1)) / cols; cells = ''
+    bd = f'border:.25mm solid {border};' if border else ''
+    for b in brands:
+        cells += (f'<div style="width:{cw}mm;height:{rows_h}mm;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:{bg};{bd}">'
+                  f'{logo_img(b, mh, mw)}</div>')
+    return (f'<div class="abs" style="left:{M_IN}mm;top:{top}mm;width:{span(12)}mm;display:flex;flex-wrap:wrap;gap:{gap}mm">{cells}</div>')
+COVER_ICONS = [('i_hose','Hoses and pipes'),('i_valve','Valves'),('i_hyd','Hydraulics'),('i_pneu','Pneumatics'),('i_bear','Bearings'),
+               ('i_fast','Fasteners'),('i_power','Power transmission'),('i_lift','Lifting'),('i_tool','Tools and welding'),('i_safe','Safety')]
 def cover():
     lg, lh = logo2('reversed-colour', M_IN, M_TOP, span(5))
-    return page(f"""{mark(col_x(3), M_TOP+14*BASE, 160, NAVY2, BLUE)}{lg}
-<div class="abs" style="left:{M_IN}mm;top:{M_TOP+52*BASE}mm;width:{span(10)}mm">
+    cw = span(12) / 5
+    icons = ''.join(f'<div style="width:{cw}mm;height:23mm;display:flex;flex-direction:column;align-items:center;gap:2.2mm">'
+                    f'<div style="width:17mm;height:17mm;border:.3mm solid {BLUE};background:{NAVY2};display:flex;align-items:center;justify-content:center">{icon48(k, 13.5)}</div>'
+                    f'<div style="font:500 7pt/3.4mm Montserrat;color:{LSTEEL};text-align:center">{t}</div></div>' for k, t in COVER_ICONS)
+    return page(f"""{mark(col_x(5), M_TOP+30*BASE, 150, NAVY2, NAVY2)}{lg}
+<div class="abs" style="left:{M_IN}mm;top:66mm;width:{span(11)}mm">
  <div style="font:700 40pt/16mm Montserrat;color:#fff;letter-spacing:-.01em">Product<br>Catalogue</div>
  <div style="font:500 11pt/6mm Montserrat;color:{LSTEEL};margin-top:4mm">{CO['desc']}</div></div>
+<div class="abs" style="left:{M_IN}mm;top:121mm;width:{span(12)}mm"><div class="ov" style="color:{LSTEEL};margin-bottom:4mm">What we supply</div>
+ <div style="display:flex;flex-wrap:wrap;row-gap:3mm">{icons}</div></div>
+<div class="abs ov" style="left:{M_IN}mm;top:188mm;color:{LSTEEL}">Brands we supply</div>
+{logo_wall(194, 5, 14, 7.5, 26, gap=3)}
 <div class="abs" style="left:{M_IN}mm;width:{span(12)}mm;top:{H-M_BOT-8}mm;display:flex;justify-content:space-between;font:500 8pt/4mm Montserrat;color:{LSTEEL}">
  <span>{tel()}</span><span>{mail()}</span><span>Ahmedabad, Gujarat</span></div>
 <div class="abs" style="left:{M_IN}mm;width:{span(12)}mm;top:{H-M_BOT}mm;border-top:.35mm solid {BLUE}"></div>""", dark_bg=NAVY)
@@ -197,8 +257,7 @@ def back(full_credits=False):
                   'Brand names and logos belong to their owners; we are a supplier, not the maker.')
     else:
         heroes = [PHOTOS[c['id']][0][1] for c in CATS if c['id'] in PHOTOS]
-        credit = ('Photos: ' + '; '.join(credit_txt(k, short=True) for k in heroes) +
-                  '. Product images are for illustration only. Brand names and logos belong to their owners; we are a supplier, not the maker.')
+        credit = ('Product images are for illustration only. Brand names and logos belong to their owners; we are a supplier, not the maker.')
     lg, lh = logo2('reversed-colour', M_IN, band+3*BASE, span(4))
     steps = [('01', 'Send your requirement', 'Item, size, material and quantity, by phone or email.'),
              ('02', 'Get a quote', 'We check availability and send you a clear quote.'),
@@ -206,7 +265,7 @@ def back(full_credits=False):
     st = ''.join(f"""<div style="width:{span(4)}mm"><div style="font:700 18pt/8mm Montserrat;color:{BLUE}">{n}</div>
       <div style="border-top:.35mm solid {NAVY};margin:2mm 0"></div>
       <div style="font:600 10pt/5mm Montserrat;color:{NAVY}">{t}</div><div style="font:400 8.5pt/4mm Montserrat;color:{G700};margin-top:1mm">{d}</div></div>""" for n, t, d in steps)
-    web = CO['web'] or ph('Website, coming soon')
+    web = f'<a href="https://{CO["web"]}">{CO["web"]}</a>'
     rows = [('phone', 'Mobile', tel()), ('contact', 'Email', mail()), ('location', 'Address', '<br>'.join(CO['addr'])), ('global', 'Web', web)]
     ct = ''.join(f"""<div style="display:flex;gap:4mm;margin-bottom:4mm">{ico(i)}<div><div class="ov" style="color:{GREY}">{l}</div>
       <div style="font:500 9.5pt/5mm Montserrat;color:{NAVY}">{v}</div></div></div>""" for i, l, v in rows)
@@ -219,9 +278,8 @@ def back(full_credits=False):
  <div class="ov" style="color:{GREY}">How to order</div><div style="display:flex;gap:{GUT}mm;margin-top:3mm">{st}</div></div>
 <div class="abs" style="left:{M_IN}mm;top:{M_TOP+24*BASE}mm;width:{span(8)}mm"><div class="ov" style="color:{GREY};margin-bottom:4mm">Contact</div>{ct}</div>
 <div class="abs" style="left:{col_x(9)}mm;top:{M_TOP+24*BASE}mm;width:{span(3)}mm">
- <div class="ov" style="color:{GREY};margin-bottom:4mm">Save our contact</div>{qr_svg(VCARD, span(3))}
- <div style="font:500 7pt/4mm Montserrat;color:{GREY};margin-top:2mm">Scan with your phone camera</div></div>
-<div class="abs" style="left:{M_IN}mm;top:{band-3}mm;transform:translateY(-100%);width:{span(12)}mm;font:400 5pt/2.4mm Montserrat;color:{GREY}">{credit}</div>
+ <div class="ov" style="color:{GREY};margin-bottom:4mm">Chat with us on WhatsApp</div>{qr_svg(WA, span(3))}
+ <div style="font:500 7pt/4mm Montserrat;color:{GREY};margin-top:2mm">Scan to open WhatsApp</div></div>
 <div class="abs dark" style="left:-6mm;top:{band}mm;width:{W+12}mm;height:{H-band+6}mm;background:{NAVY};overflow:hidden">{mark(col_x(7)+6, 3*BASE, 110, NAVY2, NAVY2)}</div>
 {lg}
 <div class="abs" style="left:{M_IN}mm;top:{band+3*BASE+lh+5}mm;font:500 10pt/5mm Montserrat;color:{LSTEEL}">{CO['desc']}</div>
@@ -235,9 +293,13 @@ def promises_row(top):
             ''.join(f'<div style="width:{span(3)}mm;border-top:.35mm solid {NAVY};padding-top:3mm">{ico(i, BLUE, 7)}'
                     f'<div style="font:600 9pt/4mm Montserrat;color:{NAVY};margin-top:2mm">{t}</div>'
                     f'<div style="font:400 7.5pt/4mm Montserrat;color:{G700}">{d}</div></div>' for i, t, d in PROMISES) + '</div>')
-ABOUT = ('Metrix Enterprises is an Ahmedabad-based supplier of industrial products, engineering components and maintenance supplies. '
-         'From a single hose fitting to a full project list, we source what plants, workshops and contractors need from established brands, '
-         'and supply it with clear quotes and quick replies.')
+ABOUT = ('Metrix Enterprises is an Ahmedabad-based supplier of industrial products, engineering components and maintenance supplies.')
+ABOUT2 = ('From a single hose fitting to a full project list, we source what plants, workshops and contractors need from established brands, '
+          'and supply it with clear quotes and quick replies.')
+def about_text(top):
+    return (f'<div class="abs" style="left:{M_IN}mm;top:{top}mm;width:{span(11)}mm">'
+            f'<div style="font:600 13pt/7mm Montserrat;color:{NAVY};text-wrap:balance">{ABOUT}</div>'
+            f'<div style="font:400 9pt/5mm Montserrat;color:{G700};margin-top:3mm;width:{span(10)}mm;text-wrap:pretty">{ABOUT2}</div></div>')
 def range_grid(top, pagemap, tile_h, cols=4, link=False):
     cw = span(12//cols); out = ''
     for i, c in enumerate(CATS):
@@ -257,22 +319,23 @@ def industries_line(top):
             ''.join(f'<span style="font:500 7pt/4mm Montserrat;color:{NAVY};background:{MIST};padding:1mm 2mm">{t}</span>' for t in INDUSTRIES) + '</div></div>')
 def about_print(pagemap):
     return page(header('About us', 'Your industrial supply partner') +
-        f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP}mm;width:{span(9)}mm;font:400 9pt/4mm Montserrat;color:{G900}">{ABOUT}</div>' +
-        promises_row(CONTENT_TOP+5*BASE) +
-        f'<div class="abs ov" style="left:{M_IN}mm;top:{CONTENT_TOP+13*BASE}mm;color:{GREY}">Our range</div>' +
-        range_grid(CONTENT_TOP+14*BASE+2, pagemap, 17) +
-        industries_line(CONTENT_BOT-14) + footer(2))
+        about_text(CONTENT_TOP) +
+        promises_row(CONTENT_TOP+9*BASE) +
+        f'<div class="abs ov" style="left:{M_IN}mm;top:{CONTENT_TOP+15.5*BASE}mm;color:{GREY}">Our range</div>' +
+        range_grid(CONTENT_TOP+18*BASE-1, pagemap, 13) +
+        f'<div class="abs ov" style="left:{M_IN}mm;top:{CONTENT_BOT-27}mm;color:{GREY}">Brands we supply</div>' +
+        logo_wall(CONTENT_BOT-23, 10, 9, 6, 14.5, gap=1.6, bg='#fff', border=G100) + footer(2))
 
 # ---------- print product page ----------
 def cat_block(c, x, y):
-    tile_h = 40
+    tile_h = 46
     items = ''.join(f'<div class="li">{t}</div>' for t in c['items'])
     moc = '' if c['moc'] == '-' else (f'<div class="ov" style="color:{GREY};margin-top:3mm">Material</div>'
                                       f'<div style="font:500 7.5pt/4mm Montserrat;color:{G900}">{c["moc"]}</div>')
     br = f'<div style="margin-top:3mm">{brands_row(c)}</div>' if c['brands'] else ''
     return (f'<div class="abs" id="cat-{c["id"]}" style="left:{x}mm;top:{y}mm;width:{span(6)}mm">'
             f'<div style="background:{MIST};height:{tile_h}mm;position:relative;overflow:hidden">'
-            f'{photo(c["id"], span(6), tile_h)}<span class="ov abs" style="left:3mm;top:2.5mm;color:{BLUE}">{c["no"]}</span></div>'
+            f'{dk_grid(c["id"], span(6), tile_h)}<span class="ov abs" style="left:3mm;top:2.5mm;color:{BLUE}">{c["no"]}</span></div>'
             f'<div style="font:600 12pt/6mm Montserrat;color:{NAVY};margin-top:3mm">{c["name"]}</div>'
             f'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:{GUT}mm;margin-top:2mm">{items}</div>{moc}{br}</div>')
 def product_page(n, title, ids):
@@ -295,7 +358,7 @@ def about_detail():
                      for i, (gid, g) in enumerate(GROUPS))
     return page(header('About us', 'Your industrial supply partner') +
         f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP}mm;width:{span(9)}mm;font:400 10pt/5mm Montserrat;color:{G900}">{ABOUT}</div>' +
-        promises_row(CONTENT_TOP+8*BASE) +
+        promises_row(CONTENT_TOP+9*BASE) +
         f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP+19*BASE}mm;width:{span(12)}mm"><div class="ov" style="color:{GREY};margin-bottom:2mm">What we supply</div>{groups}</div>' +
         industries_line(CONTENT_TOP+40*BASE) +
         f'<div class="abs" style="left:{M_IN}mm;top:{CONTENT_TOP+48*BASE}mm;width:{span(12)}mm;background:{NAVY};padding:6mm;display:flex;justify-content:space-between;align-items:center">'
@@ -337,8 +400,10 @@ def doc(pages, bleed, title):
 
 def build():
     os.makedirs(HERE + '/../html', exist_ok=True)
+    USE_DK[0] = True
     pm_print = {i: 3+k for k, (_, ids) in enumerate(PRINT_PAGES) for i in ids}
     p8 = [cover(), about_print(pm_print)] + [product_page(3+k, t, ids) for k, (t, ids) in enumerate(PRINT_PAGES)] + [back()]
+    USE_DK[0] = False
     pm_det = {c['id']: 4+k for k, c in enumerate(CATS)}
     PHOTO_DPI[0] = 200  # detailed catalogue is screen only
     d = [cover(), contents_page(pm_det), about_detail()] + [detail_page(c, 4+k) for k, c in enumerate(CATS)] + [credits_page(4+len(CATS)), back(full_credits=True)]

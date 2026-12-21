@@ -35,3 +35,13 @@ Everything still to do. When work starts, note it in `progress.md`. When done, t
 - [x] Hub repo set up like `aara-culture-hub` (2026-12-08).
 
 - [ ] **Owner** Say what you did not like in catalogue v2 (photos, layout, colours, content?) and share 1-2 catalogues you like as examples.
+
+- [ ] Owner review of 8-page v3 (`catalog/pdf/v3/`); fix wrong or weak pictures (e.g. V-belts, hex bolts images are loose matches).
+- [ ] Better source photos from owner, if available.
+
+- [ ] Review v5 (brother's catalogue in brand kit) with Prdp/Mahesh; decide v4 (DK-based) vs v5.
+- [ ] Optional: fill the ~1.6 cm gap above the footer on v4 pages.
+- [ ] Rebuild visiting card and any older files that still show the old address (201, G.R. Complex).
+- [ ] Owner to confirm: 'POS and Airmeto fittings' wording; every listed brand is sourceable; GSTIN active on GST portal; whether to add establishment year/version date.
+- [ ] Replace ~14 wrong/duplicate product photos (see photos-to-replace.md); confirm POS/Ermeto wording, HiKOKI logo, brand list per section.
+- [ ] FINAL print version after approval: 216x303 mm with 3 mm bleed, CMYK/printer profile (PDF/X), physical A4 proof.
