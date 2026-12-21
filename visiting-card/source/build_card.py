@@ -36,14 +36,20 @@ C = dict(
     descriptor='Industrial Supplies and Engineering Solutions',
     phone='+91 63524 71043',
     email='themetrixenterprises@gmail.com' if EMAIL_MODE == 'gmail' else 'info@metrixenterprises.in',
-    web='www.metrixenterprises.in',  # domain assumed until purchase is confirmed
-    addr=['201, 2nd Floor,', 'G.R. Complex, Khatri Pole,', 'Gandhi Road, Ahmedabad,', 'Gujarat – 380001'],
+    web='metrixenterprises.com',  # as in the final catalogue (no www), business.md 2026-12-12
+    addr=['Shop No. 202, 2nd Floor,', 'R.B. House, Khatri Pole,', 'Opp. Pada Pole, Gandhi Road,', 'Ahmedabad – 380001, Gujarat'],  # business.md 2026-12-19
     gstin='24COGPJ9918E1ZU',
     products='Hoses · Valves · Pneumatics · Hydraulics · Power Transmission · Tools',
 )
 VCARD = ('BEGIN:VCARD\nVERSION:3.0\nN:Jaliya;Mahesh;;;\nFN:Mahesh Jaliya\nORG:Metrix Enterprises\n'
          'TEL;TYPE=CELL:+916352471043\nEMAIL:{email}\nURL:https://{web}\nEND:VCARD')
 WHATSAPP = 'https://wa.me/916352471043'
+TAGLINE = 'Industrial Hardware Supplies &amp; Engineering Solutions'   # final catalogue cover (21 Dec 2026)
+def cic(kind, col='white'):
+    """Contact icons used in the final catalogue (catalog/assets/icons): user, phone, mail, web, gst, pin."""
+    return f'file://{ROOT}/catalog/assets/icons/{kind}-{col}.png'
+PHOTOS = [('hoses', 'HOSES'), ('fittings', 'FITTINGS'), ('valves', 'VALVES'), ('pneumatics', 'PNEUMATICS'),
+          ('fasteners', 'FASTENERS'), ('bearings', 'BEARINGS'), ('tools', 'TOOLS'), ('safety', 'SAFETY')]   # catalogue page 2 photos
 
 def qr_svg(data, fg='#0A2D6B'):
     import qrcode
@@ -372,6 +378,64 @@ def fronts(o, logo, la):
 <img class="a" src="{data_uri(wa)}" style="left:{cx-q3/2:.3f}mm;top:{o+50-q3:.3f}mm;width:{q3}mm;height:{q3}mm">
 {g}
 </div>'''
+    # H (21 Dec): layout G brought in line with the final catalogue: catalogue icons (white on Navy),
+    # new address (4 lines), website without www, GSTIN with its icon, catalogue tagline under the logo.
+    TXT = 'font:500 6pt/1 M;color:#fff;white-space:nowrap'
+    rxh = o + 42.5
+    def rowh(y, k, text, rh=3.6):
+        ic = f'<img class="a" src="{cic(k)}" style="left:{rxh}mm;top:{y + (rh-2.8)/2:.2f}mm;width:2.8mm;height:2.8mm">' if k else ''
+        return ic + f'<div class="a" style="left:{rxh+4.6}mm;top:{y}mm;height:{rh}mm;display:flex;align-items:center;{TXT}">{text}</div>'
+    h = f'<div class="a" style="left:{rxh}mm;top:{o+5}mm;height:4mm;display:flex;align-items:center;font:700 10pt/1 M;color:#fff">{C["name"]}</div>'
+    h += f'<div class="a" style="left:{rxh}mm;top:{o+10.4}mm;width:8mm;height:.45mm;background:{BLUE}"></div>'
+    for i, (k, t) in enumerate((('phone', C['phone']), ('mail', C['email']), ('web', C['web']))):
+        h += rowh(o + 13.6 + i * 4.2, k, t)
+    for i, t in enumerate(C['addr']):
+        h += rowh(o + 27.4 + i * 3.4, 'pin' if i == 0 else None, t, 3.4)
+    h += f'<div class="a" style="left:{rxh}mm;top:{o+44.2}mm;width:{85-42.5}mm;height:.12mm;background:#3B5687"></div>'
+    h += rowh(o + 46.4, 'gst', f'<span style="font:700 5pt/1 M;color:{LIGHT};letter-spacing:.12em;margin-right:2mm">GSTIN</span><span style="letter-spacing:.03em">{C["gstin"]}</span>')
+    peh = 37.5; cxh = o + peh / 2
+    hw_navy = hardware([('gear', o+86, o+50, 8.5, 0), ('nut', o+76, o+56, 4.2, 12), ('elbow', o+83, o+7.5, 4.2, 0),
+                        ('flange', o+94, o+33, 5, 0)], '#1D4486', .32)
+    hw_white = hardware([('spanner', o-3, o+54, 2.4, -18), ('nut', o+33, o+55, 3, 0), ('washer', o+2.2, o+2, 2.2, 0)], '#E3E8F0', .35)
+    bgh = (f'<svg class="a" style="left:0;top:0;width:{PW}mm;height:{PH}mm" viewBox="0 0 {PW} {PH}" xmlns="http://www.w3.org/2000/svg">'
+           f'{hw_white}<rect x="{o+peh}" y="0" width="{PW}" height="{PH}" fill="{NAVY}"/>{hw_navy}'
+           f'<rect x="{o+peh}" y="0" width=".7" height="{PH}" fill="{BLUE}"/></svg>')
+    q3 = 12; sw3 = 20; sh3 = sw3 / sa
+    F['h'] = f'''<div class="pg">
+{bgh}
+<img class="a" src="{data_uri(st)}" style="left:{cxh-sw3/2:.3f}mm;top:{o+5}mm;width:{sw3}mm;height:{sh3:.3f}mm">
+<div class="a" style="left:{cxh-16}mm;width:32mm;top:{o+5+sh3+2.8:.3f}mm;text-align:center;font:700 4.4pt/2.2mm M;color:{NAVY};letter-spacing:.04em">INDUSTRIAL HARDWARE SUPPLIES<br>&amp; ENGINEERING SOLUTIONS</div>
+<div class="a" style="left:{cxh-q3/2-.6:.3f}mm;top:{o+50-q3-.6:.3f}mm;width:{q3+1.2}mm;height:{q3+1.2}mm;background:#fff"></div>
+<img class="a" src="{data_uri(wa)}" style="left:{cxh-q3/2:.3f}mm;top:{o+50-q3:.3f}mm;width:{q3}mm;height:{q3}mm">
+{h}
+</div>'''
+    # I (21 Dec): the catalogue cover in miniature: two-line logo + title-case tagline on white,
+    # blue/Navy corner with the WhatsApp QR, Navy contact panel in two columns with catalogue icons.
+    two, ta = trimmed_svg(f'{ROOT}/brand/01-logos/horizontal-two-line/svg/metrix-horizontal-two-line-primary.svg')
+    lw = 31; lh = lw / ta; pt = o + 25.6   # panel top
+    def rowi(x, y, k, text, rh=3.6, bold=False, sz=5.8):
+        ic = f'<img class="a" src="{cic(k)}" style="left:{x}mm;top:{y + (rh-2.8)/2:.2f}mm;width:2.8mm;height:2.8mm">' if k else ''
+        return ic + f'<div class="a" style="left:{x+4.6}mm;top:{y}mm;height:{rh}mm;display:flex;align-items:center;font:{700 if bold else 500} {6.4 if bold else sz}pt/1 M;color:#fff;white-space:nowrap">{text}</div>'
+    P = 4.15; y1 = pt + 5.6
+    left = rowi(o+5, y1, 'user', C['name'], bold=True) + ''.join(rowi(o+5, y1 + (i+1)*P, k, t) for i, (k, t) in enumerate((('phone', C['phone']), ('mail', C['email']), ('web', C['web']))))
+    xr = o + 49.6
+    right = rowi(xr, y1, 'gst', f'<span style="font:700 4.8pt/1 M;color:{LIGHT};letter-spacing:.12em;margin-right:1.6mm">GSTIN</span>{C["gstin"]}')
+    right += ''.join(rowi(xr, y1 + P + i * 3.1, 'pin' if i == 0 else None, t, 3.1, sz=5.6) for i, t in enumerate(C['addr']))
+    cor = (f'<svg class="a" style="left:0;top:0;width:{PW}mm;height:{PH}mm" viewBox="0 0 {PW} {PH}" xmlns="http://www.w3.org/2000/svg">'
+           f'<polygon points="{PW-30},0 {PW},0 {PW},{o+22}" fill="{NAVY}"/><polygon points="{PW-12},0 {PW},0 {PW},{o+7}" fill="{BLUE}"/>'
+           f'<rect x="0" y="{pt}" width="{PW}" height="{PH}" fill="{NAVY}"/><rect x="0" y="{pt}" width="{PW}" height=".6" fill="{BLUE}"/>'
+           f'{hardware([("gear", o+87, o+53, 7, 0)], "#1D4486", .3)}</svg>')
+    qi = 12.4
+    F['i'] = f'''<div class="pg">
+{cor}
+<img class="a" src="{data_uri(two)}" style="left:{o+5}mm;top:{o+5}mm;width:{lw}mm;height:{lh:.3f}mm">
+<div class="a" style="left:{o+5}mm;top:{o+5+lh+2.6:.3f}mm;font:700 6.6pt/3.1mm M;color:{NAVY}">Industrial Hardware Supplies &amp;<br>Engineering Solutions</div>
+<div class="a" style="left:{o+85-qi-.7:.3f}mm;top:{o+5-.7}mm;width:{qi+1.4}mm;height:{qi+1.4}mm;background:#fff;border-radius:.6mm"></div>
+<img class="a" src="{data_uri(wa)}" style="left:{o+85-qi:.3f}mm;top:{o+5}mm;width:{qi}mm;height:{qi}mm">
+<div class="a" style="left:{o+85-qi-.7:.3f}mm;width:{qi+1.4}mm;top:{o+5+qi+1.6:.3f}mm;text-align:center;font:700 3.9pt/1 M;color:{NAVY};letter-spacing:.08em">WHATSAPP</div>
+<div class="a" style="left:{o+47.0}mm;top:{y1+.3:.2f}mm;width:.12mm;height:{P*3+3.0:.2f}mm;background:#3B5687"></div>
+{left}{right}
+</div>'''
     return F
 
 def build_html():
@@ -485,6 +549,24 @@ html,body{{width:{PW}mm;background:#fff}} body{{font-family:M;-webkit-print-colo
 <div class="a" style="left:{o+5}mm;top:{o+46.6}mm;width:80mm;height:.12mm;background:#3B5687"></div>
 <div class="a" style="left:{o+5}mm;top:{o+48.4}mm;width:80mm;height:3.2mm;display:flex;align-items:center;justify-content:space-between;font:600 4.9pt/1 M;color:{LIGHT};letter-spacing:.06em;white-space:nowrap">
 <span>HOSES</span><span style="color:{BLUE}">•</span><span>VALVES</span><span style="color:{BLUE}">•</span><span>PNEUMATICS</span><span style="color:{BLUE}">•</span><span>HYDRAULICS</span><span style="color:{BLUE}">•</span><span>BEARINGS</span><span style="color:{BLUE}">•</span><span>FASTENERS</span><span style="color:{BLUE}">•</span><span>TOOLS</span></div>
+</div>'''
+    elif BACK == 'j':  # J (21 Dec): E with real product photos from the catalogue on white tiles
+        n = len(PHOTOS); cw = 81.2 / n; ty = o + 40.0; th = 7.0
+        ph = ''
+        for i, (f, t) in enumerate(PHOTOS):
+            x = o + 4.4 + i * cw + .6; w = cw - 1.2
+            im = Image.open(f'{ROOT}/visiting-card/assets/products/{f}.png'); a = im.width / im.height
+            iw, ih = (w - 1.0, (w - 1.0) / a) if a > (w - 1.0) / (th - 1.0) else ((th - 1.0) * a, th - 1.0)
+            ph += (f'<div class="a" style="left:{x:.3f}mm;top:{ty}mm;width:{w:.3f}mm;height:{th}mm;background:#fff;border-radius:.8mm"></div>'
+                   f'<img class="a" src="file://{ROOT}/visiting-card/assets/products/{f}.png" style="left:{x + (w-iw)/2:.3f}mm;top:{ty + (th-ih)/2:.3f}mm;width:{iw:.3f}mm;height:{ih:.3f}mm">'
+                   f'<div class="a" style="left:{x-.6:.3f}mm;width:{cw:.3f}mm;top:{ty+th+1.1:.2f}mm;text-align:center;font:700 3.6pt/1 M;color:{LIGHT};letter-spacing:.06em">{t}</div>')
+        back = f'''<div class="pg" style="background:{NAVY}">
+{hwbg([('gear', o+88, o+-1, 7, 0)], '#1C4183')}
+<img class="a" src="{data_uri(trimmed_svg(f'{ROOT}/brand/01-logos/mark/svg/metrix-mark-reversed-colour.svg')[0])}" style="left:{o+5}mm;top:{o+4.6}mm;width:{3.6*ma:.3f}mm;height:3.6mm">
+<div class="a hd" style="left:{o+5+3.6*ma+2}mm;top:{o+5.45}mm;color:#fff">BRANDS WE DEAL IN</div>
+<div class="a" style="right:{o+5}mm;top:{o+5.45}mm;font:600 6pt/1 M;color:{LIGHT};letter-spacing:.1em">AND MANY MORE</div>
+{brand_tiles(o + 4.4, o + 10.2, 81.2, 28.8, 5, 4, tiles='#fff', gap=1.2, pad=(3.4, 2.2))}
+{ph}
 </div>'''
     elif BACK == 'h':  # H: E + a row of product icons at the foot
         P7 = [('hose', 'HOSES'), ('valve', 'VALVES'), ('cylinder', 'PNEUMATICS'), ('gasket', 'GASKETS'),
