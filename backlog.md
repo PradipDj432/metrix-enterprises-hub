@@ -26,6 +26,8 @@ Everything still to do. When work starts, note it in `progress.md`. When done, t
 
 ## Done
 - [x] Visiting card, print-ready, double sided, 90 × 55 mm (2026-12-09).
+- [x] Visiting card FINAL: version 2 (catalogue style), 89 × 51 mm, metrixenterprises.in (2026-12-21).
+- [ ] Change the website in the final catalogue from .com to metrixenterprises.in (owner, 2026-12-21).
 - [x] Catalogue v1: 8-page print (CMYK, bleed) and 24-page detailed PDFs (2026-12-08).
 - [x] Catalogue plan approved with owner answers (D-009, D-010) (2026-12-08).
 - [x] Saved GST certificate and DK Engineer's reference catalogues (2026-12-08).

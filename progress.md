@@ -9,7 +9,7 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 | **Logos** | Single-line horizontal (primary), two-line horizontal, stacked, wordmark, symbol, app icons, favicons |
 | **Applications** | Stationery PDFs, website homepage, email signature, social templates, packaging, photography direction |
 | **Catalogue** | Version 1 done (2026-12-08): 8-page print PDF (CMYK, 3 mm bleed), 8-page screen PDF, 24-page detailed PDF in `catalog/pdf/`. v2 built 2026-12-09 (80 photos, logos, credits page) but **owner did not like the result**; saved for reference, needs a new direction |
-| **Visiting card** | Print-ready, double sided, 90 × 55 mm (2026-12-09) in `visiting-card/`. Final layout G (D-026), ready to print. Website `metrixenterprises.in` is assumed until the domain is bought |
+| **Visiting card** | **FINAL (2026-12-21)**: version 2, catalogue style, 89 × 51 mm, in `visiting-card/final/` (print PDFs, editable PPTX, Full HD images). Website metrixenterprises.in (D-027) |
 | **Waiting on owner** | Website / domain; review of catalogue v1 (see `backlog.md`) |
 
 ## Next
@@ -87,4 +87,5 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 - FINAL print package (2026-12-21): `catalog/final/` and /mnt/project-files/metrix-catalogue/FINAL-print/: CMYK and RGB print PDFs with 3 mm bleed (216x303, trim/bleed boxes set), A4 screen PDF with live links, editable PPTX, PRINT-ORDER-SHEET.md. Last-page disclaimer line removed and page re-spaced. tocmyk.py fixed for recursive form XObjects. Awaiting owner approval; 14 photos still to replace (photos-to-replace.md).
 
 ### 2026-12-21
+- Visiting card FINAL: owner chose version 2 (front I + back J). Rebuilt at the Indian standard 3.5 × 2 in (89 × 51 mm) with metrixenterprises.in; delivered CMYK/RGB print PDFs with 3 mm bleed, crop marks, screen PDF, editable PPTX and Full HD images in `visiting-card/final/` (builder `source/final_card.py`).
 - Visiting card: rebuilt to match the final catalogue (catalogue icons, tagline "Industrial Hardware Supplies & Engineering Solutions", website metrixenterprises.com without www, new R.B. House address). Two initial fronts (H = split layout, I = catalogue-cover style) and back J (Navy, brand tiles, 8 real product photos from the catalogue). Review files in `visiting-card/review/png/`; waiting for owner's pick.

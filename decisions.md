@@ -113,3 +113,7 @@ Type scale: 20 / 14 / 11 / 9-10 / 7 / 6.5 pt, Montserrat Bold for headings, labe
 ## D-026 — Visiting card layout G (final grid) and descriptor
 - **Date:** 2026-12-10 · **Status:** Accepted
 - **Decision:** Descriptor under the logo (owner then rejected "Automation"; now "INDUSTRIAL SUPPLIES & ENGINEERING SOLUTIONS", as D-010), above the QR. Navy panel on a strict grid: 6 pt text, 4.2 mm line pitch, 4.4 mm icon column, single text edge, GSTIN label on that edge. Back: owner's brand order with Lovejoy India (rathicouplings.com) and Norton in place of Yuri.
+
+## D-027 — Visiting card FINAL: version 2, 89 × 51 mm, metrixenterprises.in
+- **Date:** 2026-12-21 · **Status:** Accepted (owner: "i final 2nd one")
+- **Decision:** Front = catalogue-cover style (two-line logo, tagline "Industrial Hardware Supplies & Engineering Solutions", WhatsApp QR in the Navy/Blue corner, two-column contacts with the catalogue icons, R.B. House address). Back = Navy, 20 brand logos on white tiles, 8 product photos from the catalogue. Size 3.5 × 2 in (89 × 51 mm), the standard at Indian printers, with 3 mm bleed. Website **metrixenterprises.in** (owner: ".in, not .com"). Replaces D-026.

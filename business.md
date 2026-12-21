@@ -15,7 +15,7 @@ Business facts only. Choices go in `decisions.md`, needs go in `requirements.md`
 | GST principal place of business | Flat A/703, 7th Floor, Solitaire Vista-1, Nr Koushlam Residency, Gota, Ahmedabad – 382481, Gujarat. Not printed in the catalogue (owner, 2026-12-08) |
 | Mobile | 6352471043 (print as +91 63524 71043) |
 | Email | themetrixenterprises@gmail.com |
-| Website / domain | `metrixenterprises.in`, printed as www.metrixenterprises.in (D-020); host on both (owner buying it, 2026-12-09; *to confirm* once bought). Used on the visiting card |
+| Website / domain | **metrixenterprises.in** (owner, 2026-12-21: ".in, not .com"). Printed without www. The final catalogue still shows .com and must be changed |
 | Social handles | *to confirm* |
 | Tax / registration numbers | GSTIN above |
 | Brand kit | `brand/` (version 2.0, 2026-12-08) |
@@ -24,4 +24,4 @@ Business facts only. Choices go in `decisions.md`, needs go in `requirements.md`
 | Brands supplied | Same brands DK Engineer's shows for each product category (see `references/dk-engineers/`) |
 | Product photos | None. Owner will not supply photos; Claude makes all product images and brand marks |
 
-- Website (owner, 2026-12-12): metrixenterprises.com. WhatsApp chat: wa.me/916352471043 (the catalogue QR opens it).
+- Website (owner, 2026-12-12): metrixenterprises.com. **Replaced 2026-12-21 by metrixenterprises.in** (see table). WhatsApp chat: wa.me/916352471043 (the catalogue QR opens it).

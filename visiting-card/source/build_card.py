@@ -700,7 +700,7 @@ def crop_marks(src, dst, slug=10):
             s += f'{tl - g} {y} m {tl - g - ln} {y} l S {tr + g} {y} m {tr + g + ln} {y} l S\n'
         s += 'Q\n'
         side = 'FRONT' if i == 0 else 'BACK'
-        s += f'BT /F1 5 Tf 0 0 0 1 k {(slug+B+W/2-30)*mm} {2.5*mm} Td (Metrix Enterprises visiting card  {side}  90 x 55 mm  bleed 3 mm  CMYK) Tj ET\n'
+        s += f'BT /F1 5 Tf 0 0 0 1 k {(slug+B+W/2-30)*mm} {2.5*mm} Td (Metrix Enterprises visiting card  {side}  {W} x {H} mm  bleed {B} mm  CMYK) Tj ET\n'
         pg.Resources.Font = pikepdf.Dictionary(F1=pikepdf.Dictionary(Type=Name.Font, Subtype=Name.Type1, BaseFont=Name.Helvetica))
         pg.Contents = out.make_stream(s.encode())
         pg.obj.TrimBox = [tl, tb, tr, tt]

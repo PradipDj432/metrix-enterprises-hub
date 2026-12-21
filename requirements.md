@@ -16,7 +16,7 @@ What the brand and each channel needs. Choices made from these are in `decisions
 | Format | Size | Template |
 |---|---|---|
 | Business card | 85 × 55 mm, 6 mm margin (brand kit template) | `brand/06-applications/stationery/` |
-| Visiting card (India) | 90 × 55 mm trim, 3 mm bleed, 5 mm safe area, CMYK, 2 sides | `visiting-card/` |
+| Visiting card (India) | 3.5 × 2 in = **89 × 51 mm** trim (standard size at Indian / Gujarat printers), 3 mm bleed (95 × 57 mm page), 5 mm safe area, CMYK, 2 sides. Older builds were 90 × 55 mm | `visiting-card/final/` |
 | Letterhead | A4, 20 mm margin | same |
 | Envelope | DL 220 × 110 mm | same |
 | Website | 1440 px, 12 col, 80 px margins, 24 px gutters | `brand/06-applications/digital/` |
