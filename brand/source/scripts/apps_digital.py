@@ -32,7 +32,7 @@ build('website-homepage',web,1440,0,'digital',1,True)
 # ---------------- EMAIL SIGNATURE ----------------
 sig=f'''<div style="width:600px;padding:32px;background:#fff">
 <div style="font:700 16px/22px Montserrat;color:#0A2D6B">Full Name</div><div style="font:500 13px/20px Montserrat;color:#6B7280">Position Title</div>
-<div style="font:400 13px/20px Montserrat;color:#0A2D6B;margin-top:12px">+00 000 000 0000 · name@metrixenterprises.com</div>
+<div style="font:400 13px/20px Montserrat;color:#0A2D6B;margin-top:12px">+00 000 000 0000 · name@metrixenterprises.in</div>
 <div style="height:1px;background:#C9D3E6;margin:20px 0"></div><img src="{A}/h-primary.svg" style="width:200px"></div>'''
 build('email-signature',sig,600,0,'digital',2,True)
 # ---------------- SOCIAL ----------------
