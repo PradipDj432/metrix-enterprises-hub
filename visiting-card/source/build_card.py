@@ -92,11 +92,16 @@ def font_face():
         out += f"@font-face{{font-family:M;font-weight:{wt};src:url('file://{ROOT}/brand/04-typography/fonts/Montserrat-{nm}.ttf')}}\n"
     return out
 
-def brand_tiles(x0, y0, gw, gh, cols, rows):
+def brand_tiles(x0, y0, gw, gh, cols, rows, tiles=None, gap=1.2, pad=(3.2, 2.6)):
+    """tiles=None: hairline grid; tiles=colour: a rounded tile of that colour behind each logo, gap mm apart."""
     cw, ch = gw / cols, gh / rows
-    bw, bh = cw - 3.2, ch - 2.6          # logo box inside each cell
+    bw, bh = cw - pad[0], ch - pad[1]          # logo box inside each cell
     area = 0.62 * bw * bh                 # equal optical area for every logo
     html = ''
+    if tiles:
+        for i in range(len(BRANDS)):
+            tx = x0 + (i % cols) * cw + gap / 2; ty = y0 + (i // cols) * ch + gap / 2
+            html += f'<div class="a" style="left:{tx:.3f}mm;top:{ty:.3f}mm;width:{cw-gap:.3f}mm;height:{ch-gap:.3f}mm;background:{tiles};border-radius:.8mm"></div>'
     for i, n in enumerate(BRANDS):
         f = f'{ROOT}/catalog/assets/logos/{n}.png'
         cx = x0 + (i % cols) * cw + cw / 2; cy = y0 + (i // cols) * ch + ch / 2
@@ -111,6 +116,7 @@ def brand_tiles(x0, y0, gw, gh, cols, rows):
         cx = x0 + (i % cols) * cw + cw / 2; cy = y0 + (i // cols) * ch + ch / 2
         src = 'file://' + f'{ROOT}/catalog/assets/logos/{n}.png'
         html += f'<img class="a" src="{src}" style="left:{cx - w/2:.3f}mm;top:{cy - h/2:.3f}mm;width:{w:.3f}mm;height:{h:.3f}mm">'
+    if tiles: return html
     # hairline grid
     for c in range(1, cols):
         html += f'<div class="a" style="left:{x0 + c*cw - 0.05:.3f}mm;top:{y0 + 1.2}mm;width:0.1mm;height:{gh - 2.4}mm;background:{LIGHT}"></div>'
@@ -180,6 +186,28 @@ def hardware(items, color, sw):
                   f'<rect x="{a1-r*.12:.3f}" y="0" width="{a2-a1+r*.24:.3f}" height="{r*.3:.3f}"/>')
         out.append(g + '</g>')
     return ''.join(out)
+
+def product_icon(kind, color, sw=.32):
+    """Simple line icons for product groups, drawn in a 10 x 10 box."""
+    g = f'<g fill="none" stroke="{color}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">'
+    if kind == 'hose':
+        g += '<path d="M1.5 8.5 C1.5 3 8.5 7 8.5 1.5"/><path d="M3 8.5 C3 4.6 8.5 8.6 8.5 3"/><rect x=".6" y="8.2" width="3.3" height="1.3" rx=".2"/><rect x="7.6" y=".5" width="1.8" height="1.6" rx=".2"/>'
+    elif kind == 'valve':
+        g += '<rect x=".8" y="5" width="2" height="3.2"/><rect x="7.2" y="5" width="2" height="3.2"/><path d="M2.8 5.6 L4 5.6 L5 4.6 L6 5.6 L7.2 5.6 M2.8 7.6 L4 7.6 L5 8.6 L6 7.6 L7.2 7.6"/><line x1="5" y1="4.6" x2="5" y2="2"/><line x1="3" y1="1.6" x2="7" y2="1.6"/><circle cx="5" cy="1.6" r=".35"/>'
+    elif kind == 'cylinder':
+        g += '<rect x=".8" y="3.4" width="5.8" height="3.2" rx=".3"/><line x1="2" y1="3.4" x2="2" y2="6.6"/><line x1="6.6" y1="5" x2="9.2" y2="5"/><rect x="9" y="4.2" width=".5" height="1.6"/><line x1="1.6" y1="3.4" x2="1.6" y2="2.4"/><line x1="5.6" y1="3.4" x2="5.6" y2="2.4"/>'
+    elif kind == 'bearing':
+        g += '<circle cx="5" cy="5" r="4.2"/><circle cx="5" cy="5" r="2"/>' + ''.join(
+            f'<circle cx="{5+3.1*math.cos(math.radians(45*i)):.2f}" cy="{5+3.1*math.sin(math.radians(45*i)):.2f}" r=".55"/>' for i in range(8))
+    elif kind == 'bolt':
+        g += '<path d="M3 .8 H7 L7.8 2.3 H2.2 Z"/><rect x="2.2" y="2.3" width="5.6" height="1.2"/><rect x="3.9" y="3.5" width="2.2" height="5.7"/>' + ''.join(
+            f'<line x1="3.9" y1="{4.8+i*.9:.2f}" x2="6.1" y2="{4.3+i*.9:.2f}"/>' for i in range(5))
+    elif kind == 'tools':
+        g += '<path d="M2 8 L6.2 3.8"/><path d="M6.2 3.8 A1.9 1.9 0 1 1 8.6 1.4 L7.5 2.5 L7.6 2.5"/><path d="M1.2 7.2 L2.8 8.8"/><path d="M8.2 8.2 L4.8 4.8 M3.6 3.6 L1.6 1.6 L1.2 2.6 L2.6 1.2"/><rect x="6.8" y="6.8" width="2.6" height="1.2" transform="rotate(45 8.1 7.4)"/>'
+    elif kind == 'gasket':
+        g += '<circle cx="5" cy="5" r="4.2"/><circle cx="5" cy="5" r="2.3"/>' + ''.join(
+            f'<circle cx="{5+3.25*math.cos(math.radians(90*i+45)):.2f}" cy="{5+3.25*math.sin(math.radians(90*i+45)):.2f}" r=".4"/>' for i in range(4))
+    return g + '</g>'
 
 def fronts(o, logo, la):
     rev, _ = trimmed_svg(f'{ROOT}/brand/01-logos/horizontal-two-line/svg/metrix-horizontal-two-line-reversed-colour.svg')
@@ -442,6 +470,45 @@ html,body{{width:{PW}mm;background:#fff}} body{{font-family:M;-webkit-print-colo
 {brand_tiles(o + 5, o + 17.6, 80, 28.8, 5, 4)}
 {bandsvg(by)}
 <div class="a" style="left:{o+5}mm;top:{by+.5}mm;height:{H+o-by-.5}mm;display:flex;align-items:center;white-space:nowrap"><span style="{SL};color:{LIGHT};margin-right:2.4mm">INDUSTRIES</span><span style="font:500 5pt/1 M;color:#fff">{INDUSTRY_LINE}</span></div>
+</div>'''
+    PROD6 = [('hose', 'Hoses &amp;<br>Fittings'), ('valve', 'Valves &amp;<br>Flow Control'), ('cylinder', 'Pneumatics &amp;<br>Hydraulics'),
+             ('gasket', 'Gaskets &amp;<br>PTFE'), ('bearing', 'Bearings &amp;<br>Transmission'), ('bolt', 'Fasteners'), ('tools', 'Tools &amp;<br>Safety')]
+    hwbg = lambda items, col: (f'<svg class="a" style="left:0;top:0;width:{PW}mm;height:{PH}mm" viewBox="0 0 {PW} {PH}" xmlns="http://www.w3.org/2000/svg">'
+                               f'{hardware(items, col, .32)}</svg>')
+    if BACK == 'e':   # E: full Navy, logos on white tiles, products line at the foot
+        back = f'''<div class="pg" style="background:{NAVY}">
+{hwbg([('gear', o+88, o+-1, 7, 0), ('nut', o-1.5, o+54, 3.6, 10)], '#1C4183')}
+<img class="a" src="{data_uri(trimmed_svg(f'{ROOT}/brand/01-logos/mark/svg/metrix-mark-reversed-colour.svg')[0])}" style="left:{o+5}mm;top:{o+4.6}mm;width:{3.6*ma:.3f}mm;height:3.6mm">
+<div class="a hd" style="left:{o+5+3.6*ma+2}mm;top:{o+5.45}mm;color:#fff">BRANDS WE DEAL IN</div>
+<div class="a" style="right:{o+5}mm;top:{o+5.45}mm;font:600 6pt/1 M;color:{LIGHT};letter-spacing:.1em">AND MANY MORE</div>
+{brand_tiles(o + 4.4, o + 10.6, 81.2, 34.4, 5, 4, tiles='#fff', gap=1.3, pad=(3.6, 2.8))}
+<div class="a" style="left:{o+5}mm;top:{o+46.6}mm;width:80mm;height:.12mm;background:#3B5687"></div>
+<div class="a" style="left:{o+5}mm;top:{o+48.4}mm;width:80mm;height:3.2mm;display:flex;align-items:center;justify-content:space-between;font:600 4.9pt/1 M;color:{LIGHT};letter-spacing:.06em;white-space:nowrap">
+<span>HOSES</span><span style="color:{BLUE}">•</span><span>VALVES</span><span style="color:{BLUE}">•</span><span>PNEUMATICS</span><span style="color:{BLUE}">•</span><span>HYDRAULICS</span><span style="color:{BLUE}">•</span><span>BEARINGS</span><span style="color:{BLUE}">•</span><span>FASTENERS</span><span style="color:{BLUE}">•</span><span>TOOLS</span></div>
+</div>'''
+    elif BACK == 'f':  # F: product icon bar on Navy at the top, logo grid on white below
+        n = len(PROD6); iw = 80 / n
+        icons = ''.join(
+            f'<svg class="a" style="left:{o+5+i*iw+iw/2-2.9:.3f}mm;top:{o+3.6}mm;width:5.8mm;height:5.8mm" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">{product_icon(k, "#fff", .45)}</svg>'
+            f'<div class="a" style="left:{o+5+i*iw:.3f}mm;width:{iw:.3f}mm;top:{o+10.4}mm;text-align:center;font:600 3.9pt/1.25 M;color:{LIGHT};letter-spacing:.02em">{t}</div>'
+            for i, (k, t) in enumerate(PROD6))
+        seps = ''.join(f'<div class="a" style="left:{o+5+i*iw:.3f}mm;top:{o+4.2}mm;width:.1mm;height:9.6mm;background:#2E4F8E"></div>' for i in range(1, n))
+        back = f'''<div class="pg">
+<div class="a" style="left:0;top:0;width:{PW}mm;height:{o+16.4}mm;background:{NAVY}"></div>
+<div class="a" style="left:0;top:{o+16.4}mm;width:{PW}mm;height:.6mm;background:{BLUE}"></div>
+{icons}{seps}
+<div class="a" style="left:{o+5}mm;top:{o+19.6}mm;font:700 4.6pt/1 M;color:{NAVY};letter-spacing:.14em">BRANDS WE DEAL IN</div>
+<div class="a" style="right:{o+5}mm;top:{o+19.6}mm;font:700 4.6pt/1 M;color:{GREY};letter-spacing:.14em">AND MANY MORE</div>
+{brand_tiles(o + 4.4, o + 22.2, 81.2, 28.6, 5, 4, tiles='#F1F4F9', gap=1.1, pad=(3.4, 2.4))}
+</div>'''
+    elif BACK == 'g':  # G: white, tiles, slim Navy side band with icons
+        back = f'''<div class="pg">
+<div class="a" style="left:0;top:0;width:{o+15}mm;height:{PH}mm;background:{NAVY}"></div>
+<div class="a" style="left:{o+15}mm;top:0;width:.6mm;height:{PH}mm;background:{BLUE}"></div>
+{''.join(f'<svg class="a" style="left:{o+3.2}mm;top:{o+3.4+i*7.15:.2f}mm;width:4.6mm;height:4.6mm" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">{product_icon(k, "#fff", .5)}</svg>' for i, (k, t) in enumerate(PROD6))}
+<div class="a" style="left:{o+19.5}mm;top:{o+5}mm;font:700 6pt/1 M;color:{NAVY};letter-spacing:.14em">BRANDS WE DEAL IN</div>
+<div class="a" style="right:{o+5}mm;top:{o+5.1}mm;font:600 5pt/1 M;color:{GREY};letter-spacing:.1em">AND MANY MORE</div>
+{brand_tiles(o + 18.8, o + 9.6, 66.6, 40.6, 5, 4, tiles='#F1F4F9', gap=1.1, pad=(2.6, 2.6))}
 </div>'''
     p = f'{TMP}/card.html'
     open(p, 'w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{front}{back}</body></html>')
