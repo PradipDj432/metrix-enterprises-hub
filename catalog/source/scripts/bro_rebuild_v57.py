@@ -145,7 +145,7 @@ def brands_for(title):
         if k in t: return BR[v]
     return []
 
-RENAME = {'Allen cap screws': 'Socket head cap screws', 'Deep groove ball': 'Deep groove ball bearing', 'Cylindrical roller': 'Cylindrical roller bearing',
+RENAME = {'Hydraulic hose assemblies': 'Hydraulic hoses', 'Allen cap screws': 'Socket head cap screws', 'Deep groove ball': 'Deep groove ball bearing', 'Cylindrical roller': 'Cylindrical roller bearing',
  'Taper roller': 'Tapered roller bearing', 'Spherical roller': 'Spherical roller bearing', 'Pillow block': 'Pillow block bearing unit', 'Taper lock bushes': 'Taper-lock bushes',
  'Coupling spider': 'Jaw coupling spider', 'Chain block': 'Manual chain pulley block', 'Heavy duty castor': 'Heavy-duty castor', 'Brake castor': 'Castor with brake',
  'Twin wheel castor': 'Twin-wheel castor', 'Open end spanners': 'Open-end spanners', 'Fiber discs': 'Fibre discs', 'Welding holder': 'Electrode holder', 'Earth clamp': 'Welding earth clamp',
@@ -202,19 +202,20 @@ def adjust_model():
 def page_two_col(prs, pg, n):
     s = new_slide(prs); d = MODEL[str(pg)]; header(s, n); h1(s, d['title'])
     y0 = 43; colw = 90; gx = CW - 2 * colw; secs = d['secs']
-    SH = 116
+    SH = 116; cols = 5; lr = [min(6.7, max(row_labs(sc['tiles'], cols, colw, 1.6)[r] for sc in secs)) for r in range(2)]; nr = max((len(sc['add']) + 1) // 2 for sc in secs)
+    TH = min(17.5, (113.5 - (9 + sum(lr) + 1.6 + 4.5 + 4.2 + nr * 3.4 + 4 + 13 + 4 + 8.4)) / 2); SH = 113.5 + 3.5; print('TH', TH, lr, nr)
     for k, sc in enumerate(secs):
         x = MX + (k % 2) * (colw + gx); y = y0 + (k // 2) * (SH + 6)
         txt(s, x, y, colw, 6, sc['title'], 11, NAVY, True, name='Section title'); rect(s, x, y + 6.3, colw, 0.25, STEEL)
-        yt = tiles(s, sc["tiles"], x, y + 9, colw, 5, 18.5, 1.6, 0, 6.5, lab_rows=row_labs(sc['tiles'], 5, colw, 1.6))
-        ya = yt + 6
+        yt = tiles(s, sc["tiles"], x, y + 9, colw, cols, TH, 1.6, 0, 6.5, lab_rows=lr)
+        ya = yt + 4.5
         add = sc['add']
         if add: over(s, x, ya, colw, 'Additional products')
         add = sc['add']; half = (len(add) + 1) // 2
         for j, a in enumerate(add):
             c, r = divmod(j, half) if half else (0, 0)
             txt(s, x + c * 45, ya + 4.2 + r * 3.4, 44, 3.4, '• ' + a, 7, G7, True, name='Additional product')
-        ym = ya + 4.2 + half * 3.4 + 5
+        ym = ya + 4.2 + nr * 3.4 + 4
         over(s, x, ym, colw, 'Materials'); txt(s, x, ym + 4, colw, 6.5, sc['mat'], 7, G7, True, name='Materials')
         yb = ym + 13; over(s, x, yb, colw, 'Brands we supply'); logos_row(s, brands_for(sc['title']), x, yb + 4, 8.4, 19.5, 2)
     txt(s, MX, 281.5, CW, 4, 'Product images are for illustration. Actual products, specifications, brands and models may vary with requirement and availability.', 6.5, G7, name='Note')
@@ -223,7 +224,7 @@ def page_two_col(prs, pg, n):
 def page_full(prs, pg, n):
     s = new_slide(prs); d = MODEL[str(pg)]; header(s, n); h1(s, d['title'])
     secs = d['secs']; y0 = 43; k = len(secs); end = 278.3; G = 3.5; RG = 1.8
-    labs = [row_labs(sc['tiles'], 6, CW, 1.8) for sc in secs]
+    lab1 = [max(row_labs(sc['tiles'], 6, CW, 1.8)[r] for sc in secs) for r in range(2)]; labs = [lab1 for sc in secs]
     th = min((end - y0 + G - sum(9.2 + sum(l) + RG + G for l in labs)) / (2 * k), 19)
     y = y0
     for sc, lr in zip(secs, labs):
