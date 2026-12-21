@@ -486,6 +486,23 @@ html,body{{width:{PW}mm;background:#fff}} body{{font-family:M;-webkit-print-colo
 <div class="a" style="left:{o+5}mm;top:{o+48.4}mm;width:80mm;height:3.2mm;display:flex;align-items:center;justify-content:space-between;font:600 4.9pt/1 M;color:{LIGHT};letter-spacing:.06em;white-space:nowrap">
 <span>HOSES</span><span style="color:{BLUE}">•</span><span>VALVES</span><span style="color:{BLUE}">•</span><span>PNEUMATICS</span><span style="color:{BLUE}">•</span><span>HYDRAULICS</span><span style="color:{BLUE}">•</span><span>BEARINGS</span><span style="color:{BLUE}">•</span><span>FASTENERS</span><span style="color:{BLUE}">•</span><span>TOOLS</span></div>
 </div>'''
+    elif BACK == 'h':  # H: E + a row of product icons at the foot
+        P7 = [('hose', 'HOSES'), ('valve', 'VALVES'), ('cylinder', 'PNEUMATICS'), ('gasket', 'GASKETS'),
+              ('bearing', 'BEARINGS'), ('bolt', 'FASTENERS'), ('tools', 'TOOLS')]
+        n = len(P7); iw = 80 / n; cy = o + 42.4; d = 5.2
+        icons = ''.join(
+            f'<div class="a" style="left:{o+5+i*iw+iw/2-d/2:.3f}mm;top:{cy}mm;width:{d}mm;height:{d}mm;border-radius:50%;background:#1C4183;border:.15mm solid {BLUE};box-sizing:border-box"></div>'
+            f'<svg class="a" style="left:{o+5+i*iw+iw/2-1.75:.3f}mm;top:{cy+d/2-1.75:.3f}mm;width:3.5mm;height:3.5mm" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">{product_icon(k, "#fff", .6)}</svg>'
+            f'<div class="a" style="left:{o+5+i*iw:.3f}mm;width:{iw:.3f}mm;top:{cy+d+1.0:.3f}mm;text-align:center;font:600 3.7pt/1 M;color:{LIGHT};letter-spacing:.05em;white-space:nowrap">{t}</div>'
+            for i, (k, t) in enumerate(P7))
+        back = f'''<div class="pg" style="background:{NAVY}">
+{hwbg([('gear', o+88, o+-1, 7, 0), ('nut', o-1.5, o+54, 3.6, 10)], '#1C4183')}
+<img class="a" src="{data_uri(trimmed_svg(f'{ROOT}/brand/01-logos/mark/svg/metrix-mark-reversed-colour.svg')[0])}" style="left:{o+5}mm;top:{o+4.6}mm;width:{3.6*ma:.3f}mm;height:3.6mm">
+<div class="a hd" style="left:{o+5+3.6*ma+2}mm;top:{o+5.45}mm;color:#fff">BRANDS WE DEAL IN</div>
+<div class="a" style="right:{o+5}mm;top:{o+5.45}mm;font:600 6pt/1 M;color:{LIGHT};letter-spacing:.1em">AND MANY MORE</div>
+{brand_tiles(o + 4.4, o + 10.4, 81.2, 30.2, 5, 4, tiles='#fff', gap=1.2, pad=(3.4, 2.4))}
+{icons}
+</div>'''
     elif BACK == 'f':  # F: product icon bar on Navy at the top, logo grid on white below
         n = len(PROD6); iw = 80 / n
         icons = ''.join(
