@@ -48,3 +48,5 @@ Everything still to do. When work starts, note it in `progress.md`. When done, t
 - [ ] Replace ~14 wrong/duplicate product photos (see photos-to-replace.md); confirm POS/Ermeto wording, HiKOKI logo, brand list per section.
 - [ ] FINAL print version after approval: 216x303 mm with 3 mm bleed, CMYK/printer profile (PDF/X), physical A4 proof.
 - [ ] Change .com placeholders in brand/ templates and visiting card to metrixenterprises.in
+- [ ] **Owner** Confirm the products added in v5.7 (Float valves, Y-strainers, Hand pumps, Hydraulic power packs, Hydraulic accumulators, PTFE fillers) are really supplied.
+- [ ] Product photos are small (100-400 px); sharper print needs new photos from owner or suppliers.

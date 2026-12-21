@@ -119,3 +119,6 @@ Owner confirmed. Replaces the .com given on 12 Dec. Catalogue, links and busines
 ## D-028 — Visiting card FINAL: version 2, 89 × 51 mm, metrixenterprises.in
 - **Date:** 2026-12-21 · **Status:** Accepted (owner: "i final 2nd one")
 - **Decision:** Front = catalogue-cover style (two-line logo, tagline "Industrial Hardware Supplies & Engineering Solutions", WhatsApp QR in the Navy/Blue corner, two-column contacts with the catalogue icons, R.B. House address). Back = Navy, 20 brand logos on white tiles, 8 product photos from the catalogue. Size 3.5 × 2 in (89 × 51 mm), the standard at Indian printers, with 3 mm bleed. Website **metrixenterprises.in** (owner: ".in, not .com"). Replaces D-027.
+
+## D-029 — Catalogue v5.7 (owner review, 2026-12-21)
+Pages 3-4: 5 photos per row (10 per section), bigger photos; the 2 removed tiles per section moved to Additional products (weak photos or duplicates first). Additional products 4+ and Materials 5 in every section. Page titles 17 pt (was 20). Body text, intro, additional products and materials bold; disclaimers and notes stay regular. Equal section spacing. Replaces v5.6 as the current final; v5.6 kept in `catalog/final/`. New items Float valves, Y-strainers, Hand pumps, Hydraulic power packs, Hydraulic accumulators and the PTFE fillers need owner confirmation.
