@@ -18,7 +18,7 @@ pieces['business-card-back']=(85,55,f'''<div class="pg">
 <img class="abs" src="{A}/h-primary.svg" style="width:42mm;left:6mm;top:6mm">
 <div class="abs" style="left:6mm;bottom:6mm">
 <div class="t-name">Full Name</div><div class="t-role">Position Title</div>
-<div class="t-body" style="margin-top:3mm">+00 000 000 0000<br>name@metrixenterprises.com<br>metrixenterprises.com</div></div>
+<div class="t-body" style="margin-top:3mm">+00 000 000 0000<br>name@metrixenterprises.in<br>metrixenterprises.in</div></div>
 </div>''')
 # Letterhead A4
 pieces['letterhead-a4']=(210,297,f'''<div class="pg">
@@ -32,8 +32,8 @@ pieces['letterhead-a4']=(210,297,f'''<div class="pg">
 <div class="abs" style="left:20mm;right:20mm;bottom:20mm;border-top:.25mm solid #C9D3E6;padding-top:4mm;display:grid;grid-template-columns:repeat(4,1fr);gap:4mm">
 <div><div class="t-ov">Metrix Enterprises</div><div class="t-body">Registered address<br>City, Postcode</div></div>
 <div><div class="t-ov">Telephone</div><div class="t-body">+00 000 000 0000</div></div>
-<div><div class="t-ov">Email</div><div class="t-body">info@metrixenterprises.com</div></div>
-<div><div class="t-ov">Web</div><div class="t-body">metrixenterprises.com</div></div></div>
+<div><div class="t-ov">Email</div><div class="t-body">info@metrixenterprises.in</div></div>
+<div><div class="t-ov">Web</div><div class="t-body">metrixenterprises.in</div></div></div>
 </div>''')
 pieces['envelope-dl']=(220,110,f'''<div class="pg">
 <img class="abs" src="{A}/h-primary.svg" style="width:50mm;left:15mm;top:15mm">

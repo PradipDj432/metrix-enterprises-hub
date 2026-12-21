@@ -47,3 +47,4 @@ Everything still to do. When work starts, note it in `progress.md`. When done, t
 - [ ] Owner to confirm: 'POS and Airmeto fittings' wording; every listed brand is sourceable; GSTIN active on GST portal; whether to add establishment year/version date.
 - [ ] Replace ~14 wrong/duplicate product photos (see photos-to-replace.md); confirm POS/Ermeto wording, HiKOKI logo, brand list per section.
 - [ ] FINAL print version after approval: 216x303 mm with 3 mm bleed, CMYK/printer profile (PDF/X), physical A4 proof.
+- [ ] Change .com placeholders in brand/ templates and visiting card to metrixenterprises.in

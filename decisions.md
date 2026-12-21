@@ -86,34 +86,36 @@ Owner (Mahesh) rejected the from-scratch v3. We now rebrand DK Engineer's editab
 Rebuilt, not patched: his Word file is flattened and cannot be edited cleanly. v5 keeps his structure, pictures and text. Margin is 12 mm on every page (kit says 20 mm for print; his product pages need the density, so we use one tighter margin throughout). Smallest text is 6.5 pt.
 ## D-020: v5.4 is the final catalogue candidate (2026-12-19)
 Type scale: 20 / 14 / 11 / 9-10 / 7 / 6.5 pt, Montserrat Bold for headings, labels and contact values, Regular for body. Case: page and big section titles ALL CAPS; product section titles Title Case; labels sentence case; overlines caps. Website shown without www.
+## D-021: Domain is metrixenterprises.in (2026-12-21)
+Owner confirmed. Replaces the .com given on 12 Dec. Catalogue, links and business.md updated; brand-kit placeholders still to change.
 
-## D-021 — Visiting card format and content
+## D-022 — Visiting card format and content
 - **Date:** 2026-12-09 · **Status:** Proposed
 - **Decision:** Indian standard 90 × 55 mm, 3 mm bleed, 5 mm safe area, CMYK by the brand formula, double sided. Front: two-line logo, owner name and title, descriptor, phone, email, website, GSTIN, Gandhi Road address. Back: "Brands we deal in" with 20 logos from the catalogue set (D-013) plus website and phone. Email stays Gmail until the domain email works; a domain-email version is ready. Wording "deal in", never "authorised".
 
-## D-022 — Visiting card front: layout B (split)
-- **Date:** 2026-12-09 · **Status:** Replaced by D-023
-- **Context:** Owner did not like the first front (logo on white, contacts on a Navy bottom panel). Three layouts offered.
-- **Decision:** Layout B: white left side with two-line logo, name, title and a contact QR (vCard); Navy right panel with phone, email, website, address, GSTIN and descriptor. Back unchanged (D-021).
-
-## D-023 — Visiting card v3 from the owner's reference
+## D-023 — Visiting card front: layout B (split)
 - **Date:** 2026-12-09 · **Status:** Replaced by D-024
+- **Context:** Owner did not like the first front (logo on white, contacts on a Navy bottom panel). Three layouts offered.
+- **Decision:** Layout B: white left side with two-line logo, name, title and a contact QR (vCard); Navy right panel with phone, email, website, address, GSTIN and descriptor. Back unchanged (D-022).
+
+## D-024 — Visiting card v3 from the owner's reference
+- **Date:** 2026-12-09 · **Status:** Replaced by D-025
 - **Context:** Owner sent a reference card and 8 changes.
 - **Decision:** Stacked (3-line) logo; no "Proprietor"; reference-style background (diagonal split, plant skyline, gears) in brand colours only (Bright Blue replaces the reference's orange); QR opens WhatsApp (wa.me/916352471043); back keeps brand logos only, with a Navy band (slogan + GSTIN); Polyhose replaces CUMI, Champion replaces Indef. Website printed without "www" (`metrixenterprises.in`); the site should answer on both and redirect www to the bare domain. Slogan: owner picks from 4 options (default "Right Parts. Right Brands. Right Time." until chosen).
 
-## D-024 — Visiting card: keep layout B, apply only the owner's changes
-- **Date:** 2026-12-09 · **Status:** Replaced by D-025
-- **Context:** Owner: "keep our one, only change what I give", not the rest of the reference.
-- **Decision:** Layout B (D-022) stays. Changes: stacked logo, no "Proprietor", background art only where the reference has it (plant skyline on white, gears on Navy, diagonal stripe in the back band), QR opens WhatsApp, website without www, Polyhose for CUMI, Champion for Indef, slogan from the owner's pick. Back band shows website and phone as before.
-
-## D-025 — Visiting card layout F
+## D-025 — Visiting card: keep layout B, apply only the owner's changes
 - **Date:** 2026-12-09 · **Status:** Replaced by D-026
-- **Decision:** Name moves to the Navy panel above the phone; no "Scan to WhatsApp" label; website printed with www; no slogan for now; background = line-art industrial hardware (not skyline or gears alone); strict alignment (5 mm top and 50 mm bottom lines, one left edge per column). Replaces the no-www part of D-023.
+- **Context:** Owner: "keep our one, only change what I give", not the rest of the reference.
+- **Decision:** Layout B (D-023) stays. Changes: stacked logo, no "Proprietor", background art only where the reference has it (plant skyline on white, gears on Navy, diagonal stripe in the back band), QR opens WhatsApp, website without www, Polyhose for CUMI, Champion for Indef, slogan from the owner's pick. Back band shows website and phone as before.
 
-## D-026 — Visiting card layout G (final grid) and descriptor
+## D-026 — Visiting card layout F
+- **Date:** 2026-12-09 · **Status:** Replaced by D-027
+- **Decision:** Name moves to the Navy panel above the phone; no "Scan to WhatsApp" label; website printed with www; no slogan for now; background = line-art industrial hardware (not skyline or gears alone); strict alignment (5 mm top and 50 mm bottom lines, one left edge per column). Replaces the no-www part of D-024.
+
+## D-027 — Visiting card layout G (final grid) and descriptor
 - **Date:** 2026-12-10 · **Status:** Accepted
 - **Decision:** Descriptor under the logo (owner then rejected "Automation"; now "INDUSTRIAL SUPPLIES & ENGINEERING SOLUTIONS", as D-010), above the QR. Navy panel on a strict grid: 6 pt text, 4.2 mm line pitch, 4.4 mm icon column, single text edge, GSTIN label on that edge. Back: owner's brand order with Lovejoy India (rathicouplings.com) and Norton in place of Yuri.
 
-## D-027 — Visiting card FINAL: version 2, 89 × 51 mm, metrixenterprises.in
+## D-028 — Visiting card FINAL: version 2, 89 × 51 mm, metrixenterprises.in
 - **Date:** 2026-12-21 · **Status:** Accepted (owner: "i final 2nd one")
-- **Decision:** Front = catalogue-cover style (two-line logo, tagline "Industrial Hardware Supplies & Engineering Solutions", WhatsApp QR in the Navy/Blue corner, two-column contacts with the catalogue icons, R.B. House address). Back = Navy, 20 brand logos on white tiles, 8 product photos from the catalogue. Size 3.5 × 2 in (89 × 51 mm), the standard at Indian printers, with 3 mm bleed. Website **metrixenterprises.in** (owner: ".in, not .com"). Replaces D-026.
+- **Decision:** Front = catalogue-cover style (two-line logo, tagline "Industrial Hardware Supplies & Engineering Solutions", WhatsApp QR in the Navy/Blue corner, two-column contacts with the catalogue icons, R.B. House address). Back = Navy, 20 brand logos on white tiles, 8 product photos from the catalogue. Size 3.5 × 2 in (89 × 51 mm), the standard at Indian printers, with 3 mm bleed. Website **metrixenterprises.in** (owner: ".in, not .com"). Replaces D-027.

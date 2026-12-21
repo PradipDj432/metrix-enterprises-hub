@@ -6,8 +6,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import dk_rebrand as D
 from dk_rebrand import *
-BLEED = bool(os.environ.get('BLEED')); BL = 3
-SRCD = os.environ.get('BRO', '/tmp/bro'); OUTF = SRCD + '/out/metrix-catalogue-v5-6' + ('-print' if BLEED else '') + '.pptx'; os.makedirs(SRCD + '/out', exist_ok=True)
+BLEED = bool(os.environ.get('BLEED')); BL = 3; PHOTOFIX = bool(os.environ.get('PHOTOFIX'))
+SRCD = os.environ.get('BRO', '/tmp/bro'); OUTF = SRCD + '/out/metrix-catalogue-v5-6' + ('-photo-test' if PHOTOFIX else '') + ('-print' if BLEED else '') + '.pptx'; os.makedirs(SRCD + '/out', exist_ok=True)
 M = 36000
 def mm(v): return int(v * M)
 MODEL = json.load(open(SRCD + '/model.json')); I = json.load(open(SRCD + '/items.json')); T = json.load(open(SRCD + '/texts.json'))
@@ -20,8 +20,9 @@ CROP_BOTTOM = {}   # file -> fraction of height to cut (lettering etc.)
 def img(f, mx=2400):
     import numpy as np
     p = f'{SRCD}/img/t_{f.replace("/", "_")}'
+    if not p.lower().endswith('.png'): p += '.png'
     if not os.path.exists(p):
-        im = Image.open(f'{SRCD}/x/word/{f}').convert('RGBA')
+        im = Image.open(f if f.startswith('/') else f'{SRCD}/x/word/{f}').convert('RGBA')
         if f in CROP_BOTTOM: im = im.crop((0, 0, im.size[0], int(im.size[1] * (1 - CROP_BOTTOM[f]))))
         a = np.array(im); rgb = a[..., :3].astype(int); op = a[..., 3] > 20
         ink = op & (rgb.min(axis=2) < 238)
@@ -156,7 +157,21 @@ def fixname(t):
     return RENAME.get(t, t.replace('arrestor', 'arrester'))
 TITLE_FIX = {'Castor & Industrial Wheels': 'Castors, Wheels & Material Handling', 'Lifting & Rigging': 'Lifting & Rigging Equipment', 'Air Tools': 'Air Tools & Accessories'}
 
+DKP = ROOT + '/references/dk-engineers/extracted-pictures/'
+PHOTO_SWAP = {'Hammer': ('s07_27', 0), 'Slideway oil': ('s09_46', 0), 'Temperature gauge': ('s09_74', 0.15)}
+def dk_file(k):
+    import glob
+    return glob.glob(DKP + k + '.*')[0]
+
 def adjust_model():
+    if PHOTOFIX:
+        for d in MODEL.values():
+            for sc in d['secs']:
+                for t in sc['tiles']:
+                    k = ' '.join(t['label'].split())
+                    if k in PHOTO_SWAP:
+                        f = dk_file(PHOTO_SWAP[k][0]); t['file'] = f
+                        if PHOTO_SWAP[k][1]: CROP_BOTTOM[f] = PHOTO_SWAP[k][1]
     def sec(pg, name): return [c for c in MODEL[str(pg)]['secs'] if c['title'].startswith(name)][0]
     h = sec(2, 'Hoses'); h['add'] = [a for a in h['add'] if a.strip() != 'SS corrugated hose'] + ['Camlock couplings']
     pn = sec(2, 'Pneumatic'); pn['add'] = [a for a in pn['add'] if 'Camlock' not in a]
