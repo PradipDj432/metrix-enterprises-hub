@@ -40,3 +40,5 @@ Everything still to do. When work starts, note it in `progress.md`. When done, t
 - [ ] Optional: fill the ~1.6 cm gap above the footer on v4 pages.
 - [ ] Rebuild visiting card and any older files that still show the old address (201, G.R. Complex).
 - [ ] Owner to confirm: 'POS and Airmeto fittings' wording; every listed brand is sourceable; GSTIN active on GST portal; whether to add establishment year/version date.
+- [ ] Replace ~14 wrong/duplicate product photos (see photos-to-replace.md); confirm POS/Ermeto wording, HiKOKI logo, brand list per section.
+- [ ] FINAL print version after approval: 216x303 mm with 3 mm bleed, CMYK/printer profile (PDF/X), physical A4 proof.
