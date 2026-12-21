@@ -6,7 +6,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import dk_rebrand as D
 from dk_rebrand import *
-SRCD = os.environ.get('BRO', '/tmp/bro'); OUTF = SRCD + '/out/metrix-catalogue-v5-6.pptx'; os.makedirs(SRCD + '/out', exist_ok=True)
+BLEED = bool(os.environ.get('BLEED')); BL = 3
+SRCD = os.environ.get('BRO', '/tmp/bro'); OUTF = SRCD + '/out/metrix-catalogue-v5-6' + ('-print' if BLEED else '') + '.pptx'; os.makedirs(SRCD + '/out', exist_ok=True)
 M = 36000
 def mm(v): return int(v * M)
 MODEL = json.load(open(SRCD + '/model.json')); I = json.load(open(SRCD + '/items.json')); T = json.load(open(SRCD + '/texts.json'))
@@ -86,7 +87,7 @@ def header(s, n):
     footer(s, n)
 
 def footer(s, n):
-    rect(s, 0, 286.5, PW, 10.5, NAVY, name='Footer band')
+    rect(s, -BL if BLEED else 0, 286.5, PW + (2 * BL if BLEED else 0), 10.5 + (BL if BLEED else 0), NAVY, name='Footer band')
     cy = 290.6
     icon_pic(s, 'web', 'white', mm(MX), mm(cy - 2), mm(4))
     txt(s, MX + 5.4, cy - 3, 70, 6, CO['web'], 8, WHITE, True, PP_ALIGN.LEFT, MSO_ANCHOR.MIDDLE, 'Footer web', link=WEB)
@@ -224,15 +225,19 @@ def strip(s, y):
 
 def cover(prs):
     s = new_slide(prs)
-    poly(s, [(150, 0), (210, 0), (210, 46)], NAVY); poly(s, [(188, 0), (210, 0), (210, 24)], BLUE)
+    if BLEED:
+        poly(s, [(146.1, -3), (213, -3), (213, 48.3)], NAVY); poly(s, [(185.25, -3), (213, -3), (213, 27.3)], BLUE)
+    else:
+        poly(s, [(150, 0), (210, 0), (210, 46)], NAVY); poly(s, [(188, 0), (210, 0), (210, 24)], BLUE)
     s.shapes.add_picture(f'{D.TMP}/hlogo.png', mm(MX), mm(15), height=mm(26)).name = 'Logo'
     txt(s, MX, 49, 170, 20, 'Industrial Hardware Supplies &\nEngineering Solutions', 20, NAVY, True, name='Cover title', ls=1.1)
     pc = txt(s, MX, 72, 170, 7, 'PRODUCT CATALOGUE', 14, BLUE, True, name='Product catalogue')
     for r_ in pc.text_frame.paragraphs[0].runs: r_._r.get_or_add_rPr().set('spc', '200')
     f = [i for i in I if i['page'] == 0 and i['file'] and 'image2' in i['file']][0]
-    s.shapes.add_picture(img(f['file'], 2400), 0, mm(88), mm(PW), mm(132)).name = 'Cover products'
+    if BLEED: s.shapes.add_picture(img(f['file'], 2400), mm(-3), mm(88 - 1.886), mm(216), mm(135.77)).name = 'Cover products'
+    else: s.shapes.add_picture(img(f['file'], 2400), 0, mm(88), mm(PW), mm(132)).name = 'Cover products'
     strip(s, 223)
-    rect(s, 0, 240, PW, 57, NAVY, name='Contact band')
+    rect(s, -BL if BLEED else 0, 240, PW + (2 * BL if BLEED else 0), 57 + (BL if BLEED else 0), NAVY, name='Contact band')
     rows = [('user', 'CONTACT', CO['owner']), ('phone', 'PHONE', CO['phone']), ('mail', 'EMAIL', CO['email']), ('web', 'WEB', CO['web']), ('gst', 'GSTIN', CO['gstin']),
             ('pin', 'ADDRESS', 'Shop No. 202, 2nd Floor, R.B. House, Khatri Pole,\nOpp. Pada Pole, Gandhi Road, Ahmedabad – 380001, Gujarat, India.')]
     y = 245.5
@@ -297,7 +302,7 @@ def contact(prs, n):
         over(s, MX + 7, y, 90, lab, BLUE); lines = v.count('\n') + 1
         icon_pic(s, ic, 'blue', mm(MX), mm(y + 3.8), mm(4.6))
         txt(s, MX + 7, y + 3.6, 135, 5 * lines, v, 10, NAVY, True, link=link_for(ic)); rect(s, MX + 7, y + 3.6 + 5.2 * lines + 0.4, 122, 0.2, STEEL)
-        y += 5.2 * lines + 6.3
+        y += 5.2 * lines + 6.9
     import qrcode
     from urllib.parse import quote
     q = qrcode.QRCode(border=1, box_size=20, error_correction=qrcode.constants.ERROR_CORRECT_M)
@@ -305,8 +310,7 @@ def contact(prs, n):
     q.make_image(fill_color='#0A2D6B', back_color='white').save(f'{D.TMP}/qr2.png')
     qp = s.shapes.add_picture(f'{D.TMP}/qr2.png', mm(148), mm(192), mm(44), mm(44)); qp.name = 'WhatsApp QR'; qp.click_action.hyperlink.address = WA
     txt(s, 148, 237.5, 44, 8, 'Scan to send your purchase list on WhatsApp', 7, G7, False, PP_ALIGN.CENTER)
-    strip(s, 267.3)
-    txt(s, MX, 282, CW, 4, 'Product images are illustrative. Brands, models and specifications are subject to availability. All brand names and logos belong to their respective owners.', 6.5, G7, name='Note')
+    strip(s, 269.5)
     return s
 
 def build():
@@ -317,5 +321,9 @@ def build():
     for k, pg in enumerate((4, 5, 6)): page_full(prs, pg, 5 + k)
     contact(prs, 8)
     cp = prs.core_properties; cp.title = 'Metrix Enterprises – Product Catalogue'; cp.author = 'Metrix Enterprises'; cp.subject = 'Industrial Hardware Supplies & Engineering Solutions'
+    if BLEED:
+        for sl in prs.slides:
+            for sh in sl.shapes: sh.left += mm(BL); sh.top += mm(BL)
+        prs.slide_width = mm(PW + 2 * BL); prs.slide_height = mm(PH + 2 * BL)
     prs.save(OUTF); print('saved', OUTF)
 if __name__ == '__main__': build()
