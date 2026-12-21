@@ -15,7 +15,7 @@ Business facts only. Choices go in `decisions.md`, needs go in `requirements.md`
 | GST principal place of business | Flat A/703, 7th Floor, Solitaire Vista-1, Nr Koushlam Residency, Gota, Ahmedabad – 382481, Gujarat. Not printed in the catalogue (owner, 2026-12-08) |
 | Mobile | 6352471043 (print as +91 63524 71043) |
 | Email | themetrixenterprises@gmail.com |
-| Website / domain | **metrixenterprises.in** (owner, 2026-12-21: ".in, not .com"). Printed without www. The final catalogue still shows .com and must be changed |
+| Website / domain | **metrixenterprises.in** (owner, 2026-12-21: ".in, not .com"). Printed without www. Catalogue changed to .in on 2026-12-21 |
 | Social handles | *to confirm* |
 | Tax / registration numbers | GSTIN above |
 | Brand kit | `brand/` (version 2.0, 2026-12-08) |
