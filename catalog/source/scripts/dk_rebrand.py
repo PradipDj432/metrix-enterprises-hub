@@ -24,7 +24,7 @@ CAT = {c['id']: c for c in data.CATS}
 TMP = '/tmp/b/img'; os.makedirs(TMP, exist_ok=True)
 
 CO = dict(addr='Shop No. 202, 2nd Floor, R.B. House, Khatri Pole, Opp. Pada Pole, Gandhi Road, Ahmedabad – 380001, Gujarat, India',
-          phone='+91 63524 71043', email='themetrixenterprises@gmail.com', web='metrixenterprises.com',
+          phone='+91 63524 71043', email='themetrixenterprises@gmail.com', web='metrixenterprises.in',
           gstin='24COGPJ9918E1ZU', owner='Mahesh Jaliya', desc='Industrial Supplies and Engineering Solutions')
 ABOUT = ('Metrix Enterprises is an Ahmedabad-based supplier of industrial products, engineering components and maintenance supplies. '
          'From a single hose fitting to a full project list, we source what plants, workshops and contractors need from '

@@ -24,4 +24,4 @@ Business facts only. Choices go in `decisions.md`, needs go in `requirements.md`
 | Brands supplied | Same brands DK Engineer's shows for each product category (see `references/dk-engineers/`) |
 | Product photos | None. Owner will not supply photos; Claude makes all product images and brand marks |
 
-- Website (owner, 2026-12-12): metrixenterprises.com. WhatsApp chat: wa.me/916352471043 (the catalogue QR opens it).
+- Website: metrixenterprises.in (owner confirmed 2026-12-21; on 12 Dec it was given as .com, which was wrong). WhatsApp chat: wa.me/916352471043 (the catalogue QR opens it).

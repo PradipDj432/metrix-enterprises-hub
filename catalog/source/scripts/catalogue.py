@@ -20,7 +20,7 @@ G900, G700, G100, G50 = '#30333A', '#4B505A', '#E1E3E6', '#F3F4F5'
 CO = {'name': 'Metrix Enterprises', 'desc': 'Industrial Supplies and Engineering Solutions',
       'mob': '+91 63524 71043', 'mob_raw': '+916352471043', 'email': 'themetrixenterprises@gmail.com',
       'addr': ['Shop No. 202, 2nd Floor, R.B. House, Khatri Pole,', 'Opp. Pada Pole, Gandhi Road, Ahmedabad – 380001,', 'Gujarat, India'],
-      'prop': 'Mahesh Jaliya', 'gstin': '24COGPJ9918E1ZU', 'web': 'www.metrixenterprises.com'}
+      'prop': 'Mahesh Jaliya', 'gstin': '24COGPJ9918E1ZU', 'web': 'www.metrixenterprises.in'}
 CAT = {c['id']: c for c in CATS}
 for i, c in enumerate(CATS): c['no'] = f'{i+1:02d}'
 GNAME = dict(GROUPS)
