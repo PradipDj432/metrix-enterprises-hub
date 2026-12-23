@@ -122,3 +122,6 @@ Owner confirmed. Replaces the .com given on 12 Dec. Catalogue, links and busines
 
 ## D-029 — Catalogue v5.7 (owner review, 2026-12-21)
 Pages 3-4: 5 photos per row (10 per section), bigger photos; the 2 removed tiles per section moved to Additional products (weak photos or duplicates first). Additional products 4+ and Materials 5 in every section. Page titles 17 pt (was 20). Body text, intro, additional products and materials bold; disclaimers and notes stay regular. Equal section spacing. Replaces v5.6 as the current final; v5.6 kept in `catalog/final/`. New items Float valves, Y-strainers, Hand pumps, Hydraulic power packs, Hydraulic accumulators and the PTFE fillers need owner confirmation.
+
+## D-030 — Print-shop-safe catalogue files (2026-12-23)
+The printer's software could not open the v5.7 CMYK PDF. It was PDF 1.7 with live variable Montserrat fonts, transparency and RGB photos. New print file: PDF 1.3 built to PDF/X-1a rules, text as curves, everything CMYK, no transparency, 600 dpi. Layout, sizes and photos unchanged. Dark-grey text now prints in black ink only so small letters stay sharp. Give printers `catalog/final-v5-7-print-shop/`, not the PRINT files in `catalog/final-v5-7/`.
