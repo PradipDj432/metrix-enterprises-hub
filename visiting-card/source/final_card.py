@@ -29,6 +29,17 @@ TAG = ['Industrial Hardware Supplies &', 'Engineering Solutions']
 WHATSAPP = 'https://wa.me/916352471043'
 PHOTOS = bc.PHOTOS
 
+def hq(src):
+    """Print-quality copy of a raster logo/photo: 2x Lanczos upscale + gentle unsharp mask (look unchanged,
+    edges crisper). Source files in the repo are left as they are."""
+    dst = f'{TMP}/hq_{os.path.basename(src)}'
+    if not os.path.exists(dst):
+        im = Image.open(src); mode = im.mode
+        im = im.convert('RGBA'); a = im.getchannel('A')
+        big = im.convert('RGB').resize((im.width * 2, im.height * 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=1.6, percent=70, threshold=2))
+        big.putalpha(a.resize(big.size, Image.LANCZOS)); big.save(dst)
+    return dst
+
 # ---------------- layout model ----------------
 # every element: dict(t=kind, ...) in mm on the page WITH bleed (origin = bleed corner)
 def R(x, y, w, h, fill, r=0, name='Shape'): return dict(t='rect', x=x, y=y, w=w, h=h, fill=fill, r=r, name=name)
@@ -108,7 +119,7 @@ def back():
         if w > bw: w, h = bw, bw / a
         if h > bh: w, h = bh * a, bh
         cx, cy = gx + (i % cols) * cw + cw / 2, gy + (i // cols) * ch + ch / 2
-        E.append(I(f, cx - w / 2, cy - h / 2, w, h, f'Logo {n}'))
+        E.append(I(hq(f), cx - w / 2, cy - h / 2, w, h, f'Logo {n}'))
     # product photos from the catalogue
     n = len(PHOTOS); pw = gw / n; ty, th = o + 36.6, 6.2
     for i, (f, t) in enumerate(PHOTOS):
@@ -116,7 +127,7 @@ def back():
         src = f'{ROOT}/visiting-card/assets/products/{f}.png'; im = Image.open(src); a = im.width / im.height
         iw, ih = (w - 1.0, (w - 1.0) / a) if a > (w - 1.0) / (th - 1.0) else ((th - 1.0) * a, th - 1.0)
         E.append(R(x, ty, w, th, '#FFFFFF', r=.8, name=f'Photo tile {f}'))
-        E.append(I(src, x + (w - iw) / 2, ty + (th - ih) / 2, iw, ih, f'Photo {f}'))
+        E.append(I(hq(src), x + (w - iw) / 2, ty + (th - ih) / 2, iw, ih, f'Photo {f}'))
         E.append(T(x - .6, ty + th + .9, pw, 1.6, t, 3.6, 700, LIGHT, align='c', track=.06, name=f'Label {f}'))
     return E
 
@@ -211,23 +222,28 @@ def pptx(pages, dst):
 
 # ---------------- images ----------------
 def pngs(pdf, prefix):
-    dpi = 600
+    dpi = 1200
     subprocess.run(['pdftoppm', '-r', str(dpi), '-png', pdf, f'{TMP}/p'], check=True)
     px = dpi / 25.4; sides = []
     for i, side in ((1, 'front'), (2, 'back')):
-        im = Image.open(f'{TMP}/p-{i}.png').convert('RGB')
-        t = im.crop((round(B * px), round(B * px), round((B + W) * px), round((B + H) * px)))
-        t.save(f'{OUT}/images/{prefix}-{side}-600dpi.png'); sides.append(t)
+        full = Image.open(f'{TMP}/p-{i}.png').convert('RGB')
+        t = full.crop((round(B * px), round(B * px), round((B + W) * px), round((B + H) * px)))
+        t.save(f'{OUT}/images/{prefix}-{side}-HQ-1200dpi.png', dpi=(dpi, dpi))
+        t.save(f'{OUT}/images/{prefix}-{side}-HQ-1200dpi.jpg', quality=100, subsampling=0, dpi=(dpi, dpi))
+        full.crop((0, 0, round(PW * px), round(PH * px))).save(f'{OUT}/images/{prefix}-{side}-with-3mm-bleed-1200dpi.png', dpi=(dpi, dpi))
+        t.resize((3840, round(3840 * H / W)), Image.LANCZOS).save(f'{OUT}/images/{prefix}-{side}-4K.png')
         t.resize((1920, round(1920 * H / W)), Image.LANCZOS).save(f'{OUT}/images/{prefix}-{side}-FHD.png')
-    # 1920 x 1080 presentation: both sides side by side
-    bg = Image.new('RGB', (1920, 1080), '#E9EDF4'); cw = 860; ch = round(cw * H / W); gap = 80
-    x0 = (1920 - 2 * cw - gap) // 2; y0 = (1080 - ch) // 2
-    for j, im in enumerate(sides):
-        x = x0 + j * (cw + gap)
-        sh = Image.new('L', bg.size, 0); ImageDraw.Draw(sh).rectangle([x + 8, y0 + 14, x + cw + 8, y0 + ch + 14], fill=90)
-        sh = sh.filter(ImageFilter.GaussianBlur(18)); bg.paste(Image.new('RGB', bg.size, '#9AA6BB'), (0, 0), sh)
-        bg.paste(im.resize((cw, ch), Image.LANCZOS), (x, y0))
-    bg.save(f'{OUT}/images/{prefix}-both-sides-FHD.png')
+        sides.append(t)
+    for tag, (Wd, Hd) in (('4K', (3840, 2160)), ('FHD', (1920, 1080))):
+        k = Wd / 1920
+        bg = Image.new('RGB', (Wd, Hd), '#E9EDF4'); cw = round(860 * k); ch = round(cw * H / W); gap = round(80 * k)
+        x0 = (Wd - 2 * cw - gap) // 2; y0 = (Hd - ch) // 2
+        for j, im in enumerate(sides):
+            x = x0 + j * (cw + gap)
+            sh = Image.new('L', bg.size, 0); ImageDraw.Draw(sh).rectangle([x + 8 * k, y0 + 14 * k, x + cw + 8 * k, y0 + ch + 14 * k], fill=90)
+            sh = sh.filter(ImageFilter.GaussianBlur(18 * k)); bg.paste(Image.new('RGB', bg.size, '#9AA6BB'), (0, 0), sh)
+            bg.paste(im.resize((cw, ch), Image.LANCZOS), (x, y0))
+        bg.save(f'{OUT}/images/{prefix}-both-sides-{tag}.png')
 
 if __name__ == '__main__':
     for d in ('print', 'screen', 'editable', 'images'): os.makedirs(f'{OUT}/{d}', exist_ok=True)

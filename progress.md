@@ -88,6 +88,9 @@ Where the project stands right now, what's done, what's next, and a dated log. U
 - 2026-12-21: website corrected to metrixenterprises.in (owner confirmed; .com was wrong). Final package rebuilt with .in in all 9 places and the clickable links. Rebuild with catalog/source/scripts/make_final.sh. Brand-kit templates under brand/ still show .com placeholders (not catalogue files).
 - 2026-12-21: every other .com replaced by metrixenterprises.in: brand-kit templates (business card back, letterhead, email signature: sources, PDFs, PNGs, kit folder and zip), catalogue source HTML, business.md. Old draft catalogues (v3, v4, v5 to v5.5) in the repo still show .com; they are superseded.
 
+### 2026-12-23
+- Visiting card: owner's brother said the images were not sharp. Design unchanged; logos/photos now upscaled 2x with light sharpening at build time, new 1200 dpi PNG/JPG (4204 x 2409), 4K and with-bleed images; old 600 dpi PNGs replaced.
+
 ### 2026-12-21
 - Visiting card FINAL: owner chose version 2 (front I + back J). Rebuilt at the Indian standard 3.5 × 2 in (89 × 51 mm) with metrixenterprises.in; delivered CMYK/RGB print PDFs with 3 mm bleed, crop marks, screen PDF, editable PPTX and Full HD images in `visiting-card/final/` (builder `source/final_card.py`).
 - Visiting card: rebuilt to match the final catalogue (catalogue icons, tagline "Industrial Hardware Supplies & Engineering Solutions", website metrixenterprises.com without www, new R.B. House address). Two initial fronts (H = split layout, I = catalogue-cover style) and back J (Navy, brand tiles, 8 real product photos from the catalogue). Review files in `visiting-card/review/png/`; waiting for owner's pick.
